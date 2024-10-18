@@ -89,7 +89,7 @@ const Login = () => {
             }}
             variant="primary"
             color={colors.commonColor.blue}
-            label="Search"
+            label="Confirm"
             textColor={colors.commonColor.secondaryBackground}
           />
 
