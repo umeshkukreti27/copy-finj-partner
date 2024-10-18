@@ -16,6 +16,8 @@ import {
 } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/FontAwesome'; // Import FontAwesome Icons
 import {navigationRef} from '../navigation/navigationRef';
+import PaperButton from '../component/PaperButton';
+import colors from '../component/colors';
 
 const Dashboard = () => {
   return (
@@ -90,7 +92,15 @@ const Dashboard = () => {
           </Button>
         </Card.Content>
       </Card>
-
+      <View style={{padding: 8}}>
+        <PaperButton
+          onPress={() => navigationRef.navigate('UserDetail')}
+          variant="primary"
+          color={colors.commonColor.primaryBackground}
+          label="Submit"
+          textColor={colors.commonColor.secondaryBackground}
+        />
+      </View>
       {/* Earnings Section */}
       <Card style={styles.earningsCard}>
         <Card.Content>
