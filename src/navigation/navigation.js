@@ -100,11 +100,6 @@ const RootNavigator = () => {
         name="login"
         component={Login}
       />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="BottomTabs"
-        component={BottomTab}
-      />
       <Stack.Screen name="Onboarding" component={Onboarding} />
       <Stack.Screen
         name="CreateLead"
