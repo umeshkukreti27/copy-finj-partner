@@ -84,11 +84,7 @@ const PickerSelect: React.FC<PickerSelectPickerProps> = ({
         }
         accessibilityRole="button">
         <Text style={styles.selectedText}>
-          {value
-            ? items?.length > 0
-              ? items?.find(item => item?.value === value)?.label
-              : value
-            : placeholder || 'Select an option'}
+          {value ? value : placeholder || 'Select an option'}
         </Text>
         <ArrowDown />
       </TouchableOpacity>

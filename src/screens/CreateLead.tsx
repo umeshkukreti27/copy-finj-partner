@@ -1,6 +1,12 @@
 // Import necessary libraries and components
-import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
-import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  ToastAndroid,
+} from 'react-native';
+import React, {useEffect, useState} from 'react';
 import {useFormik} from 'formik';
 import MainLayout from '../component/MainLayout';
 import PaperInput from '../component/PaperInput';
@@ -12,11 +18,14 @@ import Spacer from '../component/Spacer';
 import {CreateLeadSchema} from '../component/schema';
 import PaperRadioButtons from '../component/PaperRadioButtons';
 import LendersTable from '../component/lendersTable';
-import {createLead} from '../api/api';
+import {createLead, getPartners} from '../api/api';
+import {useNavigation} from '@react-navigation/native';
 
 const CreateLead = () => {
   // Define initial values for the form
+  const navigation = useNavigation();
   const initialValues = {
+    leadType: '',
     fname: '',
     lname: '',
     mobile: '',
@@ -32,7 +41,14 @@ const CreateLead = () => {
     },
     loanAmount: '',
     regNo: '',
-    lender: '',
+    vehicleType: {
+      label: '',
+      value: '',
+    },
+    lender: {
+      label: '',
+      value: '',
+    },
   };
 
   // Initialize Formik with initial values, validation schema, and onSubmit function
@@ -41,12 +57,50 @@ const CreateLead = () => {
     validationSchema: CreateLeadSchema,
     enableReinitialize: true,
     onSubmit(values, formikHelpers) {
-      createLead(values);
+      let data = createLead({
+        ...values,
+        lender: formik?.values?.lender?.value || null,
+        vehicleType: formik?.values?.vehicleType?.value || null,
+      }).then(data => {
+        if (data?.success) {
+          ToastAndroid.showWithGravity('Lead Created Successfully!', 30, 30);
+          navigation.goBack();
+        } else {
+          ToastAndroid.showWithGravity('Something Went wrong!', 30, 30);
+        }
+      });
     },
   });
 
   const [isFirstSelected, setIsFirstSelected] = useState<boolean>(false);
   const [isSecSelected, setIsSecSelected] = useState<boolean>(false);
+  const [lenderData, setLenderData] = useState([]);
+
+  useEffect(() => {
+    setIsFirstSelected(true);
+    setIsSecSelected(false);
+    formik.setFieldValue('leadType', "I'll do it by myself");
+    getPartners().then(data => {
+      setLenderData(
+        data?.data?.map((lenderData: any) => {
+          return {
+            label: lenderData?.name,
+            value: lenderData?._id,
+          };
+        }),
+      );
+    });
+  }, []);
+
+  console.log(
+    formik?.values?.lender?.value,
+    formik.values.lender?.label,
+    'lender data',
+  );
+
+  // useEffect(() => {
+  //   AsyncStorage.clear().then(data => {});
+  // }, []);
 
   return (
     <MainLayout>
@@ -215,6 +269,40 @@ const CreateLead = () => {
           )?.toString()}
         />
 
+        <PickerSelect
+          items={[
+            {
+              label: 'Truck',
+              value: 'Truck',
+            },
+            {
+              label: 'Tractor',
+              value: 'Tractor',
+            },
+            {
+              label: 'Car',
+              value: 'Car',
+            },
+          ]}
+          onValueChange={value => {
+            formik.setFieldValue('vehicleType', value);
+          }}
+          onBlur={() => {
+            formik.setFieldTouched('vehicleType');
+          }}
+          placeholder="Vehicle Type"
+          value={formik.values.vehicleType?.label}
+          isSearchable={true}
+          error={
+            formik.touched.vehicleType?.label &&
+            !!formik.errors.vehicleType?.label
+          }
+          errMessage={(
+            formik.touched.vehicleType?.label &&
+            formik.errors.vehicleType?.label
+          )?.toString()}
+        />
+
         <PaperInput
           label="Registration Number"
           value={formik.values.regNo}
@@ -227,15 +315,15 @@ const CreateLead = () => {
         {isFirstSelected && (
           <View>
             <PickerSelect
-              items={[]}
+              items={lenderData}
               onValueChange={value => {
-                formik.setFieldValue('lender', value.value);
+                formik.setFieldValue('lender', value);
               }}
               onBlur={() => {
                 formik.setFieldTouched('lender');
               }}
               placeholder="Select Lender"
-              value={formik.values.lender}
+              value={formik.values.lender?.label}
               isSearchable={true}
               error={formik.touched.lender && !!formik.errors.lender}
               errMessage={(
