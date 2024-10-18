@@ -43,5 +43,3 @@ export async function createLead(body: any) {
     throw new Error(error);
   }
 }
-
-function getUserDetails() {}
