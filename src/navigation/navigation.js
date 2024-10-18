@@ -14,6 +14,7 @@ import Login from '../screens/Login';
 import OTP from '../screens/OTP';
 import CreateLead from '../screens/CreateLead';
 import {navigationRef} from './navigationRef';
+import UserProfile from '../screens/UserProfile';
 
 const Stack = createStackNavigator();
 
@@ -94,6 +95,16 @@ const RootNavigator = () => {
         component={Login}
       />
       <Stack.Screen name="CreateLead" component={CreateLead} />
+      <Stack.Screen
+        name="UserProfile"
+        component={UserProfile}
+        options={{
+          title: 'Basic Detail',
+          headerTitleStyle: {
+            fontSize: 16,
+          },
+        }}
+      />
       <Stack.Screen options={{headerShown: false}} name="OTP" component={OTP} />
     </Stack.Navigator>
   );
