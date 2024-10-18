@@ -18,6 +18,7 @@ import UserProfile from '../screens/UserProfile';
 import Onboarding from '../screens/Onboarding';
 import {AuthContext} from '../store/auth';
 import DetailScreen from '../screens/tabs/DetailScreen';
+import Details from '../screens/tabs/Details';
 
 const Stack = createStackNavigator();
 
@@ -129,6 +130,17 @@ const RootNavigator = () => {
             component={CreateLead}
             options={{
               title: 'Create Lead',
+              headerTitleStyle: {
+                fontSize: 16,
+              },
+            }}
+          />
+
+          <Stack.Screen
+            name="Details"
+            component={Details}
+            options={{
+              title: 'Details',
               headerTitleStyle: {
                 fontSize: 16,
               },

@@ -54,7 +54,7 @@ const Dashboard = () => {
       <TouchableOpacity
         style={styles.cardLayout}
         onPressIn={() => {
-          navigationRef.navigate('DetailScreen');
+          navigationRef.navigate('Details');
         }}>
         <Image
           source={require('../assets/4667072.png')}

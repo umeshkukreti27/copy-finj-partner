@@ -1,7 +1,7 @@
 import React from 'react';
 import {View, Text, Image, ScrollView, StyleSheet} from 'react-native';
 
-const LeadDetail = () => {
+const Details = () => {
   // Sample data
   const leadData = {
     fname: 'Rohit',
@@ -166,4 +166,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default LeadDetail;
+export default Details;
