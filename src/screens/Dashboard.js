@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React from 'react';
 import {ScrollView, StyleSheet} from 'react-native';
 import {
@@ -11,6 +12,22 @@ import {
 import Icon from 'react-native-vector-icons/FontAwesome'; // Import FontAwesome Icons
 
 const Dashboard = () => {
+=======
+import {View, Text} from 'react-native';
+import React, {useContext} from 'react';
+import MainLayout from '../component/MainLayout';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import PaperButton from '../component/PaperButton';
+import {AuthContext} from '../store/auth';
+
+import colors from '../component/colors';
+import {useNavigation} from '@react-navigation/native';
+
+const Dashboard = () => {
+  const {isLoggedIn, loading, logout} = useContext(AuthContext);
+
+  const navigation = useNavigation();
+>>>>>>> d8e090304a1b38ac919ede1fbd0107775b8d5617
   return (
     <ScrollView style={styles.container}>
       {/* Header Section */}
