@@ -1,7 +1,9 @@
 import {View, Text, StyleSheet, Image, TouchableOpacity} from 'react-native';
 import React, {useState} from 'react';
 import MainLayout from '../component/MainLayout';
-import {TextInput} from 'react-native-paper';
+import {Checkbox, TextInput} from 'react-native-paper';
+import PaperButton from '../component/PaperButton';
+import colors from '../component/colors';
 
 const Login = () => {
   console.log('login called');
@@ -10,7 +12,6 @@ const Login = () => {
 
   const handleConfirm = () => {
     if (isChecked) {
-      // Handle confirmation logic
       alert(`Mobile Number: ${mobileNumber}`);
     } else {
       alert('Please accept the terms and conditions');
@@ -23,7 +24,7 @@ const Login = () => {
           <Image
             source={{
               uri: 'https://assets.tractorjunction.com/finj/frontend/brandlogos/finj-logo.svg',
-            }} // Replace with your logo URL
+            }}
             style={styles.logo}
           />
         </View>
@@ -42,43 +43,57 @@ const Login = () => {
                 backgroundColor: 'white',
                 borderColor: 'black',
                 height: 45,
+                marginBottom: 10,
               }}
               keyboardType="phone-pad"
               value={mobileNumber}
               onChangeText={setMobileNumber}
               underlineColor="transparent"
               mode="outlined"
-              // activeUnderlineColor="transparent"
-              outlineColor="black" // Border color in unfocused state
-              activeOutlineColor="black" // Border color in focused state
+              outlineColor="black"
+              activeOutlineColor="black"
             />
           </View>
 
-          {/* Confirm Button */}
-          <TouchableOpacity style={styles.button} onPress={handleConfirm}>
-            <Text style={styles.buttonText}>Confirm</Text>
-          </TouchableOpacity>
+          <PaperButton
+            onPress={() => {}}
+            variant="primary"
+            color={colors.commonColor.blue}
+            label="Search"
+            textColor={colors.commonColor.secondaryBackground}
+          />
 
-          {/* Terms & Conditions */}
           <View style={styles.checkboxContainer}>
-            {/* <CheckBox value={isChecked} onValueChange={setIsChecked} /> */}
+            <Checkbox
+              status={isChecked ? 'checked' : 'unchecked'}
+              onPress={() => {
+                setIsChecked(!isChecked);
+              }}
+              color="blue"
+            />
             <Text style={styles.termsText}>
-              By continuing, I agree to Ambak's{' '}
+              By continuing, I agree to App's{' '}
               <Text
                 style={styles.link}
-                onPress={() => Linking.openURL('https://yourterms-url.com')}>
+                onPress={() =>
+                  Linking.openURL('------------------url here--------------')
+                }>
                 Terms & Conditions
               </Text>
               ,{' '}
               <Text
                 style={styles.link}
-                onPress={() => Linking.openURL('https://yourterms-url.com')}>
+                onPress={() =>
+                  Linking.openURL('------------------url here--------------')
+                }>
                 Terms of Use
               </Text>{' '}
               and{' '}
               <Text
                 style={styles.link}
-                onPress={() => Linking.openURL('https://yourprivacy-url.com')}>
+                onPress={() =>
+                  Linking.openURL('------------------url here--------------')
+                }>
                 Privacy Policy
               </Text>
               .
@@ -133,7 +148,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 12,
-    marginTop: 10,
   },
   buttonText: {
     color: '#fff',
