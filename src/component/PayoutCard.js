@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { View, StyleSheet, Text } from 'react-native';
+import { View, StyleSheet, Text, ScrollView } from 'react-native';
 import { Card, Avatar } from 'react-native-paper';
 import { useRoute } from '@react-navigation/native'; // Import useRoute
 
@@ -9,45 +9,61 @@ const BankCard = () => {
   console.log("API Response::>>>>>>>>", payoutData);
 
   // Check if payoutData is empty or missing required fields
-  const isDataEmpty = !payoutData || !payoutData.amount || !payoutData.payoutPercentage || !payoutData.bankName;
+  const isDataEmpty = !payoutData || payoutData.length === 0;
 
   return (
-    <Card style={styles.card}>
+    <ScrollView style={styles.scrollContainer}>
       <View style={styles.container}>
         {isDataEmpty ? ( // Conditional rendering based on data availability
           <Text style={styles.emptyStateText}>No payout information available.</Text>
         ) : (
-          <>
-            <View style={styles.row}>
-              <View style={styles.amountSection}>
-                <Text style={styles.label}>Amount</Text>
-                <Text style={styles.value}>₹ {payoutData.amount}</Text> {/* Render the amount */}
-              </View>
-              <View style={styles.payoutSection}>
-                <Text style={styles.label}>Payout %</Text>
-                <Text style={styles.value}>{payoutData.payoutPercentage}%</Text> {/* Render the payout percentage */}
-              </View>
-            </View>
-            <View style={styles.separator} />
-            <View style={styles.bankInfoSection}>
-              <Avatar.Image size={24} source={require('./../assets/user.png')} />
-              <Text style={styles.bankName}>{payoutData.bankName}</Text> {/* Render the bank name */}
-            </View>
-          </>
+          payoutData.map((item, index) => {
+            // Assuming each item in payoutData has a lender array and a payoutPercentage
+            const lenderName = item.lender[0]?.name || "Unknown Lender"; // Modify according to your lender object structure
+
+            return (
+              <Card key={index} style={styles.card}>
+                <View style={styles.cardContainer}>
+                  <View style={styles.row}>
+                    <View style={styles.amountSection}>
+                      <Text style={styles.label}>Amount</Text>
+                      <Text style={styles.value}>₹</Text>
+                    </View>
+                    <View style={styles.payoutSection}>
+                      <Text style={styles.label}>Payout %</Text>
+                      {/* <Text style={styles.value}>{item.payoutPercentage}%</Text> */}
+                    </View>
+                  </View>
+                  <View style={styles.separator} />
+                  <View style={styles.bankInfoSection}>
+                    <Avatar.Image size={24} source={require('./../assets/user.png')} />
+                    {/* <Text style={styles.bankName}>{lenderName}</Text> */}
+                  </View>
+                </View>
+              </Card>
+            );
+          })
         )}
       </View>
-    </Card>
+    </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
+  scrollContainer: {
+    flex: 1,
+    backgroundColor: 'white', // Optional: to match the card background
+  },
+  container: {
+    padding: 16,
+  },
   card: {
     borderRadius: 16,
     padding: 16,
-    margin: 16,
+    marginBottom: 16,
     elevation: 4,
   },
-  container: {
+  cardContainer: {
     flexDirection: 'column',
   },
   row: {
