@@ -140,10 +140,11 @@ const PickerSelect: React.FC<PickerSelectPickerProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    marginVertical: 4,
+    marginTop: 8,
+    backgroundColor: colors.commonColor.secondaryBackground,
   },
   selectedItem: {
-    fontSize: 16,
+    fontSize: 14,
     paddingVertical: 12,
     paddingHorizontal: 10,
     borderWidth: 1,
@@ -154,7 +155,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   selectedText: {
-    fontSize: 16,
+    fontSize: 14,
     color: colors.commonColor.commonBlack,
   },
   errorContainer: {
@@ -170,7 +171,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   searchInput: {
-    fontSize: 16,
+    fontSize: 14,
     paddingVertical: 8,
     paddingHorizontal: 10,
     borderWidth: 1,
@@ -183,7 +184,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   itemText: {
-    fontSize: 16,
+    fontSize: 14,
     color: 'black',
   },
 });
