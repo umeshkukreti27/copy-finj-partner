@@ -1,31 +1,87 @@
-import React from 'react';
-import {Text, View, StyleSheet} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {
+  View,
+  StyleSheet,
+  FlatList,
+  Text,
+  ActivityIndicator,
+} from 'react-native';
+import instance from '../../interceptor/interceptor'; // Ensure this interceptor is set up correctly
+import LeadCard from '../../component/LeadCard';
 
 export default function DetailScreen({route}) {
-  const {item} = route.params; // Get the passed data from navigation
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true); // State for loading
+  const {item, vehicleType} = route.params; // Destructure both item and vehicleType
+
+  console.log(
+    'Accept::>>',
+    `/get-leads?vehicleType=${vehicleType}&status=${item.title}`,
+  );
+
+  // Use Effect for API call
+  useEffect(() => {
+    Apicall();
+  }, []); // Only run on mount
+
+  // API Call Function
+  const Apicall = async () => {
+    try {
+      const response = await instance.get(
+        `/get-leads?vehicleType=${vehicleType}&status=${item.title}`,
+      );
+      console.log('API Response:', response?.data?.data); // Log the response data
+      setData(response?.data?.data || []); // Set to an empty array if no data
+    } catch (e) {
+      console.error('API Call Error:', e); // Better error logging
+    } finally {
+      setLoading(false); // Set loading to false after API call
+    }
+  };
+
+  console.log('Route Params:', route.params); // Log to check the values
+
+  // Render function for FlatList
+  const renderItem = ({item}) => <LeadCard lead={item} />;
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{item.title}</Text>
-      <Text style={styles.details}>Count: {item.count}</Text>
+      {loading ? ( // Show loading indicator if loading is true
+        <ActivityIndicator size="large" color="#0000ff" style={styles.loader} />
+      ) : data.length === 0 ? ( // Check if data is empty
+        <Text style={styles.emptyStateText}>
+          No leads available at the moment.
+        </Text>
+      ) : (
+        <FlatList
+          data={data}
+          renderItem={renderItem}
+          keyExtractor={(item, index) => index.toString()} // Unique key for each item
+          contentContainerStyle={styles.listContent} // Optional: For padding
+        />
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
+    // flex: 1,
+    // padding: 20,
+    backgroundColor: 'white',
+  },
+  loader: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
   },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 10,
-  },
-  details: {
+  emptyStateText: {
     fontSize: 18,
-    marginBottom: 5,
+    textAlign: 'center',
+    color: 'gray',
+    marginTop: 50, // Optional: Adjust as necessary
+  },
+  listContent: {
+    paddingBottom: 20, // Optional: Add padding to the bottom of the list
   },
 });

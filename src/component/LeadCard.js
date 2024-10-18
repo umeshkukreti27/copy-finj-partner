@@ -1,16 +1,29 @@
 import * as React from 'react';
-import {View, StyleSheet, Text, Image, TouchableOpacity} from 'react-native';
-import {Card, Button} from 'react-native-paper';
-// import MaterialIcons from '@react-native-vector-icons/material-icons';
+import { View, StyleSheet, Text, Image, TouchableOpacity, Linking } from 'react-native';
+import { Card } from 'react-native-paper';
 
-const LeadCard = () => {
+const LeadCard = ({ lead }) => {
+  // Function to handle dialing the phone number
+  const handleCall = () => {
+    // Ensure the mobile number is valid before attempting to dial
+    const phoneNumber = lead.mobile; // Replace with the correct field name from your lead object
+    if (phoneNumber) {
+      // The `tel:` scheme is used to open the dialer
+      Linking.openURL(`tel:${phoneNumber}`)
+        .catch((err) => console.error("Failed to open dialer", err));
+    } else {
+      console.log("No phone number available");
+    }
+  };
+
   return (
     <Card style={styles.card}>
       <View style={styles.container}>
-        <View style={{alignItems: 'flex-end'}}>
+        {console.log("sqfmhlerqgyjegfure", lead)}
+        <View style={{ alignItems: 'flex-end' }}>
           <Text
             style={{
-              backgroundColor: 'pink',
+              backgroundColor: '#ddd8ed',
               paddingHorizontal: 5,
               paddingVertical: 7,
               borderRadius: 10,
@@ -24,7 +37,7 @@ const LeadCard = () => {
           </Text>
         </View>
         <View style={styles.headerRow}>
-          <Text style={styles.leadName}>Anjali Yadav (ID - 5297)</Text>
+          <Text style={styles.leadName}>{lead.name} (ID - {lead._id})</Text>
         </View>
         <View style={styles.detailsRow}>
           <View style={styles.infoSection}>
@@ -36,11 +49,10 @@ const LeadCard = () => {
                   height: 14,
                 }}
               />
-              <Text style={styles.infoText}>HL</Text>
+              <Text style={styles.infoText}>{lead.status}</Text>
             </View>
-            <Text style={styles.sourceText}>Source: umesh chandra kukreti</Text>
+            <Text style={styles.sourceText}>Source: {lead.source}</Text>
             <View style={styles.row}>
-              {/*------------------ <Text>followup Icon here</Text>---------------------------------- */}
               <Image
                 source={require('./../assets/calendar.png')}
                 style={{
@@ -48,10 +60,10 @@ const LeadCard = () => {
                   height: 14,
                 }}
               />
-              <Text style={styles.infoText}>No Follow-up</Text>
+              <Text style={styles.infoText}>{lead.followUp}</Text>
             </View>
           </View>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={handleCall}>
             <Image
               source={require('./../assets/callIcon.png')}
               style={{
@@ -61,7 +73,6 @@ const LeadCard = () => {
               }}
             />
           </TouchableOpacity>
-          {/*------------------ <Text>followup Icon here</Text>---------------------------------- */}
         </View>
       </View>
     </Card>
@@ -74,6 +85,7 @@ const styles = StyleSheet.create({
     padding: 16,
     margin: 16,
     elevation: 4,
+    backgroundColor: '#f4e6f5',
   },
   container: {
     flexDirection: 'column',
@@ -86,11 +98,6 @@ const styles = StyleSheet.create({
   leadName: {
     fontSize: 14,
     color: 'black',
-  },
-  tagButton: {
-    backgroundColor: '#6C63FF',
-    borderRadius: 20,
-    fontSize: 12,
   },
   detailsRow: {
     flexDirection: 'row',
@@ -114,11 +121,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     marginBottom: 8,
     color: 'black',
-  },
-  callButton: {
-    backgroundColor: '#4CAF50', // Change to preferred color for call button
-    borderRadius: 25,
-    alignSelf: 'center',
   },
 });
 
