@@ -58,6 +58,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     height: 48,
     color: colors.commonColor.labelColor,
+    fontSize: 14,
   },
   errOutlineStyle: {
     borderRadius: 10,
