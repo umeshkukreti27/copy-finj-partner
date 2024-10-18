@@ -17,6 +17,7 @@ import {navigationRef} from './navigationRef';
 import UserProfile from '../screens/UserProfile';
 import Onboarding from '../screens/Onboarding';
 import {AuthContext} from '../store/auth';
+import Payout from '../screens/Payout';
 
 const Stack = createStackNavigator();
 
@@ -91,7 +92,6 @@ const RootNavigator = () => {
   }
   return (
     <Stack.Navigator>
-
       {!isLoggedIn ? (
         <>
           <Stack.Screen
@@ -113,16 +113,26 @@ const RootNavigator = () => {
             component={BottomTab}
           />
           <Stack.Screen name="Onboarding" component={Onboarding} />
-                  <Stack.Screen
-        name="UserProfile"
-        component={UserProfile}
-        options={{
-          title: 'Basic Detail',
-          headerTitleStyle: {
-            fontSize: 16,
-          },
-        }}
-      />
+          <Stack.Screen
+            name="UserProfile"
+            component={UserProfile}
+            options={{
+              title: 'Basic Detail',
+              headerTitleStyle: {
+                fontSize: 16,
+              },
+            }}
+          />
+          <Stack.Screen
+            name="Payout"
+            component={Payout}
+            options={{
+              title: 'Payout Calculator',
+              headerTitleStyle: {
+                fontSize: 16,
+              },
+            }}
+          />
           <Stack.Screen
             name="CreateLead"
             component={CreateLead}

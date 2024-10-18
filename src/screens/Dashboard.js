@@ -12,6 +12,7 @@ import Icon from 'react-native-vector-icons/FontAwesome'; // Import FontAwesome 
 
 const Dashboard = () => {
   return (
+
     <ScrollView style={styles.container}>
       {/* Header Section */}
       <Card style={styles.headerCard}>
