@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import {
   Image,
   ScrollView,
@@ -6,28 +6,23 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import {
-  Card,
-  Button,
-  Text,
-  TextInput,
-  IconButton,
-  Avatar,
-} from 'react-native-paper';
-import Icon from 'react-native-vector-icons/FontAwesome'; // Import FontAwesome Icons
+import {Card, Text} from 'react-native-paper';
 import {navigationRef} from '../navigation/navigationRef';
 import PaperButton from '../component/PaperButton';
 import colors from '../component/colors';
+import {AuthContext} from '../store/auth';
 
 const Dashboard = () => {
+  const {logout, userData} = useContext(AuthContext);
   return (
     <ScrollView style={styles.container}>
       {/* Header Section */}
       <Card style={styles.headerCard}>
         <Card.Content style={styles.header}>
-          <IconButton icon="menu" size={30} onPress={() => {}} />
-          <Avatar.Text size={40} label="H" />
-          <Text style={styles.greeting}>Hello!</Text>
+          <View>
+            <Text style={styles.greeting}>Hello!</Text>
+            <Text style={styles.greeting}>{userData?.name ?? ''}</Text>
+          </View>
         </Card.Content>
       </Card>
 
@@ -108,6 +103,31 @@ const Dashboard = () => {
           <Text>Disburse your cases to get payouts on-time, every-time.</Text>
         </Card.Content>
       </Card>
+      <TouchableOpacity
+        style={styles.cardLayout}
+        onPressIn={() => {
+          navigationRef.navigate('Details');
+        }}>
+        <Image
+          source={require('../assets/4667072.png')}
+          style={{height: 30, width: 50}}
+          resizeMode="contain"
+        />
+        <Text style={styles.textStyle}>My Leads</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.cardLayout}
+        onPressIn={() => {
+          logout();
+        }}>
+        <Image
+          source={require('../assets/4667072.png')}
+          style={{height: 30, width: 50}}
+          resizeMode="contain"
+        />
+        <Text style={styles.textStyle}>Logout</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 };

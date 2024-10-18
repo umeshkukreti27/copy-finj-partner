@@ -39,9 +39,15 @@ export async function createLead(body: any) {
 
     return response.data;
   } catch (error: any) {
-    console.log(error);
     throw new Error(error);
   }
 }
 
-function getUserDetails() {}
+export async function getPartners() {
+  try {
+    const response = await instance.get(END_POINTS.GET_PARTNER);
+    return response.data;
+  } catch (error: any) {
+    throw new Error(error);
+  }
+}

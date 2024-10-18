@@ -6,13 +6,16 @@ export default function Truck() {
   const navigation = useNavigation(); // Initialize navigation
 
   const data = [
-    { title: 'Follow Ups', count: 0, colors: ['#6dd5ed', '#2193b0'] },
-    { title: 'New Leads', count: 2, colors: ['#ffafbd', '#ffc3a0'] },
-    { title: 'Logged In', count: 0, colors: ['#89f7fe', '#66a6ff'] },
-    { title: 'Sanctioned', count: 0, colors: ['#ff9a9e', '#fad0c4'] },
-    { title: 'Disbursed', count: 0, colors: ['#a1c4fd', '#c2e9fb'] },
-    { title: 'Lost', count: 0, colors: ['#fbc2eb', '#a6c1ee'] },
+    {title: 'Open', count: 0, colors: ['#6dd5ed', '#2193b0'],name: "open"},
+    {title: 'FI', count: 2, colors: ['#ffafbd', '#ffc3a0'],name:'FI'},
+    {title: 'LOGIN', count: 0, colors: ['#89f7fe', '#66a6ff'],name:'LOGIN'},
+    {title: 'APPROVED', count: 0, colors: ['#ff9a9e', '#fad0c4'],name:"APPROVED"},
+    {title: 'VERIFICATION PENDING', count: 0, colors: ['#a1c4fd', '#c2e9fb'],name:'VERIFICATION PENDING'},
+    {title: 'DISBURSED', count: 0, colors: ['#fbc2eb', '#a6c1ee'],name:"DISBURSED"},
+    {title: 'REJECTED', count: 0, colors: ['#fbc2eb', '#a6c1ee'],name:"REJECTED"},
   ];
+
+  const vehicleType = 'Truck'; // Use a string to represent the vehicle type
 
   return (
     <FlatList
@@ -21,7 +24,7 @@ export default function Truck() {
       keyExtractor={item => `truck-${item.title}`}
       renderItem={({ item }) => (
         <TouchableOpacity
-          onPress={() => navigation.navigate('DetailScreen', { item })} // Navigate to DetailScreen with item data
+          onPress={() => navigation.navigate('DetailScreen', { item, vehicleType })} // Navigate to DetailScreen with item data
         >
           <LinearGradient colors={item.colors} style={styles.gradientCard}>
             <View style={styles.cardContent}>
