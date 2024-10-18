@@ -85,11 +85,16 @@ function BottomTab() {
 const RootNavigator = () => {
   const {isLoggedIn, loading} = useContext(AuthContext);
 
-  if (loading) {
-    return null; // or a loading spinner
-  }
+  // if (loading) {
+  //   return null; // or a loading spinner
+  // }
   return (
     <Stack.Navigator>
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="BottomTabs"
+        component={BottomTab}
+      />
       <Stack.Screen
         options={{headerShown: false}}
         name="login"
