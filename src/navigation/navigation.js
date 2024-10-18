@@ -1,63 +1,162 @@
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import Login from '../screens/Login';
-import {NavigationContainer} from '@react-navigation/native';
-import {createStackNavigator} from '@react-navigation/stack';
+import React from 'react';
+import {
+  Alert,
+  Animated,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
+import {CurvedBottomBar} from 'react-native-curved-bottom-bar';
 import Dashboard from '../screens/Dashboard';
 import Profile from '../screens/Profile';
+import {createStackNavigator} from '@react-navigation/stack';
+import Login from '../screens/Login';
 import OTP from '../screens/OTP';
-import {StyleSheet, Text, TouchableOpacity} from 'react-native';
+import CreateLead from '../screens/CreateLead';
+import {navigationRef} from './navigationRef';
 
 const Stack = createStackNavigator();
-const BottomStack = createBottomTabNavigator();
 
-const BottomTab = () => {
+function BottomTab() {
+  const _renderIcon = (routeName, selectedTab) => {
+    let icon = '';
+
+    switch (routeName) {
+      case 'Dashboard':
+        icon = require('../assets/home.png');
+        break;
+      case 'Profile':
+        icon = require('../assets/user.png');
+        break;
+    }
+
+    return <Image source={icon} style={{height: 24, width: 24}} />;
+  };
+  const renderTabBar = ({routeName, selectedTab, navigate}) => {
+    return (
+      <TouchableOpacity
+        onPress={() => navigate(routeName)}
+        style={styles.tabbarItem}>
+        {_renderIcon(routeName, selectedTab)}
+      </TouchableOpacity>
+    );
+  };
+
   return (
-    <BottomStack.Navigator>
-      {/* ===============mid============ */}
-      <BottomStack.Screen name="Dashboard" component={Dashboard} />
-      {/* ===============top============ */}
-      <BottomStack.Screen name="Profile" component={Profile} />
+    <CurvedBottomBar.Navigator
+      type="UP"
+      style={styles.bottomBar}
+      shadowStyle={styles.shawdow}
+      height={55}
+      circleWidth={50}
+      bgColor="white"
+      initialRouteName="Dashboard"
+      borderTopLeftRight
+      renderCircle={({selectedTab, navigate}) => (
+        <Animated.View style={styles.btnCircleUp}>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => navigationRef.navigate('CreateLead')}>
+            <Image
+              source={require('../assets/plus.png')}
+              style={{height: 24, width: 24}}
+            />
+          </TouchableOpacity>
+        </Animated.View>
+      )}
+      tabBar={renderTabBar}>
+      <CurvedBottomBar.Screen
+        name="Dashboard"
+        position="LEFT"
+        component={() => <Dashboard />}
+      />
 
-      <BottomStack.Screen name="OTP" component={Dashboard} />
-    </BottomStack.Navigator>
+      <CurvedBottomBar.Screen
+        name="Profile"
+        component={() => <Profile />}
+        position="RIGHT"
+      />
+    </CurvedBottomBar.Navigator>
   );
-};
+}
 
 const RootNavigator = () => {
   return (
     <Stack.Navigator>
       <Stack.Screen
         options={{headerShown: false}}
-        name="login"
-        component={Login}
-      />
-      <Stack.Screen options={{headerShown: false}} name="OTP" component={OTP} />
-      <Stack.Screen
-        options={{headerShown: false}}
         name="BottomTabs"
         component={BottomTab}
       />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="login"
+        component={Login}
+      />
+      <Stack.Screen name="CreateLead" component={CreateLead} />
+      <Stack.Screen options={{headerShown: false}} name="OTP" component={OTP} />
     </Stack.Navigator>
   );
 };
 
 export default RootNavigator;
 
-const styles = StyleSheet.create({
-  screen: {
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+  },
+  shawdow: {
+    shadowColor: '#DDDDDD',
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 1,
+    shadowRadius: 5,
+  },
+  button: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
   },
-  sideButton: {
-    flex: 1,
+  bottomBar: {},
+  btnCircleUp: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    alignItems: 'center',
     justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: '#E8E8E8',
+    bottom: 18,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.2,
+    shadowRadius: 1.41,
+    elevation: 1,
   },
-  roundButton: {},
-  buttonText: {},
-  roundButtonText: {
-    fontSize: 24,
-    color: '#FFFFFF', // Text color for the round button
+  imgCircle: {
+    width: 30,
+    height: 30,
+    tintColor: 'gray',
+  },
+  tabbarItem: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  img: {
+    width: 30,
+    height: 30,
+  },
+  screen1: {
+    flex: 1,
+    backgroundColor: '#BFEFFF',
+  },
+  screen2: {
+    flex: 1,
+    backgroundColor: '#FFEBCD',
   },
 });
