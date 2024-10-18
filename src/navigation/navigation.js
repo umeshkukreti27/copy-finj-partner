@@ -100,9 +100,17 @@ const RootNavigator = () => {
         name="BottomTabs"
         component={BottomTab}
       />
-      <Stack.Screen name="CreateLead" component={CreateLead} />
       <Stack.Screen name="Onboarding" component={Onboarding} />
-
+      <Stack.Screen
+        name="CreateLead"
+        component={CreateLead}
+        options={{
+          title: 'Create Lead',
+          headerTitleStyle: {
+            fontSize: 16,
+          },
+        }}
+      />
       <Stack.Screen options={{headerShown: false}} name="OTP" component={OTP} />
     </Stack.Navigator>
   );
