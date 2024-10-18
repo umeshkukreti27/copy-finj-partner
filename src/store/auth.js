@@ -54,20 +54,24 @@ export const AuthProvider = ({children}) => {
   };
 
   const getUserDetails = async () => {
+    setLoading(true);
     try {
       const response = await instance.get('/user-data');
       console.log(response.data);
       if (response.data.success) {
         setUserData(response?.data?.data);
+        setLoading(false);
       }
+      setLoading(false);
     } catch (error) {
       console.log(error);
+      setLoading(false);
     }
   };
 
   return (
     <AuthContext.Provider
-      value={{isLoggedIn, login, logout, loading, userData}}>
+      value={{isLoggedIn, login, logout, loading, userData, getUserDetails}}>
       {children}
     </AuthContext.Provider>
   );

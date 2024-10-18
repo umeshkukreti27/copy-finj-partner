@@ -4,6 +4,7 @@ import {
   Animated,
   Image,
   StyleSheet,
+  Text,
   TouchableOpacity,
 } from 'react-native';
 import {CurvedBottomBar} from 'react-native-curved-bottom-bar';
@@ -73,6 +74,22 @@ function BottomTab() {
       <CurvedBottomBar.Screen
         name="Dashboard"
         position="LEFT"
+        options={{
+          headerRight: () => (
+            <TouchableOpacity
+              onPressIn={() => {
+                navigationRef.navigate('UserDetail');
+              }}>
+              <Image
+                source={{
+                  uri: 'https://uat3finj.tractorfirst.com/assets/images/people.jpg',
+                }}
+                style={{height: 40, width: 40, marginRight: 10}}
+                onPress={() => navigationRef.navigate('UserDetail')} // Example: Opening a drawer
+              />
+            </TouchableOpacity>
+          ),
+        }}
         component={() => <Dashboard />}
       />
 
@@ -80,15 +97,16 @@ function BottomTab() {
         name="Profile"
         component={Profile}
         position="RIGHT"
+        headerShown={false}
       />
     </CurvedBottomBar.Navigator>
   );
 }
 
 const RootNavigator = () => {
-  const {isLoggedIn, loading} = useContext(AuthContext);
+  const {isLoggedIn, loading, userData, logout} = useContext(AuthContext);
   console.log(isLoggedIn, loading);
-  if (loading) {
+  if (loading && !userData) {
     return null; // or a loading spinner
   }
   return (
@@ -106,6 +124,10 @@ const RootNavigator = () => {
             component={OTP}
           />
         </>
+      ) : !userData?.pan ? (
+        <>
+          <Stack.Screen name="Onboarding" component={Onboarding} />
+        </>
       ) : (
         <>
           <Stack.Screen
@@ -120,6 +142,17 @@ const RootNavigator = () => {
             component={UserDetail}
             options={{
               title: 'My Profile',
+              headerRight: () => {
+                return (
+                  <TouchableOpacity
+                    style={{marginRight: 16}}
+                    onPressIn={() => {
+                      logout();
+                    }}>
+                    <Text>Logout</Text>
+                  </TouchableOpacity>
+                );
+              },
               headerTitleStyle: {
                 fontSize: 16,
               },
