@@ -21,6 +21,17 @@ const Dashboard = () => {
           color={colors.commonColor.primaryBackground}
         />
       </View>
+      <View style={{padding: 8}}>
+        <PaperButton
+          onPress={() => {
+            navigation.navigate('Payout');
+          }}
+          variant="primary"
+          mode="contained"
+          label="Calculate your Payout"
+          color={colors.commonColor.primaryBackground}
+        />
+      </View>
     </MainLayout>
   );
 };

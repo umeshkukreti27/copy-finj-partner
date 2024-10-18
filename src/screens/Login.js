@@ -73,6 +73,7 @@ const Login = () => {
                 height: 45,
                 marginBottom: 10,
               }}
+              maxLength={10}
               keyboardType="phone-pad"
               value={mobileNumber}
               onChangeText={setMobileNumber}
