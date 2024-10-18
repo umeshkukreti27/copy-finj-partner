@@ -1,5 +1,6 @@
 import React, {createContext, useState, useEffect} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import instance from '../interceptor/interceptor';
 
 // Create a context for authentication
 export const AuthContext = createContext();
@@ -7,6 +8,7 @@ export const AuthContext = createContext();
 export const AuthProvider = ({children}) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [userData, setUserData] = useState({});
 
   // Check AsyncStorage for login token
   const checkLoginStatus = async () => {
@@ -14,6 +16,8 @@ export const AuthProvider = ({children}) => {
       const token = await AsyncStorage.getItem('user-data');
       console.log(token, 'hehe');
       if (token) {
+        await getUserDetails();
+
         setIsLoggedIn(true); // User is logged in
       } else {
         setIsLoggedIn(false); // User is not logged in
@@ -32,6 +36,8 @@ export const AuthProvider = ({children}) => {
     try {
       await AsyncStorage.setItem('user-data', JSON.stringify(token));
       console.log(token, ' hdhdhhdh');
+      await getUserDetails();
+
       setIsLoggedIn(true);
     } catch (error) {
       console.error('Error saving token: ', error);
@@ -47,8 +53,21 @@ export const AuthProvider = ({children}) => {
     }
   };
 
+  const getUserDetails = async () => {
+    try {
+      const response = await instance.get('/user-data');
+      console.log(response.data);
+      if (response.data.success) {
+        setUserData(response?.data?.data);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{isLoggedIn, login, logout, loading}}>
+    <AuthContext.Provider
+      value={{isLoggedIn, login, logout, loading, userData}}>
       {children}
     </AuthContext.Provider>
   );

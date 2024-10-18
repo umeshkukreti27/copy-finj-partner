@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import {
   Image,
   ScrollView,
@@ -6,26 +6,21 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import {
-  Card,
-  Button,
-  Text,
-  TextInput,
-  IconButton,
-  Avatar,
-} from 'react-native-paper';
-import Icon from 'react-native-vector-icons/FontAwesome'; // Import FontAwesome Icons
+import {Card, Text} from 'react-native-paper';
 import {navigationRef} from '../navigation/navigationRef';
+import {AuthContext} from '../store/auth';
 
 const Dashboard = () => {
+  const {logout, userData} = useContext(AuthContext);
   return (
     <ScrollView style={styles.container}>
       {/* Header Section */}
       <Card style={styles.headerCard}>
         <Card.Content style={styles.header}>
-          <IconButton icon="menu" size={30} onPress={() => {}} />
-          <Avatar.Text size={40} label="H" />
-          <Text style={styles.greeting}>Hello!</Text>
+          <View>
+            <Text style={styles.greeting}>Hello!</Text>
+            <Text style={styles.greeting}>{userData?.name ?? ''}</Text>
+          </View>
         </Card.Content>
       </Card>
 
@@ -56,48 +51,31 @@ const Dashboard = () => {
         <Text style={styles.textStyle}>KYC Pending</Text>
       </TouchableOpacity>
 
-      {/* KYC and Promotion Section */}
-      <Card style={styles.promotionCard}>
-        <Card.Content>
-          <Text style={styles.warningText}>
-            <Icon name="exclamation-circle" size={20} color="red" /> KYC
-            Pending!
-          </Text>
-          <Button onPress={() => {}} color="blue">
-            Complete now
-          </Button>
-        </Card.Content>
-      </Card>
+      <TouchableOpacity
+        style={styles.cardLayout}
+        onPressIn={() => {
+          navigationRef.navigate('DetailScreen');
+        }}>
+        <Image
+          source={require('../assets/4667072.png')}
+          style={{height: 30, width: 50}}
+          resizeMode="contain"
+        />
+        <Text style={styles.textStyle}>My Leads</Text>
+      </TouchableOpacity>
 
-      {/* Credit Check Section */}
-      <Card style={styles.creditCheckCard}>
-        <Card.Content>
-          <Text style={styles.creditCheckText}>
-            Free Credit Check in a Few Clicks
-          </Text>
-          <Text>Instantly view credit reports at no cost</Text>
-          <TextInput
-            mode="outlined"
-            placeholder="Enter PAN Number"
-            style={styles.input}
-            left={<TextInput.Icon name="account-card-details" />}
-          />
-          <Button
-            mode="contained"
-            onPress={() => {}}
-            style={styles.checkNowButton}>
-            Check Now
-          </Button>
-        </Card.Content>
-      </Card>
-
-      {/* Earnings Section */}
-      <Card style={styles.earningsCard}>
-        <Card.Content>
-          <Text style={styles.earningsTitle}>Boost your Earnings</Text>
-          <Text>Disburse your cases to get payouts on-time, every-time.</Text>
-        </Card.Content>
-      </Card>
+      <TouchableOpacity
+        style={styles.cardLayout}
+        onPressIn={() => {
+          logout();
+        }}>
+        <Image
+          source={require('../assets/4667072.png')}
+          style={{height: 30, width: 50}}
+          resizeMode="contain"
+        />
+        <Text style={styles.textStyle}>Logout</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 };
