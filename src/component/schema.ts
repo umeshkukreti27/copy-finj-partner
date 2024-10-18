@@ -26,3 +26,39 @@ export const CreateLeadSchema = Yup.object().shape({
       otherwise: schema => schema.notRequired(),
     }),
 });
+
+export const UserProfileSchema = Yup.object({
+  type: Yup.string().required('Type is required'),
+  spoc: Yup?.string()
+    .required('Company SPOC is Required')
+    .required()
+    .when('type', {
+      is: 'Company',
+      otherwise: schema => schema.notRequired(),
+    }),
+  email: Yup.string()
+    .email('Invalid email format')
+    .required('Email is required'),
+  profession: Yup.string().required('Profession is Required'),
+  pincode: Yup.string()
+    .required('Pincode is required')
+    .matches(/^\d{6}$/, 'Pincode must be 6 digits'),
+  company: Yup.object()
+    .shape({
+      type: Yup.string().required('Company type is required'),
+      spocDetails: Yup.object().shape({
+        mobile: Yup.string()
+          .required('SPOC Mobile is required')
+          .matches(/^\d{10}$/, 'Mobile number must be 10 digits'),
+        email: Yup.string()
+          .email('Invalid email format')
+          .required('SPOC Email is required'),
+        designation: Yup.string().required('Designation is required'),
+      }),
+    })
+    .required()
+    .when('type', {
+      is: 'Company',
+      otherwise: schema => schema.notRequired(),
+    }),
+});

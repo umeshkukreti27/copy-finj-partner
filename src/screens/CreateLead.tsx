@@ -39,6 +39,7 @@ const CreateLead = () => {
   const formik = useFormik({
     initialValues,
     validationSchema: CreateLeadSchema,
+    enableReinitialize: true,
     onSubmit(values, formikHelpers) {
       createLead(values);
     },

@@ -4,4 +4,13 @@ import BarIcon from '../assets/icon/bar.svg';
 import CameraIcon from '../assets/icon/cameraIcon.svg';
 import Gallery from '../assets/icon/gallery.svg';
 import UploadIcon from '../assets/icon/upload.svg';
-export {CrossIcon, ArrowDown, BarIcon, CameraIcon, Gallery, UploadIcon};
+import UserIcon from '../assets/icon/man.svg';
+export {
+  CrossIcon,
+  ArrowDown,
+  BarIcon,
+  CameraIcon,
+  Gallery,
+  UploadIcon,
+  UserIcon,
+};
