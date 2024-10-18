@@ -34,11 +34,9 @@ const Login = () => {
       // set temp token
       console.log(response.data?.authToken);
       if (response?.success) {
-        AsyncStorage.setItem(
-          'temp-token',
-          JSON.stringify(response.data?.authToken),
-        );
-        navigationRef.navigate('OTP');
+        navigationRef.navigate('OTP', {
+          token: response.data?.authToken,
+        });
       } else {
         ToastAndroid.show('invalid mobile number', ToastAndroid.LONG);
       }

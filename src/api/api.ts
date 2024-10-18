@@ -13,11 +13,19 @@ export async function auth(mobile: string) {
   }
 }
 
-export async function verifyOTP(otp: string) {
+export async function verifyOTP(otp: string, token: string) {
   try {
-    const response = await instance.post(END_POINTS.OTP, {
-      otp,
-    });
+    const response = await instance.post(
+      END_POINTS.OTP,
+      {
+        otp,
+      },
+      {
+        headers: {
+          Authorization: token,
+        },
+      },
+    );
 
     return response.data;
   } catch (error: any) {

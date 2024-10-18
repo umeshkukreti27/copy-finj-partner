@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
 
 const instance = axios.create({
-  baseURL: 'https://d55c-115-245-193-141.ngrok-free.app/api',
+  baseURL: 'https://1763-115-245-193-141.ngrok-free.app/api',
 });
 
 // Override timeout default for the library

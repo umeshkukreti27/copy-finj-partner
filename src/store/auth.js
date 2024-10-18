@@ -11,7 +11,8 @@ export const AuthProvider = ({children}) => {
   // Check AsyncStorage for login token
   const checkLoginStatus = async () => {
     try {
-      const token = await AsyncStorage.getItem('user');
+      const token = await AsyncStorage.getItem('user-data');
+      console.log(token, 'hehe');
       if (token) {
         setIsLoggedIn(true); // User is logged in
       } else {
@@ -30,6 +31,7 @@ export const AuthProvider = ({children}) => {
   const login = async token => {
     try {
       await AsyncStorage.setItem('user-data', JSON.stringify(token));
+      console.log(token, ' hdhdhhdh');
       setIsLoggedIn(true);
     } catch (error) {
       console.error('Error saving token: ', error);

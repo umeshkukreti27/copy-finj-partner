@@ -9,18 +9,21 @@ import {navigationRef} from '../navigation/navigationRef';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {AuthContext} from '../store/auth';
 
-const OTP = () => {
+const OTP = props => {
+  console.log(props);
+  const {navigation, route} = props;
+  const {params} = navigation;
   const [otp, setOtp] = useState('');
   const {isLoggedIn, loading, login} = useContext(AuthContext);
-
+  console.log(navigation);
   async function handleConfirm() {
     try {
-      const response = await verifyOTP(otp);
+      const response = await verifyOTP(otp, route?.params?.token);
       console.log('verify otp success', response);
       if (response?.success) {
         console.log(response.data);
-        login(response.data);
-        navigationRef.navigate('Onboarding');
+        login(route.params.token);
+        // navigationRef.navigate('Onboarding');
       }
     } catch (error) {
       console.log(error);
