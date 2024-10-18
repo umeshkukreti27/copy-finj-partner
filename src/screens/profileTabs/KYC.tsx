@@ -37,11 +37,12 @@ const KYC = () => {
             </Text>
             <Text
               style={{
-                backgroundColor: '#e6edf7',
+                backgroundColor: '#faedf0',
                 paddingHorizontal: 10,
                 fontSize: 10,
                 textAlign: 'center',
                 borderRadius: 20,
+                color: colors.commonColor.commonBlack,
               }}>
               Doc Pending
             </Text>
@@ -78,11 +79,12 @@ const KYC = () => {
             </Text>
             <Text
               style={{
-                backgroundColor: '#e6edf7',
+                backgroundColor: '#faedf0',
                 paddingHorizontal: 10,
                 fontSize: 10,
                 textAlign: 'center',
                 borderRadius: 20,
+                color: colors.commonColor.commonBlack,
               }}>
               Doc Pending
             </Text>
