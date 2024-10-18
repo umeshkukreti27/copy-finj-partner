@@ -4,7 +4,7 @@ import LinearGradient from 'react-native-linear-gradient';
 
 const MainLayout = ({children}) => {
   return (
-    <LinearGradient colors={['#F0F8FF', '#fff']} style={{flex: 1}}>
+    <LinearGradient colors={['#fff', '#fff']} style={{flex: 1}}>
       {children}
     </LinearGradient>
   );
