@@ -1,4 +1,4 @@
-import React, {useContext} from 'react';
+import React, {useContext, useLayoutEffect} from 'react';
 import {
   Image,
   ScrollView,
@@ -14,6 +14,7 @@ import {AuthContext} from '../store/auth';
 
 const Dashboard = () => {
   const {logout, userData} = useContext(AuthContext);
+
   return (
     <ScrollView style={styles.container}>
       {/* Header Section */}
@@ -25,6 +26,46 @@ const Dashboard = () => {
           </View>
         </Card.Content>
       </Card>
+      {/* <View style={{flexDirection: 'row', gap: 20}}>
+        <TouchableOpacity
+          style={{
+            ...styles.cardLayout,
+            flex: 1,
+            flexDirection: 'column',
+          }}
+          onPressIn={() => {
+            navigationRef.navigate('Payout');
+          }}>
+          <Image
+            source={require('./../assets/rsIcon.png')}
+            style={{
+              width: 40,
+              height: 40,
+            }}
+          />
+          <Text>My Earning</Text>
+          <Text>1,20,000</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={{
+            ...styles.cardLayout,
+            flex: 1,
+            flexDirection: 'column',
+          }}
+          onPressIn={() => {
+            navigationRef.navigate('Payout');
+          }}>
+          <Image
+            source={require('./../assets/rsIcon.png')}
+            style={{
+              width: 40,
+              height: 40,
+            }}
+          />
+          <Text>My Earning</Text>
+          <Text>1,20,000</Text>
+        </TouchableOpacity>
+      </View> */}
 
       {/* Calculator Section */}
       <TouchableOpacity
@@ -53,15 +94,6 @@ const Dashboard = () => {
         <Text style={styles.textStyle}>KYC Pending</Text>
       </TouchableOpacity>
 
-      <View style={{padding: 8}}>
-        <PaperButton
-          onPress={() => navigationRef.navigate('UserDetail')}
-          variant="primary"
-          color={colors.commonColor.primaryBackground}
-          label="Submit"
-          textColor={colors.commonColor.secondaryBackground}
-        />
-      </View>
       {/* Earnings Section */}
 
       <TouchableOpacity
@@ -75,19 +107,6 @@ const Dashboard = () => {
           resizeMode="contain"
         />
         <Text style={styles.textStyle}>My Leads</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        style={styles.cardLayout}
-        onPressIn={() => {
-          logout();
-        }}>
-        <Image
-          source={require('../assets/4667072.png')}
-          style={{height: 30, width: 50}}
-          resizeMode="contain"
-        />
-        <Text style={styles.textStyle}>Logout</Text>
       </TouchableOpacity>
     </ScrollView>
   );

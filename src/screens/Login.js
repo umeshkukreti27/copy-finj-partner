@@ -75,7 +75,6 @@ const Login = () => {
               handleConfirm();
             }}
             variant="primary"
-            color={colors.commonColor.blue}
             label="Confirm"
             textColor={colors.commonColor.secondaryBackground}
           />
