@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import {
   Alert,
   Animated,
@@ -15,6 +15,8 @@ import OTP from '../screens/OTP';
 import CreateLead from '../screens/CreateLead';
 import {navigationRef} from './navigationRef';
 import UserProfile from '../screens/UserProfile';
+import Onboarding from '../screens/Onboarding';
+import {AuthContext} from '../store/auth';
 
 const Stack = createStackNavigator();
 
@@ -82,29 +84,36 @@ function BottomTab() {
 }
 
 const RootNavigator = () => {
+  const {isLoggedIn, loading} = useContext(AuthContext);
+  console.log(isLoggedIn, loading);
+  if (loading) {
+    return null; // or a loading spinner
+  }
   return (
     <Stack.Navigator>
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="BottomTabs"
-        component={BottomTab}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="login"
-        component={Login}
-      />
-      <Stack.Screen
-        name="CreateLead"
-        component={CreateLead}
-        options={{
-          title: 'Create Lead',
-          headerTitleStyle: {
-            fontSize: 16,
-          },
-        }}
-      />
-      <Stack.Screen
+
+      {!isLoggedIn ? (
+        <>
+          <Stack.Screen
+            options={{headerShown: false}}
+            name="login"
+            component={Login}
+          />
+          <Stack.Screen
+            options={{headerShown: false}}
+            name="OTP"
+            component={OTP}
+          />
+        </>
+      ) : (
+        <>
+          <Stack.Screen
+            options={{headerShown: false}}
+            name="BottomTabs"
+            component={BottomTab}
+          />
+          <Stack.Screen name="Onboarding" component={Onboarding} />
+                  <Stack.Screen
         name="UserProfile"
         component={UserProfile}
         options={{
@@ -114,7 +123,18 @@ const RootNavigator = () => {
           },
         }}
       />
-      <Stack.Screen options={{headerShown: false}} name="OTP" component={OTP} />
+          <Stack.Screen
+            name="CreateLead"
+            component={CreateLead}
+            options={{
+              title: 'Create Lead',
+              headerTitleStyle: {
+                fontSize: 16,
+              },
+            }}
+          />
+        </>
+      )}
     </Stack.Navigator>
   );
 };

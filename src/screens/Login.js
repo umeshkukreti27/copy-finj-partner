@@ -1,20 +1,48 @@
-import {View, Text, StyleSheet, Image, TouchableOpacity} from 'react-native';
-import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  ToastAndroid,
+} from 'react-native';
+import React, {useEffect, useState} from 'react';
 import MainLayout from '../component/MainLayout';
 import {Checkbox, TextInput} from 'react-native-paper';
 import PaperButton from '../component/PaperButton';
 import colors from '../component/colors';
+import {auth} from '../api/api';
+import {navigationRef} from '../navigation/navigationRef';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Login = () => {
-  console.log('login called');
   const [mobileNumber, setMobileNumber] = useState('');
   const [isChecked, setIsChecked] = useState(false);
 
-  const handleConfirm = () => {
-    if (isChecked) {
-      alert(`Mobile Number: ${mobileNumber}`);
-    } else {
-      alert('Please accept the terms and conditions');
+  useEffect(() => {
+    const clearStorage = async () => {
+      await AsyncStorage.clear();
+    };
+
+    clearStorage();
+  }, []);
+
+  const handleConfirm = async () => {
+    try {
+      const response = await auth(mobileNumber);
+
+      // set temp token
+      console.log(response.data?.authToken);
+      if (response?.success) {
+        navigationRef.navigate('OTP', {
+          token: response.data?.authToken,
+        });
+      } else {
+        ToastAndroid.show('invalid mobile number', ToastAndroid.LONG);
+      }
+    } catch (error) {
+      console.log(error);
+      ToastAndroid.show('Something went wrong!!!', ToastAndroid.LONG);
     }
   };
   return (
@@ -56,10 +84,12 @@ const Login = () => {
           </View>
 
           <PaperButton
-            onPress={() => {}}
+            onPress={() => {
+              handleConfirm();
+            }}
             variant="primary"
             color={colors.commonColor.blue}
-            label="Search"
+            label="Confirm"
             textColor={colors.commonColor.secondaryBackground}
           />
 
