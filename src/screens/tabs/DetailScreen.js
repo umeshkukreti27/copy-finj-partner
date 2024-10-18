@@ -5,15 +5,16 @@ import {
   FlatList,
   Text,
   ActivityIndicator,
+  TouchableOpacity,
 } from 'react-native';
 import instance from '../../interceptor/interceptor'; // Ensure this interceptor is set up correctly
 import LeadCard from '../../component/LeadCard';
-
+import { useNavigation } from '@react-navigation/native';
 export default function DetailScreen({route}) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true); // State for loading
   const {item, vehicleType} = route.params; // Destructure both item and vehicleType
-
+  const navigation =useNavigation()
   console.log(
     'Accept::>>',
     `/get-leads?vehicleType=${vehicleType}&status=${item.title}`,
@@ -40,7 +41,13 @@ export default function DetailScreen({route}) {
   console.log('Route Params:', route.params); // Log to check the values
 
   // Render function for FlatList
-  const renderItem = ({item}) => <LeadCard lead={item} />;
+  const renderItem = ({ item }) => (
+    <TouchableOpacity 
+      onPress={() => navigation.navigate('Details', { leadId: item._id })} // Navigate to the detail screen
+    >
+      <LeadCard lead={item} />
+    </TouchableOpacity>
+  );
 
   return (
     <View style={styles.container}>
