@@ -163,6 +163,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     color: 'red',
+    fontSize: 10,
   },
   errDropDown: {
     borderColor: colors.commonColor.red,

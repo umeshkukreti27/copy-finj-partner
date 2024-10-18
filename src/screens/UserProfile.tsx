@@ -107,6 +107,10 @@ const UserProfile = () => {
               value={formik.values.profession}
               onValueChange={formik.handleChange('profession')}
               onBlur={() => formik.handleBlur('profession')}
+              error={formik.touched.profession && !!formik.errors.profession}
+              errMessage={(
+                formik.touched.profession && formik.errors.profession
+              )?.toString()}
             />
             <PaperInput
               label="Pincode*"
@@ -139,13 +143,23 @@ const UserProfile = () => {
               value={formik.values.profession}
               onValueChange={formik.handleChange('profession')}
               onBlur={() => formik.handleBlur('profession')}
+              error={formik.touched.profession && !!formik.errors.profession}
+              errMessage={(
+                formik.touched.profession && formik.errors.profession
+              )?.toString()}
             />
             <PickerSelect
               items={[]}
               placeholder="Company Type*"
-              value={formik.values.profession}
-              onValueChange={formik.handleChange('profession')}
-              onBlur={() => formik.handleBlur('profession')}
+              value={formik.values.company.type}
+              onValueChange={formik.handleChange('company.type')}
+              onBlur={() => formik.handleBlur('company.type')}
+              error={
+                formik.touched.company?.type && !!formik.errors.company?.type
+              }
+              errMessage={(
+                formik.touched.company?.type && formik.errors.company?.type
+              )?.toString()}
             />
             <PaperInput
               label="Comapny SPOC*"
