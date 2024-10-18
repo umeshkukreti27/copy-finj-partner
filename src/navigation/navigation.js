@@ -77,7 +77,7 @@ function BottomTab() {
 
       <CurvedBottomBar.Screen
         name="Profile"
-        component={() => <Profile />}
+        component={Profile}
         position="RIGHT"
       />
     </CurvedBottomBar.Navigator>
