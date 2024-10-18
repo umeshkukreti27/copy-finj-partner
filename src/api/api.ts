@@ -51,3 +51,5 @@ export async function getPartners() {
     throw new Error(error);
   }
 }
+
+function getUserDetails() {}

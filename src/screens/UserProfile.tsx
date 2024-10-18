@@ -23,7 +23,6 @@ import Layout from '../component/Layout';
 const UserProfile = () => {
   const initialValues = {
     name: '',
-    mobile: '',
     type: 'Individual', // 'Individual' or 'Company'
     email: '',
     profession: '',
