@@ -5,7 +5,7 @@ import instance from '../../interceptor/interceptor';
 const Details = (props) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true); // Loading state
-
+  const imageURL="https://1763-115-245-193-141.ngrok-free.app/"
   const handleApiCall = async () => {
     try {
       const response = await instance.get(`/lead-detail/${props?.route?.params?.leadId}`);
@@ -66,24 +66,24 @@ const Details = (props) => {
       </View>
 
       {/* Partner and Lender Details */}
-      {/* <View style={styles.card}>
+      <View style={styles.card}>
         <Text style={styles.cardTitle}>Partner and Lender Details</Text>
         <Text style={styles.item}>
-          <Text style={styles.label}>Partner ID:</Text> {handleText(data?.partner)}
+          <Text style={styles.label}>Partner ID:</Text> {handleText(data?.partner?._id)}
         </Text>
         <Text style={styles.item}>
-          <Text style={styles.label}>Lender ID:</Text> {handleText(data?.lender)}
+          <Text style={styles.label}>Lender ID:</Text> {handleText(data?.lender?.id ?? "_")}
         </Text>
-      </View> */}
+      </View>
 
       {/* PAN and Aadhaar Information */}
-      {/* <View style={styles.card}>
+      <View style={styles.card}>
         <Text style={styles.cardTitle}>PAN and Aadhaar Details</Text>
         <Text style={styles.item}>
           <Text style={styles.label}>PAN Number:</Text> {handleText(data?.pan?.number)}
         </Text>
         {data?.pan?.image && (
-          <Image source={{ uri: data.pan.image }} style={styles.image} />
+          <Image source={{ uri: `${imageURL}${data?.pan?.image}` }} style={styles.image} />
         )}
         <Text style={styles.item}>
           <Text style={styles.label}>Aadhaar Number:</Text> {handleText(data?.aadhaar?.number)}
@@ -92,18 +92,18 @@ const Details = (props) => {
           <Text style={styles.label}>Aadhaar Front:</Text>
         </Text>
         {data?.aadhaar?.front && (
-          <Image source={{ uri: data.aadhaar.front }} style={styles.image} />
+          <Image source={{ uri: `${imageURL}${data?.aadhaar?.front}` }} style={styles.image} />
         )}
         <Text style={styles.item}>
           <Text style={styles.label}>Aadhaar Back:</Text>
         </Text>
         {data?.aadhaar?.back && (
-          <Image source={{ uri: data.aadhaar.back }} style={styles.image} />
+          <Image source={{ uri:`${imageURL}${data?.aadhaar?.back}` }} style={styles.image} />
         )}
-      </View> */}
+      </View>
 
       {/* Financial and Loan Information */}
-      {/* <View style={styles.card}>
+      <View style={styles.card}>
         <Text style={styles.cardTitle}>Loan and Financial Information</Text>
         <Text style={styles.item}>
           <Text style={styles.label}>CIBIL Score:</Text> {handleText(data?.cibil)}
@@ -117,7 +117,32 @@ const Details = (props) => {
         <Text style={styles.item}>
           <Text style={styles.label}>Registration Number:</Text> {handleText(data?.regNo)}
         </Text>
-      </View> */}
+      </View>
+
+      {
+      data &&  data?.leadLogs && data?.leadLogs.map((val,index)=>{
+          <View style={styles.card} key={index}>
+          <Text style={styles.cardTitle}>Loan and Financial Information</Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>CIBIL Score:</Text> 
+          </Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>Loan Amount:</Text> 
+          </Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>Status:</Text> 
+          </Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>Registration Number:</Text> {handleText(data?.regNo)}
+          </Text>
+        </View>
+        })
+       
+      }
+      
+
+      {/* leadLogs */}
+
     </ScrollView>
   );
 };
