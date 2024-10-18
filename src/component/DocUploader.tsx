@@ -44,6 +44,7 @@ const DocUploader: React.FC<DocUploaderProps> = ({
         maxWidth: 300,
         maxHeight: 300,
         quality: 1,
+        includeBase64: true,
         // includeBase64: true,
       });
 
@@ -52,18 +53,14 @@ const DocUploader: React.FC<DocUploaderProps> = ({
       } else if (response.errorCode) {
         console.log('ImagePicker Error: ', response.errorMessage);
       } else if (response.assets && response.assets.length > 0) {
-        const uri = response?.assets?.[0]?.uri ?? '';
+        const uri = response?.assets?.[0]?.base64 ?? '';
         setImageUri(uri);
 
         // const fetchData = await fetch(uri);
         // const file = await fetchData.blob();
 
         console.log(response?.assets?.[0], 'filefilefile');
-        onImageSelect({
-          name: response?.assets?.[0]?.fileName,
-          type: response?.assets?.[0]?.type,
-          uri: response?.assets?.[0]?.uri,
-        });
+        onImageSelect(response?.assets?.[0]?.base64);
         handleClose();
       }
     } catch (error) {
@@ -78,7 +75,7 @@ const DocUploader: React.FC<DocUploaderProps> = ({
         maxWidth: 300,
         maxHeight: 300,
         quality: 1,
-        // includeBase64: true,
+        includeBase64: true,
       },
       response => {
         if (response.didCancel) {
@@ -88,13 +85,9 @@ const DocUploader: React.FC<DocUploaderProps> = ({
         } else if (response.assets && response.assets.length > 0) {
           handleClose();
 
-          const uri = response?.assets?.[0]?.uri ?? '';
+          const uri = response?.assets?.[0]?.base64 ?? '';
           setImageUri(uri);
-          onImageSelect({
-            name: response?.assets?.[0]?.fileName,
-            type: response?.assets?.[0]?.type,
-            uri: response?.assets?.[0]?.uri,
-          });
+          onImageSelect(response?.assets?.[0]?.base64);
         }
       },
     );

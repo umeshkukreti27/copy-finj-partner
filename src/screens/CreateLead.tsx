@@ -12,6 +12,7 @@ import Spacer from '../component/Spacer';
 import {CreateLeadSchema} from '../component/schema';
 import PaperRadioButtons from '../component/PaperRadioButtons';
 import LendersTable from '../component/lendersTable';
+import {createLead} from '../api/api';
 
 const CreateLead = () => {
   // Define initial values for the form
@@ -19,9 +20,6 @@ const CreateLead = () => {
     fname: '',
     lname: '',
     mobile: '',
-    source: '',
-    partner: '',
-    lender: '',
     pan: {
       number: '',
       image: '',
@@ -31,17 +29,9 @@ const CreateLead = () => {
       front: '',
       back: '',
     },
-    cibil: '',
     loanAmount: '',
-    status: '',
     regNo: '',
-    paymentStatus: '',
-    disbursedDate: '',
-    rc: {
-      number: '',
-      image: '',
-    },
-    leadType: '',
+    lender: '',
   };
 
   // Initialize Formik with initial values, validation schema, and onSubmit function
@@ -50,6 +40,7 @@ const CreateLead = () => {
     validationSchema: CreateLeadSchema,
     onSubmit(values, formikHelpers) {
       console.log('Form Submitted', values);
+      createLead(values);
     },
   });
 
@@ -238,7 +229,7 @@ const CreateLead = () => {
                 formik.touched.lender && formik.errors.lender
               )?.toString()}
             />
-            <LendersTable />
+            {/* <LendersTable /> */}
           </View>
         )}
 
