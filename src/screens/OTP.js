@@ -1,12 +1,31 @@
 import {View, Text, Image} from 'react-native';
-import React, {useState} from 'react';
+import React, {useContext, useState} from 'react';
 import MainLayout from '../component/MainLayout';
 import OTPInput from '../component/OtpInput';
 import PaperButton from '../component/PaperButton';
 import colors from '../component/colors';
+import {verifyOTP} from '../api/api';
+import {navigationRef} from '../navigation/navigationRef';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {AuthContext} from '../store/auth';
 
 const OTP = () => {
   const [otp, setOtp] = useState('');
+  const {isLoggedIn, loading, login} = useContext(AuthContext);
+
+  async function handleConfirm() {
+    try {
+      const response = await verifyOTP(otp);
+      console.log('verify otp success', response);
+      if (response?.success) {
+        console.log(response.data);
+        login(response.data);
+        navigationRef.navigate('Onboarding');
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }
   return (
     <MainLayout>
       <View
@@ -44,7 +63,9 @@ const OTP = () => {
       </View>
       <View style={{backgroundColor: 'white', padding: 10}}>
         <PaperButton
-          onPress={() => {}}
+          onPress={() => {
+            handleConfirm();
+          }}
           variant="primary"
           color={colors.commonColor.primaryBackground}
           label="Verify"
