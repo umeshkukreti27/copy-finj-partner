@@ -6,7 +6,7 @@ import Layout from './Layout';
 type PaperRadioButtonsProps = {
   firstValue: string;
   secondValue: string;
-  heading: string;
+  heading?: string;
   onPress: (val?: any) => void;
   checked: string;
   disable?: boolean;
@@ -21,14 +21,14 @@ const PaperRadioButtons = ({
 }: PaperRadioButtonsProps) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>{heading}</Text>
+      {!!heading && <Text style={styles.heading}>{heading}</Text>}
       <View style={styles.radioContainer}>
         <View style={styles.radio}>
           <RadioButton
             value={firstValue}
             status={checked === firstValue ? 'checked' : 'unchecked'}
             onPress={() => onPress(firstValue)}
-            color={colors.commonColor.blue}
+            color={colors.commonColor.commonPrimary}
             disabled={disable}
           />
           <Text style={styles.text}>{firstValue}</Text>
@@ -38,7 +38,7 @@ const PaperRadioButtons = ({
             value={secondValue}
             status={checked === secondValue ? 'checked' : 'unchecked'}
             onPress={() => onPress(secondValue)}
-            color={colors.commonColor.blue}
+            color={colors.commonColor.commonPrimary}
             disabled={disable}
           />
           <Text style={styles.text}>{secondValue}</Text>

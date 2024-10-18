@@ -38,6 +38,7 @@ const CreateLead = () => {
   const formik = useFormik({
     initialValues,
     validationSchema: CreateLeadSchema,
+    enableReinitialize: true,
     onSubmit(values, formikHelpers) {
       console.log('Form Submitted', values);
       createLead(values);

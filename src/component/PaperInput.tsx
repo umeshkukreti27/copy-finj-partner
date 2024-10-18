@@ -75,5 +75,6 @@ const styles = StyleSheet.create({
   },
   errorText: {
     color: 'red',
+    fontSize: 10,
   },
 });
