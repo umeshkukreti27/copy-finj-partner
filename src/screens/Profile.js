@@ -3,6 +3,7 @@ import Tractor from './tabs/tractor';
 import Truck from './tabs/truck';
 import {View} from 'react-native';
 import MainLayout from '../component/MainLayout';
+import Car from './tabs/car';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -22,7 +23,7 @@ function Tabs() {
       }}>
       <Tab.Screen name="Tractor" component={Tractor} />
       <Tab.Screen name="Truck" component={Truck} />
-      <Tab.Screen name="Car" component={Truck} />
+      <Tab.Screen name="Car" component={Car} />
     </Tab.Navigator>
   );
 }

@@ -1,4 +1,4 @@
-import React, {useContext} from 'react';
+import React, { useContext } from 'react';
 import {
   Alert,
   Animated,
@@ -6,18 +6,18 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
-import {CurvedBottomBar} from 'react-native-curved-bottom-bar';
+import { CurvedBottomBar } from 'react-native-curved-bottom-bar';
 import Dashboard from '../screens/Dashboard';
 import Profile from '../screens/Profile';
-import {createStackNavigator} from '@react-navigation/stack';
+import { createStackNavigator } from '@react-navigation/stack';
 import Login from '../screens/Login';
 import OTP from '../screens/OTP';
 import CreateLead from '../screens/CreateLead';
-import {navigationRef} from './navigationRef';
+import { navigationRef } from './navigationRef';
 import UserProfile from '../screens/UserProfile';
 import Onboarding from '../screens/Onboarding';
-import {AuthContext} from '../store/auth';
-import Payout from '../screens/Payout';
+import { AuthContext } from '../store/auth';
+import DetailScreen from '../screens/tabs/DetailScreen';
 
 const Stack = createStackNavigator();
 
@@ -34,9 +34,9 @@ function BottomTab() {
         break;
     }
 
-    return <Image source={icon} style={{height: 24, width: 24}} />;
+    return <Image source={icon} style={{ height: 24, width: 24 }} />;
   };
-  const renderTabBar = ({routeName, selectedTab, navigate}) => {
+  const renderTabBar = ({ routeName, selectedTab, navigate }) => {
     return (
       <TouchableOpacity
         onPress={() => navigate(routeName)}
@@ -56,14 +56,14 @@ function BottomTab() {
       bgColor="white"
       initialRouteName="Dashboard"
       borderTopLeftRight
-      renderCircle={({selectedTab, navigate}) => (
+      renderCircle={({ selectedTab, navigate }) => (
         <Animated.View style={styles.btnCircleUp}>
           <TouchableOpacity
             style={styles.button}
             onPress={() => navigationRef.navigate('CreateLead')}>
             <Image
               source={require('../assets/plus.png')}
-              style={{height: 24, width: 24}}
+              style={{ height: 24, width: 24 }}
             />
           </TouchableOpacity>
         </Animated.View>
@@ -85,7 +85,7 @@ function BottomTab() {
 }
 
 const RootNavigator = () => {
-  const {isLoggedIn, loading} = useContext(AuthContext);
+  const { isLoggedIn, loading } = useContext(AuthContext);
   console.log(isLoggedIn, loading);
   if (loading) {
     return null; // or a loading spinner
@@ -95,12 +95,12 @@ const RootNavigator = () => {
       {!isLoggedIn ? (
         <>
           <Stack.Screen
-            options={{headerShown: false}}
+            options={{ headerShown: false }}
             name="login"
             component={Login}
           />
           <Stack.Screen
-            options={{headerShown: false}}
+            options={{ headerShown: false }}
             name="OTP"
             component={OTP}
           />
@@ -108,26 +108,17 @@ const RootNavigator = () => {
       ) : (
         <>
           <Stack.Screen
-            options={{headerShown: false}}
+            options={{ headerShown: false }}
             name="BottomTabs"
             component={BottomTab}
           />
           <Stack.Screen name="Onboarding" component={Onboarding} />
+          <Stack.Screen name="DetailScreen" component={DetailScreen} />
           <Stack.Screen
             name="UserProfile"
             component={UserProfile}
             options={{
               title: 'Basic Detail',
-              headerTitleStyle: {
-                fontSize: 16,
-              },
-            }}
-          />
-          <Stack.Screen
-            name="Payout"
-            component={Payout}
-            options={{
-              title: 'Payout Calculator',
               headerTitleStyle: {
                 fontSize: 16,
               },
