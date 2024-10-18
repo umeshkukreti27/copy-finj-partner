@@ -74,7 +74,7 @@ const BasicDetail = () => {
           onPress={formik.handleSubmit}
           variant="primary"
           color={colors.commonColor.primaryBackground}
-          label="Submit"
+          label="Update"
           textColor={colors.commonColor.secondaryBackground}
         />
       </View>

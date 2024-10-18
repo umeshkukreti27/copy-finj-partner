@@ -10,8 +10,6 @@ import DocUploader from '../component/DocUploader';
 import PickerSelect from '../component/PickerSelect';
 import Spacer from '../component/Spacer';
 import {CreateLeadSchema} from '../component/schema';
-import PaperRadioButtons from '../component/PaperRadioButtons';
-import LendersTable from '../component/lendersTable';
 import {createLead} from '../api/api';
 
 const CreateLead = () => {
