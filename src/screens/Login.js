@@ -1,12 +1,23 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import {View, Text, StyleSheet} from 'react-native';
+import React from 'react';
+import MainLayout from '../component/MainLayout';
 
 const Login = () => {
+  console.log('login called');
   return (
-    <View>
+    <MainLayout>
+      <View style={styles.container}></View>
       <Text>Login</Text>
-    </View>
-  )
-}
+    </MainLayout>
+  );
+};
 
-export default Login
+export default Login;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
