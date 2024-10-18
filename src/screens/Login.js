@@ -19,14 +19,6 @@ const Login = () => {
   const [mobileNumber, setMobileNumber] = useState('');
   const [isChecked, setIsChecked] = useState(false);
 
-  useEffect(() => {
-    const clearStorage = async () => {
-      await AsyncStorage.clear();
-    };
-
-    clearStorage();
-  }, []);
-
   const handleConfirm = async () => {
     try {
       const response = await auth(mobileNumber);

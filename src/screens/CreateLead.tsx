@@ -20,6 +20,7 @@ const CreateLead = () => {
     fname: '',
     lname: '',
     mobile: '',
+    cibil: '',
     pan: {
       number: '',
       image: '',
@@ -39,7 +40,6 @@ const CreateLead = () => {
     initialValues,
     validationSchema: CreateLeadSchema,
     onSubmit(values, formikHelpers) {
-      console.log('Form Submitted', values);
       createLead(values);
     },
   });
@@ -150,6 +150,18 @@ const CreateLead = () => {
           value={formik.values.pan.image}
           onImageSelect={uri => formik.setFieldValue('pan.image', uri)}
           onBlur={formik.handleBlur('pan.image')}
+        />
+        <PaperInput
+          label="Cibil Number"
+          value={formik.values.cibil}
+          onChangeText={formik.handleChange('cibil')}
+          onBlur={formik.handleBlur('cibil')}
+          error={
+            formik.touched.aadhaar?.number && !!formik.errors.aadhaar?.number
+          }
+          errMessage={(
+            formik.touched.aadhaar?.number && formik.errors.aadhaar?.number
+          )?.toString()}
         />
 
         {/* Aadhaar Section */}

@@ -9,17 +9,12 @@ const instance = axios.create({
 
 instance.interceptors.request.use(
   async function (config) {
-    const tempToken = await AsyncStorage.getItem('temp-token');
     const userData = await AsyncStorage.getItem('user-data');
 
-    console.log(tempToken, userData);
-
     if (userData) {
-      let userToken = JSON.parse(userData)?.userToken;
+      let userToken = JSON.parse(userData);
 
       config.headers['Authorization'] = userToken;
-    } else if (tempToken) {
-      config.headers['Authorization'] = JSON.parse(tempToken);
     }
 
     console.log(config.headers);

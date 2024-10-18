@@ -34,13 +34,12 @@ export async function verifyOTP(otp: string, token: string) {
 }
 
 export async function createLead(body: any) {
-  console.log(body);
-
   try {
     const response = await instance.post(END_POINTS.CREATE_LEAD, body);
 
     return response.data;
   } catch (error: any) {
+    console.log(error);
     throw new Error(error);
   }
 }

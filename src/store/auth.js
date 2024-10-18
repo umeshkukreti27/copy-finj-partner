@@ -40,7 +40,7 @@ export const AuthProvider = ({children}) => {
 
   const logout = async () => {
     try {
-      await AsyncStorage.removeItem('userToken');
+      await AsyncStorage.removeItem('user-data');
       setIsLoggedIn(false);
     } catch (error) {
       console.error('Error removing token: ', error);
