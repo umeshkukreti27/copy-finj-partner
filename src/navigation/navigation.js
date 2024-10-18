@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import {
   Alert,
   Animated,
@@ -14,6 +14,8 @@ import Login from '../screens/Login';
 import OTP from '../screens/OTP';
 import CreateLead from '../screens/CreateLead';
 import {navigationRef} from './navigationRef';
+import Onboarding from '../screens/Onboarding';
+import {AuthContext} from '../store/auth';
 
 const Stack = createStackNavigator();
 
@@ -81,19 +83,26 @@ function BottomTab() {
 }
 
 const RootNavigator = () => {
+  const {isLoggedIn, loading} = useContext(AuthContext);
+
+  if (loading) {
+    return null; // or a loading spinner
+  }
   return (
     <Stack.Navigator>
-      <Stack.Screen
-        options={{headerShown: false}}
-        name="BottomTabs"
-        component={BottomTab}
-      />
       <Stack.Screen
         options={{headerShown: false}}
         name="login"
         component={Login}
       />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="BottomTabs"
+        component={BottomTab}
+      />
       <Stack.Screen name="CreateLead" component={CreateLead} />
+      <Stack.Screen name="Onboarding" component={Onboarding} />
+
       <Stack.Screen options={{headerShown: false}} name="OTP" component={OTP} />
     </Stack.Navigator>
   );
