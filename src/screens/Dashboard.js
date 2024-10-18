@@ -1,5 +1,11 @@
 import React from 'react';
-import {ScrollView, StyleSheet} from 'react-native';
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import {
   Card,
   Button,
@@ -9,10 +15,10 @@ import {
   Avatar,
 } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/FontAwesome'; // Import FontAwesome Icons
+import {navigationRef} from '../navigation/navigationRef';
 
 const Dashboard = () => {
   return (
-
     <ScrollView style={styles.container}>
       {/* Header Section */}
       <Card style={styles.headerCard}>
@@ -24,28 +30,31 @@ const Dashboard = () => {
       </Card>
 
       {/* Calculator Section */}
-      <ScrollView horizontal contentContainerStyle={styles.calculatorSection}>
-        <Card style={styles.calculatorCard}>
-          <Card.Content>
-            <Icon name="calculator" size={25} color="#6b52ae" />
-            <Text style={styles.calculatorText}>EMI Calculator</Text>
-          </Card.Content>
-        </Card>
+      <TouchableOpacity
+        style={styles.cardLayout}
+        onPressIn={() => {
+          navigationRef.navigate('Payout');
+        }}>
+        <Image
+          source={require('../assets/1176289.png')}
+          style={{height: 30, width: 50}}
+          resizeMode="contain"
+        />
+        <Text style={styles.textStyle}>Payout Calculator</Text>
+      </TouchableOpacity>
 
-        <Card style={styles.calculatorCard}>
-          <Card.Content>
-            <Icon name="percent" size={25} color="#6b52ae" />
-            <Text style={styles.calculatorText}>Offer Calculator</Text>
-          </Card.Content>
-        </Card>
-
-        <Card style={styles.calculatorCard}>
-          <Card.Content>
-            <Icon name="money" size={25} color="#6b52ae" />
-            <Text style={styles.calculatorText}>Payout Calculator</Text>
-          </Card.Content>
-        </Card>
-      </ScrollView>
+      <TouchableOpacity
+        style={styles.cardLayout}
+        onPressIn={() => {
+          navigationRef.navigate('UserProfile');
+        }}>
+        <Image
+          source={require('../assets/4667072.png')}
+          style={{height: 30, width: 50}}
+          resizeMode="contain"
+        />
+        <Text style={styles.textStyle}>KYC Pending</Text>
+      </TouchableOpacity>
 
       {/* KYC and Promotion Section */}
       <Card style={styles.promotionCard}>
@@ -100,6 +109,19 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     paddingBottom: 100,
   },
+  cardLayout: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 20,
+    borderWidth: 1,
+    borderColor: '#f2f2f2',
+    borderRadius: 10,
+    marginBottom: 20,
+  },
+  textStyle: {
+    fontSize: 18,
+    fontWeight: 800,
+  },
   headerCard: {
     marginBottom: 16,
     elevation: 4,
@@ -118,7 +140,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
   },
   calculatorCard: {
-    width: 120,
+    flex: 1,
     marginRight: 10,
     paddingVertical: 20,
     alignItems: 'center',
