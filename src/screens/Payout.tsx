@@ -4,43 +4,44 @@ import MainLayout from '../component/MainLayout';
 import colors from '../component/colors';
 import { useFormik } from 'formik';
 import PaperInput from '../component/PaperInput';
-import { Picker } from '@react-native-picker/picker'; // Use Picker for dropdowns
+import { Picker } from '@react-native-picker/picker';
 import Spacer from '../component/Spacer';
 import PaperButton from '../component/PaperButton';
 import axios from 'axios';
 import instance from '../interceptor/interceptor';
 import { useNavigation } from '@react-navigation/native';
+
 const Payout = () => {
   const initialValues = {
     loanAmount: '',
     productType: '',
     noOfFiles: '',
   };
-  const navigation=useNavigation()
+
+  const navigation = useNavigation();
 
   // API call handler
-// Update the fetchPayout function
-const fetchPayout = async (values) => {
-  try {
-    const response = await instance.get(
-      `/get-payout?vehicleType=${values.productType}&noOfFiles=${values.noOfFiles}`
-    );
-
-    console.log('API Response:', response?.data?.data);
-    
-    // Assuming response.data has the required data
-    const payoutData = response?.data?.data; // Store the response data
-
-    // Navigate to the BankCard screen and pass the payout data
-    navigation.navigate('BankCard', { payoutData });
-
-  } catch (error) {
-    console.error('API Error:', error);
-    Alert.alert('Error', 'Something went wrong. Please try again.');
-  }
-};
-
-
+  const fetchPayout = async (values) => {
+    try {
+      const response = await instance.get(
+        `/get-payout?vehicleType=${values.productType}&noOfFiles=${values.noOfFiles}`
+      );
+  
+      console.log('API Response:', response?.data?.data);
+      const payoutData = response?.data?.data;
+  
+      // Navigate to the BankCard screen and pass the payout data and loanAmount
+      if (payoutData && payoutData.length > 0) {
+        navigation.navigate('BankCard', { payoutData, loanAmount: values.loanAmount }); // Pass loanAmount here
+      } else {
+        Alert.alert('No Data', 'No payout data found for the selected criteria.');
+      }
+    } catch (error) {
+      console.error('API Error:', error);
+      Alert.alert('Error', 'Something went wrong. Please try again.');
+    }
+  };
+  
   const formik = useFormik({
     initialValues,
     onSubmit(values) {
@@ -52,6 +53,8 @@ const fetchPayout = async (values) => {
       const errors = {};
       if (!values.loanAmount) {
         errors.loanAmount = 'Loan Amount is required';
+      } else if (isNaN(values.loanAmount)) {
+        errors.loanAmount = 'Loan Amount must be a number';
       }
       if (!values.productType) {
         errors.productType = 'Product Type is required';
@@ -90,11 +93,12 @@ const fetchPayout = async (values) => {
           value={formik.values.loanAmount}
           onChangeText={formik.handleChange('loanAmount')}
           onBlur={formik.handleBlur('loanAmount')}
+          keyboardType="numeric" // Ensure keyboard is numeric
           error={formik.touched.loanAmount && !!formik.errors.loanAmount}
           errMessage={formik.touched.loanAmount && formik.errors.loanAmount?.toString()}
         />
 
-        {/* Dropdown for Product Type (Truck, Car, Tractor) */}
+        {/* Dropdown for Product Type */}
         <View style={styles.pickerContainer}>
           <Text style={styles.pickerLabel}>Product Type*</Text>
           <Picker

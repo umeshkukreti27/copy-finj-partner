@@ -6,7 +6,7 @@ import { useRoute } from '@react-navigation/native'; // Import useRoute
 const BankCard = () => {
   const route = useRoute(); // Get route object
   const { payoutData } = route.params || {}; // Destructure payoutData from params, provide default empty object
-  console.log("API Response::>>>>>>>>", payoutData);
+  console.log("API Response::>>>>>>>>",  route.params);
 
   // Check if payoutData is empty or missing required fields
   const isDataEmpty = !payoutData || payoutData.length === 0;
@@ -20,23 +20,27 @@ const BankCard = () => {
           payoutData.map((item, index) => {
             // Assuming each item in payoutData has a lender array and a payoutPercentage
             const lenderName = item.lender[0]?.name || "Unknown Lender"; // Modify according to your lender object structure
-
+            console.log("payoutPercentage:>>>",item)
             return (
               <Card key={index} style={styles.card}>
                 <View style={styles.cardContainer}>
                   <View style={styles.row}>
                     <View style={styles.amountSection}>
                       <Text style={styles.label}>Amount</Text>
-                      <Text style={styles.value}>₹</Text>
+                      <Text style={styles.value}>₹{(route?.params?.loanAmount)*((item?.payoutPercentage)/1)}</Text>
+                    </View>
+                    <View style={styles.amountSection}>
+                      <Text style={styles.label}>Bank</Text>
+                      <Text style={styles.value}>{item?.lender?.name??"_"}</Text>
                     </View>
                     <View style={styles.payoutSection}>
                       <Text style={styles.label}>Payout %</Text>
-                      {/* <Text style={styles.value}>{item.payoutPercentage}%</Text> */}
+                      <Text style={styles.value}>{item?.payoutPercentage?? "_"}%</Text>
                     </View>
                   </View>
                   <View style={styles.separator} />
                   <View style={styles.bankInfoSection}>
-                    <Avatar.Image size={24} source={require('./../assets/user.png')} />
+                  <Avatar.Image size={24} source={{ uri: item.lender.image }} />
                     {/* <Text style={styles.bankName}>{lenderName}</Text> */}
                   </View>
                 </View>
