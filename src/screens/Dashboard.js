@@ -5,13 +5,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import PaperButton from '../component/PaperButton';
 import {AuthContext} from '../store/auth';
 
-
-import PaperButton from '../component/PaperButton';
 import colors from '../component/colors';
 import {useNavigation} from '@react-navigation/native';
 
 const Dashboard = () => {
-    const {isLoggedIn, loading, logout} = useContext(AuthContext);
+  const {isLoggedIn, loading, logout} = useContext(AuthContext);
 
   const navigation = useNavigation();
   return (
