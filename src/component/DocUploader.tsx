@@ -120,8 +120,8 @@ const DocUploader: React.FC<DocUploaderProps> = ({
               onPress={onActionSheetHandler}>
               <View style={styles.placeholderContainer}>
                 <Text style={styles.text}>{label}</Text>
-                {!!imageUri && <UploadIcon height="15" />}
-                {!imageUri && (
+                {!imageUri && <UploadIcon height="15" />}
+                {!!imageUri && (
                   <View
                     style={{
                       flexDirection: 'row',
@@ -146,9 +146,9 @@ const DocUploader: React.FC<DocUploaderProps> = ({
                 )}
               </View>
             </TouchableOpacity>
-            {!!imageUri && (
+            {/* {!!imageUri && (
               <Image source={{uri: imageUri}} style={styles.image} />
-            )}
+            )} */}
           </View>
           {error && (
             <View style={{marginLeft: Layout.baseSize / 4}}>
@@ -172,7 +172,7 @@ const DocUploader: React.FC<DocUploaderProps> = ({
         <View style={styles.barIcon}>
           <BarIcon />
         </View>
-        <Text style={styles.heading}>Choose an Action</Text>
+        {/* <Text style={styles.heading}>Choose an Action</Text> */}
         <View style={styles.uploader}>
           <TouchableOpacity onPress={selectImageFromCamera}>
             <CameraIcon />
