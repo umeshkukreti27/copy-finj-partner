@@ -15,7 +15,6 @@ const OTP = props => {
   const {params} = navigation;
   const [otp, setOtp] = useState('');
   const {isLoggedIn, loading, login} = useContext(AuthContext);
-  console.log(navigation);
   async function handleConfirm() {
     try {
       const response = await verifyOTP(otp, route?.params?.token);
@@ -56,7 +55,6 @@ const OTP = props => {
 
             <OTPInput
               onChangeText={value => {
-                console.log('value', value);
                 setOtp(value);
               }}
               numberOfDigits={6}
