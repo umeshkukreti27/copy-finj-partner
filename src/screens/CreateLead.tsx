@@ -146,7 +146,7 @@ const CreateLead = () => {
             onPress={() => {
               setIsSecSelected(true);
               setIsFirstSelected(false);
-              formik.setFieldValue('leadType', "  I'll assign it to finj");
+              formik.setFieldValue('leadType', "I'll assign it to finj");
             }}>
             <Text
               style={{
