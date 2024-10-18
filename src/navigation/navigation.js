@@ -18,8 +18,8 @@ import UserProfile from '../screens/UserProfile';
 import Onboarding from '../screens/Onboarding';
 import {AuthContext} from '../store/auth';
 import DetailScreen from '../screens/tabs/DetailScreen';
+import UserDetail from '../screens/UserDetail';
 import Details from '../screens/tabs/Details';
-
 const Stack = createStackNavigator();
 
 function BottomTab() {
@@ -115,6 +115,16 @@ const RootNavigator = () => {
           />
           <Stack.Screen name="Onboarding" component={Onboarding} />
           <Stack.Screen name="DetailScreen" component={DetailScreen} />
+          <Stack.Screen
+            name="UserDetail"
+            component={UserDetail}
+            options={{
+              title: 'My Profile',
+              headerTitleStyle: {
+                fontSize: 16,
+              },
+            }}
+          />
           <Stack.Screen
             name="UserProfile"
             component={UserProfile}
