@@ -23,11 +23,11 @@ const OTPInput = ({
         focusStickBlinkingDuration={400}
         theme={{
           pinCodeContainerStyle: {
-            backgroundColor: colors.commonColor.secondaryBackground,
-            width: 40,
-            height: 40,
-            borderRadius: 12,
-            gap: 6,
+            backgroundColor: '#fff',
+            width: 45,
+            height: 45,
+            borderRadius: 4,
+            justifyContent: 'space-around',
           },
         }}
       />

@@ -14,6 +14,7 @@ import colors from '../component/colors';
 import {auth} from '../api/api';
 import {navigationRef} from '../navigation/navigationRef';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import PaperInput from '../component/PaperInput';
 
 const Login = () => {
   const [mobileNumber, setMobileNumber] = useState('');
@@ -42,29 +43,22 @@ const Login = () => {
       <View style={styles.container}>
         <View style={styles.logoContainer}>
           <Image
-            source={{
-              uri: 'https://assets.tractorjunction.com/finj/frontend/brandlogos/finj-logo.svg',
-            }}
+            source={require('../assets/ezgif-6-cf2949bc67.gif')}
             style={styles.logo}
+            resizeMethod="resize"
+            resizeMode="cover"
           />
         </View>
 
         <View
           style={{
-            flex: 0.4,
-            width: '100%',
             justifyContent: 'flex-end',
           }}>
           <View style={styles.inputContainer}>
             <Text style={styles.label}>Enter mobile number</Text>
-            <TextInput
+            <PaperInput
               placeholder="Mobile Number"
-              style={{
-                backgroundColor: 'white',
-                borderColor: 'black',
-                height: 45,
-                marginBottom: 10,
-              }}
+              style={{height: 60}}
               maxLength={10}
               keyboardType="phone-pad"
               value={mobileNumber}
@@ -85,43 +79,6 @@ const Login = () => {
             label="Confirm"
             textColor={colors.commonColor.secondaryBackground}
           />
-
-          <View style={styles.checkboxContainer}>
-            <Checkbox
-              status={isChecked ? 'checked' : 'unchecked'}
-              onPress={() => {
-                setIsChecked(!isChecked);
-              }}
-              color="blue"
-            />
-            <Text style={styles.termsText}>
-              By continuing, I agree to App's{' '}
-              <Text
-                style={styles.link}
-                onPress={() =>
-                  Linking.openURL('------------------url here--------------')
-                }>
-                Terms & Conditions
-              </Text>
-              ,{' '}
-              <Text
-                style={styles.link}
-                onPress={() =>
-                  Linking.openURL('------------------url here--------------')
-                }>
-                Terms of Use
-              </Text>{' '}
-              and{' '}
-              <Text
-                style={styles.link}
-                onPress={() =>
-                  Linking.openURL('------------------url here--------------')
-                }>
-                Privacy Policy
-              </Text>
-              .
-            </Text>
-          </View>
         </View>
       </View>
     </MainLayout>
@@ -133,20 +90,23 @@ export default Login;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'space-around',
-    alignItems: 'center',
+    // justifyContent: 'space-around',
+    // alignItems: 'center',
     padding: 20,
   },
   logoContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 0.4,
-    width: '100%',
-    marginTop: 40,
+    // flex: 0.4,
+    // width: '100%',
+    // marginTop: 40,
+    flex: 1,
   },
   logo: {
-    width: 150,
-    height: 75,
+    // height: '80%',
+    // height: 400,
+    // width: 200,
+    paddingLeft: 20,
   },
   logoText: {
     fontSize: 24,
@@ -154,7 +114,8 @@ const styles = StyleSheet.create({
   },
   inputContainer: {
     width: '100%',
-    flex: 0.6,
+    // flex: 0.6,
+    marginBottom: 10,
     justifyContent: 'flex-end',
   },
   label: {
@@ -173,7 +134,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   buttonText: {
-    color: '#fff',
     fontSize: 18,
   },
   checkboxContainer: {

@@ -137,6 +137,7 @@ const RootNavigator = () => {
           />
           <Stack.Screen
             name="CreateLead"
+            screenOptions={{presentation: 'modal'}}
             component={CreateLead}
             options={{
               title: 'Create Lead',

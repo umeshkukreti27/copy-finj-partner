@@ -53,40 +53,6 @@ const Dashboard = () => {
         <Text style={styles.textStyle}>KYC Pending</Text>
       </TouchableOpacity>
 
-      {/* KYC and Promotion Section */}
-      <Card style={styles.promotionCard}>
-        <Card.Content>
-          <Text style={styles.warningText}>
-            <Icon name="exclamation-circle" size={20} color="red" /> KYC
-            Pending!
-          </Text>
-          <Button onPress={() => {}} color="blue">
-            Complete now
-          </Button>
-        </Card.Content>
-      </Card>
-
-      {/* Credit Check Section */}
-      <Card style={styles.creditCheckCard}>
-        <Card.Content>
-          <Text style={styles.creditCheckText}>
-            Free Credit Check in a Few Clicks
-          </Text>
-          <Text>Instantly view credit reports at no cost</Text>
-          <TextInput
-            mode="outlined"
-            placeholder="Enter PAN Number"
-            style={styles.input}
-            left={<TextInput.Icon name="account-card-details" />}
-          />
-          <Button
-            mode="contained"
-            onPress={() => {}}
-            style={styles.checkNowButton}>
-            Check Now
-          </Button>
-        </Card.Content>
-      </Card>
       <View style={{padding: 8}}>
         <PaperButton
           onPress={() => navigationRef.navigate('UserDetail')}
@@ -97,12 +63,7 @@ const Dashboard = () => {
         />
       </View>
       {/* Earnings Section */}
-      <Card style={styles.earningsCard}>
-        <Card.Content>
-          <Text style={styles.earningsTitle}>Boost your Earnings</Text>
-          <Text>Disburse your cases to get payouts on-time, every-time.</Text>
-        </Card.Content>
-      </Card>
+
       <TouchableOpacity
         style={styles.cardLayout}
         onPressIn={() => {
