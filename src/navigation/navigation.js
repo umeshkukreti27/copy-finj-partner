@@ -16,38 +16,7 @@ const BottomTab = () => {
       {/* ===============mid============ */}
       <BottomStack.Screen name="Dashboard" component={Dashboard} />
       {/* ===============top============ */}
-      <BottomStack.Screen
-        name="Profile"
-        component={Profile}
-        options={{
-          tabBarButton: props => (
-            <TouchableOpacity
-              style={{
-                width: 60,
-                height: 60,
-                borderRadius: 30,
-                backgroundColor: '#FF6A88',
-                justifyContent: 'center',
-                alignItems: 'center',
-                position: 'absolute',
-                top: -60,
-                left: '50%',
-                marginLeft: -30,
-              }}>
-              <Text
-                style={{
-                  fontSize: 60,
-                  color: 'white',
-                  fontWeight: '600',
-                  position: 'relative',
-                  top: -8,
-                }}>
-                +
-              </Text>
-            </TouchableOpacity>
-          ),
-        }}
-      />
+      <BottomStack.Screen name="Profile" component={Profile} />
 
       <BottomStack.Screen name="OTP" component={Dashboard} />
     </BottomStack.Navigator>
@@ -59,15 +28,15 @@ const RootNavigator = () => {
     <Stack.Navigator>
       <Stack.Screen
         options={{headerShown: false}}
-        name="BottomTabs"
-        component={BottomTab}
-      />
-      <Stack.Screen
-        options={{headerShown: false}}
         name="login"
         component={Login}
       />
       <Stack.Screen options={{headerShown: false}} name="OTP" component={OTP} />
+      <Stack.Screen
+        options={{headerShown: false}}
+        name="BottomTabs"
+        component={BottomTab}
+      />
     </Stack.Navigator>
   );
 };

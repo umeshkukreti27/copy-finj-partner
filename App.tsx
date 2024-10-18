@@ -35,7 +35,11 @@ function App(): React.JSX.Element {
     <NavigationContainer>
       <PaperProvider>
         <SafeAreaView style={styles.mainContainer}>
-          <StatusBar barStyle={'light-content'} backgroundColor={'#fff'} />
+          <StatusBar
+            translucent
+            barStyle={'light-content'}
+            backgroundColor={'#fff'}
+          />
           <RootNavigator />
         </SafeAreaView>
       </PaperProvider>
