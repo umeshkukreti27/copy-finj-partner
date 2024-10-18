@@ -18,4 +18,11 @@ export const CreateLeadSchema = Yup.object().shape({
     .required('Loan Amount is required')
     .typeError('Loan Amount must be a number'),
   regNo: Yup.string().required('Registration Number is required'),
+  leadType: Yup.string(),
+  lender: Yup.string()
+    .required('Lender is required')
+    .when('leadType', {
+      is: "I'll do it by myself",
+      otherwise: schema => schema.notRequired(),
+    }),
 });
