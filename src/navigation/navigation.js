@@ -94,7 +94,16 @@ const RootNavigator = () => {
         name="login"
         component={Login}
       />
-      <Stack.Screen name="CreateLead" component={CreateLead} />
+      <Stack.Screen
+        name="CreateLead"
+        component={CreateLead}
+        options={{
+          title: 'Create Lead',
+          headerTitleStyle: {
+            fontSize: 16,
+          },
+        }}
+      />
       <Stack.Screen
         name="UserProfile"
         component={UserProfile}
