@@ -24,20 +24,18 @@ export default function DetailScreen({route}) {
     Apicall();
   }, []); // Only run on mount
 
-  // API Call Function
-  const Apicall = async () => {
-    try {
-      const response = await instance.get(
-        `/get-leads?vehicleType=${vehicleType}&status=${item.title}`,
-      );
-      console.log('API Response:', response?.data?.data); // Log the response data
-      setData(response?.data?.data || []); // Set to an empty array if no data
-    } catch (e) {
-      console.error('API Call Error:', e); // Better error logging
-    } finally {
-      setLoading(false); // Set loading to false after API call
-    }
-  };
+    // API Call Function
+    const Apicall = async () => {
+        try {
+            const response = await instance.get(`/get-leads?vehicleType=${vehicleType}&status=${item.title}`);
+            // console.log("API Response:", response?.data?.data); // Log the response data
+            setData(response?.data?.data || []); // Set to an empty array if no data
+        } catch (e) {
+            console.error("API Call Error:", e); // Better error logging
+        } finally {
+            setLoading(false); // Set loading to false after API call
+        }
+    };
 
   console.log('Route Params:', route.params); // Log to check the values
 
