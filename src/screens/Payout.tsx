@@ -1,15 +1,15 @@
-import { StyleSheet, Text, View, ScrollView, Alert } from 'react-native';
+import {StyleSheet, Text, View, ScrollView, Alert} from 'react-native';
 import React from 'react';
 import MainLayout from '../component/MainLayout';
 import colors from '../component/colors';
-import { useFormik } from 'formik';
+import {useFormik} from 'formik';
 import PaperInput from '../component/PaperInput';
-import { Picker } from '@react-native-picker/picker';
+import {Picker} from '@react-native-picker/picker';
 import Spacer from '../component/Spacer';
 import PaperButton from '../component/PaperButton';
 import axios from 'axios';
 import instance from '../interceptor/interceptor';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 
 const Payout = () => {
   const initialValues = {
@@ -19,52 +19,45 @@ const Payout = () => {
   };
 
   const navigation = useNavigation();
-
+  const formik = useFormik({
+    initialValues,
+    onSubmit(values) {
+      console.log('Form Values:', values);
+      // Call the API with the form values
+      fetchPayout();
+    },
+  });
   // API call handler
-  const fetchPayout = async (values) => {
+  const fetchPayout = async () => {
+    console.log(formik.values);
     try {
-      const response = await instance.get(
-        `/get-payout?vehicleType=${values.productType}&noOfFiles=${values.noOfFiles}`
+      console.log(
+        `/get-payout?vehicleType=${formik?.values?.productType}&noOfFiles=${formik?.values.noOfFiles}`,
       );
-  
+      const response = await instance.get(
+        `/get-payout?vehicleType=${formik?.values?.productType}&noOfFiles=${formik?.values.noOfFiles}`,
+      );
+
       console.log('API Response:', response?.data?.data);
       const payoutData = response?.data?.data;
-  
+
       // Navigate to the BankCard screen and pass the payout data and loanAmount
       if (payoutData && payoutData.length > 0) {
-        navigation.navigate('BankCard', { payoutData, loanAmount: values.loanAmount }); // Pass loanAmount here
+        navigation.navigate('BankCard', {
+          payoutData,
+          loanAmount: formik?.values?.loanAmount,
+        }); // Pass loanAmount here
       } else {
-        Alert.alert('No Data', 'No payout data found for the selected criteria.');
+        Alert.alert(
+          'No Data',
+          'No payout data found for the selected criteria.',
+        );
       }
     } catch (error) {
       console.error('API Error:', error);
       Alert.alert('Error', 'Something went wrong. Please try again.');
     }
   };
-  
-  const formik = useFormik({
-    initialValues,
-    onSubmit(values) {
-      console.log('Form Values:', values);
-      // Call the API with the form values
-      fetchPayout(values);
-    },
-    validate: values => {
-      const errors = {};
-      if (!values.loanAmount) {
-        errors.loanAmount = 'Loan Amount is required';
-      } else if (isNaN(values.loanAmount)) {
-        errors.loanAmount = 'Loan Amount must be a number';
-      }
-      if (!values.productType) {
-        errors.productType = 'Product Type is required';
-      }
-      if (!values.noOfFiles) {
-        errors.noOfFiles = 'No of Files is required';
-      }
-      return errors;
-    },
-  });
 
   return (
     <MainLayout>
@@ -73,17 +66,25 @@ const Payout = () => {
         <Text style={styles.subTitle}>Your Payout Amount</Text>
       </View>
 
-      <ScrollView style={styles.formContainer} contentContainerStyle={{ paddingBottom: 100 }}>
+      <ScrollView
+        style={styles.formContainer}
+        contentContainerStyle={{paddingBottom: 100}}>
         {/* Info Cards */}
         <View style={styles.infoContainer}>
           <View style={styles.infoCard}>
-            <Text style={styles.infoText}>Estimate your Payout in one simple step</Text>
+            <Text style={styles.infoText}>
+              Estimate your Payout in one simple step
+            </Text>
           </View>
-          <View style={[styles.infoCard, { backgroundColor: '#ebfaeb' }]}>
-            <Text style={styles.infoText}>Analyse the bank which helps you earn the most</Text>
+          <View style={[styles.infoCard, {backgroundColor: '#ebfaeb'}]}>
+            <Text style={styles.infoText}>
+              Analyse the bank which helps you earn the most
+            </Text>
           </View>
-          <View style={[styles.infoCard, { backgroundColor: '#f7eceb' }]}>
-            <Text style={styles.infoText}>Know your exact payout percentage & scheme for each bank</Text>
+          <View style={[styles.infoCard, {backgroundColor: '#f7eceb'}]}>
+            <Text style={styles.infoText}>
+              Know your exact payout percentage & scheme for each bank
+            </Text>
           </View>
         </View>
 
@@ -95,7 +96,9 @@ const Payout = () => {
           onBlur={formik.handleBlur('loanAmount')}
           keyboardType="numeric" // Ensure keyboard is numeric
           error={formik.touched.loanAmount && !!formik.errors.loanAmount}
-          errMessage={formik.touched.loanAmount && formik.errors.loanAmount?.toString()}
+          errMessage={
+            formik.touched.loanAmount && formik.errors.loanAmount?.toString()
+          }
         />
 
         {/* Dropdown for Product Type */}
@@ -103,8 +106,9 @@ const Payout = () => {
           <Text style={styles.pickerLabel}>Product Type*</Text>
           <Picker
             selectedValue={formik.values.productType}
-            onValueChange={(itemValue) => formik.setFieldValue('productType', itemValue)}
-          >
+            onValueChange={itemValue =>
+              formik.setFieldValue('productType', itemValue)
+            }>
             <Picker.Item label="Select Product Type" value="" />
             <Picker.Item label="Truck" value="Truck" />
             <Picker.Item label="Car" value="Car" />
@@ -120,12 +124,13 @@ const Payout = () => {
           <Text style={styles.pickerLabel}>No of Files*</Text>
           <Picker
             selectedValue={formik.values.noOfFiles}
-            onValueChange={(itemValue) => formik.setFieldValue('noOfFiles', itemValue)}
-          >
+            onValueChange={itemValue =>
+              formik.setFieldValue('noOfFiles', itemValue)
+            }>
             <Picker.Item label="Select No of Files" value="" />
             <Picker.Item label="1 to 2" value="1 to 2" />
             <Picker.Item label="2 to 4" value="2 to 4" />
-            <Picker.Item label="4+" value="4+" />
+            <Picker.Item label="4+" value="4 and more" />
           </Picker>
           {formik.touched.noOfFiles && formik.errors.noOfFiles ? (
             <Text style={styles.errorText}>{formik.errors.noOfFiles}</Text>

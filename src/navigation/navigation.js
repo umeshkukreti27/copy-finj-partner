@@ -170,7 +170,7 @@ const RootNavigator = () => {
               },
             }}
           />
-            <Stack.Screen
+          <Stack.Screen
             name="Payout"
             component={Payout}
             options={{
@@ -191,12 +191,12 @@ const RootNavigator = () => {
               },
             }}
           />
- <Stack.Screen
+          <Stack.Screen
             name="BankCard"
             screenOptions={{presentation: 'modal'}}
             component={BankCard}
             options={{
-              title: 'BankCard',
+              title: 'Payout Details',
               headerTitleStyle: {
                 fontSize: 16,
               },
