@@ -108,7 +108,7 @@ function BottomTab() {
 const RootNavigator = () => {
   const {isLoggedIn, loading, userData, logout} = useContext(AuthContext);
   console.log(isLoggedIn, loading);
-  if (loading && !userData) {
+  if (loading) {
     return null; // or a loading spinner
   }
   return (
@@ -125,10 +125,6 @@ const RootNavigator = () => {
             name="OTP"
             component={OTP}
           />
-        </>
-      ) : !userData?.pan ? (
-        <>
-          <Stack.Screen name="Onboarding" component={Onboarding} />
         </>
       ) : (
         <>
