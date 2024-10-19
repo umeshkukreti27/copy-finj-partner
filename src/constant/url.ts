@@ -18,10 +18,9 @@ export const professionOptions = [
 ];
 
 export const bankList = [
-  {label: 'Bank of America', value: 'bank_of_america'},
-  {label: 'Chase Bank', value: 'chase_bank'},
-  {label: 'Wells Fargo', value: 'wells_fargo'},
-  {label: 'Citibank', value: 'citibank'},
+  {label: 'Bank of America', value: 'Bank of America'},
+  {label: 'Chase Bank', value: 'Chase Bank'},
+  {label: 'Wells Fargo', value: 'Wells Fargo'},
 ];
 
 export const proprietorship = [
