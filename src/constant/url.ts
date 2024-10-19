@@ -3,7 +3,7 @@ export const END_POINTS = {
   OTP: '/otp-verification',
   CREATE_LEAD: '/create-lead',
   GET_PARTNER: '/get-lenders',
-  USER_DETAILS: '',
+  UPDATE_USER: '/verify-pan',
 };
 
 export const professionOptions = [

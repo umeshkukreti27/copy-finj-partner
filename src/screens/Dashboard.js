@@ -1,4 +1,4 @@
-import React, {useContext} from 'react';
+import React, {useContext, useRef} from 'react';
 import {
   Image,
   ScrollView,
@@ -8,12 +8,60 @@ import {
 } from 'react-native';
 import {Card, Text} from 'react-native-paper';
 import {navigationRef} from '../navigation/navigationRef';
-import PaperButton from '../component/PaperButton';
-import colors from '../component/colors';
 import {AuthContext} from '../store/auth';
+import ActionSheet, {ActionSheetRef} from 'react-native-actions-sheet';
+
+import {Linking} from 'react-native';
+import Layout from '../component/Layout';
+import {BarIcon, CameraIcon, Gallery} from '../component/icon';
 
 const Dashboard = () => {
   const {logout, userData} = useContext(AuthContext);
+
+  const onActionSheetHandler = () => {
+    actionSheetRef?.current?.show();
+  };
+
+  const handleClose = () => {
+    actionSheetRef?.current?.hide();
+  };
+  const actionSheetRef = useRef(null);
+
+  const shareReferralOnWhatsApp = referralCode => {
+    const message = `Hey, use my referral code: ${referralCode} to sign up and enjoy benefits!`;
+    const whatsappUrl = `whatsapp://send?text=${encodeURIComponent(message)}`;
+
+    Linking.openURL(whatsappUrl)
+      .then(() => {
+        console.log('WhatsApp opened');
+      })
+      .catch(err => {
+        console.error('Error opening WhatsApp', err);
+      });
+  };
+
+  const shareReferralViaSMS = referralCode => {
+    const message = `Hey, use my referral code: ${referralCode} to sign up and enjoy benefits!`;
+    const smsUrl = `sms:?body=${encodeURIComponent(message)}`;
+
+    Linking.openURL(smsUrl)
+      .then(() => {
+        console.log('SMS opened');
+      })
+      .catch(err => {
+        console.error('Error opening SMS', err);
+      });
+  };
+
+  // // Usage Example
+  // shareReferralViaSMS('REF12345');
+
+  // // Usage Example
+  // shareReferralOnWhatsApp('REF12345');
+
+  // // Usage Example
+  // shareReferralOnWhatsApp('REF12345');
+
   return (
     <ScrollView style={styles.container}>
       {/* Header Section */}
@@ -25,6 +73,46 @@ const Dashboard = () => {
           </View>
         </Card.Content>
       </Card>
+      {/* <View style={{flexDirection: 'row', gap: 20}}>
+        <TouchableOpacity
+          style={{
+            ...styles.cardLayout,
+            flex: 1,
+            flexDirection: 'column',
+          }}
+          onPressIn={() => {
+            navigationRef.navigate('Payout');
+          }}>
+          <Image
+            source={require('./../assets/rsIcon.png')}
+            style={{
+              width: 40,
+              height: 40,
+            }}
+          />
+          <Text>My Earning</Text>
+          <Text>1,20,000</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={{
+            ...styles.cardLayout,
+            flex: 1,
+            flexDirection: 'column',
+          }}
+          onPressIn={() => {
+            navigationRef.navigate('Payout');
+          }}>
+          <Image
+            source={require('./../assets/rsIcon.png')}
+            style={{
+              width: 40,
+              height: 40,
+            }}
+          />
+          <Text>My Earning</Text>
+          <Text>1,20,000</Text>
+        </TouchableOpacity>
+      </View> */}
 
       {/* Calculator Section */}
       <TouchableOpacity
@@ -53,15 +141,6 @@ const Dashboard = () => {
         <Text style={styles.textStyle}>KYC Pending</Text>
       </TouchableOpacity>
 
-      <View style={{padding: 8}}>
-        <PaperButton
-          onPress={() => navigationRef.navigate('UserDetail')}
-          variant="primary"
-          color={colors.commonColor.primaryBackground}
-          label="Submit"
-          textColor={colors.commonColor.secondaryBackground}
-        />
-      </View>
       {/* Earnings Section */}
 
       <TouchableOpacity
@@ -70,7 +149,7 @@ const Dashboard = () => {
           navigationRef.navigate('Details');
         }}>
         <Image
-          source={require('../assets/4667072.png')}
+          source={require('../assets/sales-leads.png')}
           style={{height: 30, width: 50}}
           resizeMode="contain"
         />
@@ -80,15 +159,32 @@ const Dashboard = () => {
       <TouchableOpacity
         style={styles.cardLayout}
         onPressIn={() => {
-          logout();
+          onActionSheetHandler();
         }}>
         <Image
-          source={require('../assets/4667072.png')}
+          source={require('../assets/refereal.png')}
           style={{height: 30, width: 50}}
           resizeMode="contain"
         />
-        <Text style={styles.textStyle}>Logout</Text>
+        <Text style={styles.textStyle}>Share & Earn</Text>
       </TouchableOpacity>
+
+      <ActionSheet
+        containerStyle={styles.actionsheetContainer}
+        ref={actionSheetRef}>
+        <View style={styles.barIcon}>
+          <BarIcon />
+        </View>
+        <View style={styles.uploader}>
+          <TouchableOpacity onPress={shareReferralOnWhatsApp}>
+            <CameraIcon />
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={shareReferralViaSMS}>
+            <Gallery />
+          </TouchableOpacity>
+        </View>
+      </ActionSheet>
     </ScrollView>
   );
 };
@@ -99,6 +195,11 @@ const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: '#fff',
     paddingBottom: 100,
+  },
+  actionsheetContainer: {
+    borderTopLeftRadius: Layout.baseSize * 2,
+    borderTopRightRadius: Layout.baseSize * 2,
+    paddingBottom: Layout.baseSize * 2,
   },
   cardLayout: {
     flexDirection: 'row',

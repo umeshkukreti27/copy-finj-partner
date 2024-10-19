@@ -1,5 +1,6 @@
-import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {Image, ScrollView, StyleSheet, Text, View, Clipboard} from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
+
 import PaperInput from '../../component/PaperInput';
 import PickerSelect from '../../component/PickerSelect';
 import {useFormik} from 'formik';
@@ -24,6 +25,7 @@ const BasicDetail = () => {
       value: '',
     },
     pincode: '',
+    referralCode: '',
   };
 
   const formik = useFormik({
@@ -61,6 +63,7 @@ const BasicDetail = () => {
   useEffect(() => {
     getUserData();
   }, []);
+
 
   return (
     <MainLayout>
@@ -113,6 +116,17 @@ const BasicDetail = () => {
           errMessage={(
             formik.touched.pincode && formik.errors.pincode
           )?.toString()}
+        />
+        <PaperInput
+          label="Referral Code"
+          value={formik.values.referralCode}
+          onChangeText={onClickRefferalCode}
+          onBlur={formik.handleBlur('referralCode')}
+          error={formik.touched.referralCode && !!formik.errors.referralCode}
+          errMessage={(
+            formik.touched.referralCode && formik.errors.referralCode
+          )?.toString()}
+          disabled
         />
       </ScrollView>
       <View style={{padding: 8}}>

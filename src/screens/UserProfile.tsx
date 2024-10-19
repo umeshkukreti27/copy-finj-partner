@@ -28,6 +28,8 @@ const UserProfile = () => {
     profession: '',
     spoc: '',
     pincode: '',
+
+    referralCode: '',
     company: {
       type: '',
       spocDetails: {
@@ -119,6 +121,18 @@ const UserProfile = () => {
               error={formik.touched.pincode && !!formik.errors.pincode}
               errMessage={(
                 formik.touched.pincode && formik.errors.pincode
+              )?.toString()}
+            />
+            <PaperInput
+              label="Referral Code"
+              value={formik.values.referralCode}
+              onChangeText={formik.handleChange('referralCode')}
+              onBlur={formik.handleBlur('referralCode')}
+              error={
+                formik.touched.referralCode && !!formik.errors.referralCode
+              }
+              errMessage={(
+                formik.touched.referralCode && formik.errors.referralCode
               )?.toString()}
             />
           </View>

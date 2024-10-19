@@ -4,6 +4,7 @@ import {
   Animated,
   Image,
   StyleSheet,
+  Text,
   TouchableOpacity,
 } from 'react-native';
 import {CurvedBottomBar} from 'react-native-curved-bottom-bar';
@@ -21,6 +22,8 @@ import DetailScreen from '../screens/tabs/DetailScreen';
 import UserDetail from '../screens/UserDetail';
 import Details from '../screens/tabs/Details';
 import Payout from '../screens/Payout';
+import BankCard from '../component/PayoutCard';
+import ImageScreen from '../screens/ImageScreen';
 const Stack = createStackNavigator();
 
 function BottomTab() {
@@ -74,6 +77,22 @@ function BottomTab() {
       <CurvedBottomBar.Screen
         name="Dashboard"
         position="LEFT"
+        options={{
+          headerRight: () => (
+            <TouchableOpacity
+              onPressIn={() => {
+                navigationRef.navigate('UserDetail');
+              }}>
+              <Image
+                source={{
+                  uri: 'https://uat3finj.tractorfirst.com/assets/images/people.jpg',
+                }}
+                style={{height: 40, width: 40, marginRight: 10}}
+                onPress={() => navigationRef.navigate('UserDetail')} // Example: Opening a drawer
+              />
+            </TouchableOpacity>
+          ),
+        }}
         component={() => <Dashboard />}
       />
 
@@ -81,13 +100,14 @@ function BottomTab() {
         name="Profile"
         component={Profile}
         position="RIGHT"
+        headerShown={false}
       />
     </CurvedBottomBar.Navigator>
   );
 }
 
 const RootNavigator = () => {
-  const {isLoggedIn, loading} = useContext(AuthContext);
+  const {isLoggedIn, loading, userData, logout} = useContext(AuthContext);
   console.log(isLoggedIn, loading);
   if (loading) {
     return null; // or a loading spinner
@@ -117,10 +137,31 @@ const RootNavigator = () => {
           <Stack.Screen name="Onboarding" component={Onboarding} />
           <Stack.Screen name="DetailScreen" component={DetailScreen} />
           <Stack.Screen
+            name="ImageScreen"
+            component={ImageScreen}
+            options={{
+              title: 'View Image',
+              headerTitleStyle: {
+                fontSize: 16,
+              },
+            }}
+          />
+          <Stack.Screen
             name="UserDetail"
             component={UserDetail}
             options={{
               title: 'My Profile',
+              headerRight: () => {
+                return (
+                  <TouchableOpacity
+                    style={{marginRight: 16}}
+                    onPressIn={() => {
+                      logout();
+                    }}>
+                    <Text>Logout</Text>
+                  </TouchableOpacity>
+                );
+              },
               headerTitleStyle: {
                 fontSize: 16,
               },
@@ -153,6 +194,17 @@ const RootNavigator = () => {
             component={CreateLead}
             options={{
               title: 'Create Lead',
+              headerTitleStyle: {
+                fontSize: 16,
+              },
+            }}
+          />
+          <Stack.Screen
+            name="BankCard"
+            screenOptions={{presentation: 'modal'}}
+            component={BankCard}
+            options={{
+              title: 'Payout Details',
               headerTitleStyle: {
                 fontSize: 16,
               },
