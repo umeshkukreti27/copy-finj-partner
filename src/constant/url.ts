@@ -22,3 +22,7 @@ export const bankList=[
   { label: 'Wells Fargo', value: 'wells_fargo' },
   { label: 'Citibank', value: 'citibank' },
 ]
+
+export const proprietorship=[
+  { label: 'proprietorship', value: 'proprietorship' },
+]
