@@ -83,6 +83,8 @@ const Login = () => {
               errMessage={(
                 formik.touched.number && formik.errors.number
               )?.toString()}
+              maxLength={10}
+              keyboardType="number-pad"
             />
           </View>
 

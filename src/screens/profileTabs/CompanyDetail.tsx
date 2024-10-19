@@ -1,4 +1,11 @@
-import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  ToastAndroid,
+  View,
+} from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
 import MainLayout from '../../component/MainLayout';
 import PickerSelect from '../../component/PickerSelect';
@@ -9,11 +16,13 @@ import colors from '../../component/colors';
 import Spacer from '../../component/Spacer';
 import Layout from '../../component/Layout';
 import instance from '../../interceptor/interceptor'; // Axios instance
-import { AuthContext } from '../../store/auth';
-import {proprietorship} from '../../constant/url'
+import {AuthContext} from '../../store/auth';
+import {proprietorship} from '../../constant/url';
+import {CompanySchema} from '../../component/schema';
 const CompanyDetail = () => {
   const [phoneNumber, setPhoneNumber] = useState('');
   const {userData} = useContext(AuthContext);
+  console.log('userData', userData);
 
   // Initial form values
   const initialValues = {
@@ -31,7 +40,9 @@ const CompanyDetail = () => {
   // Formik form handler
   const formik = useFormik({
     initialValues,
-    onSubmit: async (values) => {
+    enableReinitialize: true,
+    validationSchema: CompanySchema,
+    onSubmit: async values => {
       try {
         // Prepare data in the required structure for API
         const formData = {
@@ -45,11 +56,15 @@ const CompanyDetail = () => {
             },
           },
         };
-        console.log("formData:>>>>>>>",formData)
+        console.log('formData:>>>>>>>', formData);
         // Send the data to the API
         const response = await instance.put('/update-user', formData);
         console.log('API Response:', response.data);
-        alert('Details updated successfully');
+        if (response.status === 200) {
+          ToastAndroid.show('Details updated successfully', ToastAndroid.LONG);
+        } else {
+          ToastAndroid.show('Error submitting form:', ToastAndroid.LONG);
+        }
       } catch (error) {
         // Handle any API errors here
         console.error('Error submitting form:', error);
@@ -80,7 +95,9 @@ const CompanyDetail = () => {
           items={proprietorship}
           placeholder="Company Type*"
           value={formik.values.company.type}
-          onValueChange={(value) =>formik.setFieldValue('company.type',value.value)}
+          onValueChange={value =>
+            formik.setFieldValue('company.type', value.value)
+          }
           onBlur={() => formik.handleBlur('company.type')}
           error={formik.touched.company?.type && !!formik.errors.company?.type}
           errMessage={(
@@ -118,6 +135,7 @@ const CompanyDetail = () => {
             formik.touched.company?.spocDetails?.mobile &&
             formik.errors.company?.spocDetails?.mobile
           )?.toString()}
+          keyboardType="number-pad"
         />
 
         {/* SPOC Email Input */}
