@@ -1,5 +1,5 @@
 import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import PaperInput from '../../component/PaperInput';
 import PickerSelect from '../../component/PickerSelect';
 import {useFormik} from 'formik';
@@ -8,19 +8,45 @@ import Layout from '../../component/Layout';
 import Spacer from '../../component/Spacer';
 import colors from '../../component/colors';
 import PaperButton from '../../component/PaperButton';
+import {AuthContext} from '../../store/auth';
+import instance from '../../interceptor/interceptor';
+import {professionOptions} from '../../constant/url';
 
 const BasicDetail = () => {
+  const {userData} = useContext(AuthContext);
+  console.log(userData?._id, 'userDatauserData');
   const initialValues = {
     email: '',
-    profession: '',
+    profession: {
+      label: '',
+      value: '',
+    },
     pincode: '',
   };
+  const [name, setName] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
   const formik = useFormik({
     initialValues,
     onSubmit(values, formikHelpers) {
-      console.log('values', values);
+      console.log('values', {
+        ...values,
+        profession: formik?.values?.profession?.label,
+      });
     },
   });
+
+  async function getUserData() {
+    const data = await instance.get('/user-data');
+    setPhoneNumber(data?.data?.data?.mobile);
+    setName(data?.data?.data?.name);
+    formik?.setFieldValue('email', data?.data?.data?.email);
+    formik?.setFieldValue('profession.label', data?.data?.data?.profession);
+    formik?.setFieldValue('pincode', data?.data?.data?.pincode);
+  }
+
+  useEffect(() => {
+    getUserData();
+  }, []);
   return (
     <MainLayout>
       <ScrollView style={{padding: 8}}>
@@ -33,10 +59,10 @@ const BasicDetail = () => {
           />
           <Spacer />
           <Text style={{color: colors.commonColor.commonBlack}}>
-            Anjali Yadav
+            {name ?? '-'}
           </Text>
           <Text style={{color: colors.commonColor.commonBlack}}>
-            6392361257
+            {phoneNumber ?? '-'}
           </Text>
         </View>
         <PaperInput
@@ -48,14 +74,19 @@ const BasicDetail = () => {
           errMessage={(formik.touched.email && formik.errors.email)?.toString()}
         />
         <PickerSelect
-          items={[]}
+          items={professionOptions}
           placeholder="Profession"
-          value={formik.values.profession}
-          onValueChange={formik.handleChange('profession')}
+          value={formik.values.profession?.label}
+          onValueChange={value => {
+            formik.setFieldValue('profession', value);
+          }}
           onBlur={() => formik.handleBlur('profession')}
-          error={formik.touched.profession && !!formik.errors.profession}
+          error={
+            formik.touched.profession?.label &&
+            !!formik.errors.profession?.label
+          }
           errMessage={(
-            formik.touched.profession && formik.errors.profession
+            formik.touched.profession?.label && formik.errors.profession?.label
           )?.toString()}
         />
         <PaperInput

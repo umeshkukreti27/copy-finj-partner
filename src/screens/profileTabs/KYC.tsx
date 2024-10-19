@@ -1,5 +1,5 @@
 import {ScrollView, StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import React, {useEffect} from 'react';
 import MainLayout from '../../component/MainLayout';
 import PaperInput from '../../component/PaperInput';
 import {useFormik} from 'formik';
@@ -7,6 +7,7 @@ import DocUploader from '../../component/DocUploader';
 import colors from '../../component/colors';
 import PaperButton from '../../component/PaperButton';
 import Spacer from '../../component/Spacer';
+import instance from '../../interceptor/interceptor';
 
 const KYC = () => {
   const initialValues = {
@@ -21,6 +22,19 @@ const KYC = () => {
       console.log('values', values);
     },
   });
+
+  useEffect(() => {
+    async function getUserData() {
+      const data = await instance.get('/user-data');
+      console.log(data?.data?.data, '------------', 'gete data from hererer');
+      // setPhoneNumber(data?.data?.data?.mobile);
+      // setName(data?.data?.data?.name);
+      // formik?.setFieldValue('email', data?.data?.data?.email);
+      // formik?.setFieldValue('profession', data?.data?.data?.profession);
+      // formik?.setFieldValue('pincode', data?.data?.data?.pincode);
+    }
+    getUserData();
+  }, []);
   return (
     <MainLayout>
       <ScrollView style={{padding: 8}}>

@@ -1,5 +1,5 @@
 import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import React, {useEffect} from 'react';
 import MainLayout from '../../component/MainLayout';
 import PickerSelect from '../../component/PickerSelect';
 import PaperInput from '../../component/PaperInput';
@@ -8,6 +8,7 @@ import PaperButton from '../../component/PaperButton';
 import colors from '../../component/colors';
 import Spacer from '../../component/Spacer';
 import Layout from '../../component/Layout';
+import instance from '../../interceptor/interceptor';
 
 const CompanyDetail = () => {
   const initialValues = {
@@ -27,6 +28,20 @@ const CompanyDetail = () => {
       console.log('values', values);
     },
   });
+
+  async function getUserData() {
+    const data = await instance.get('/user-data');
+    console.log(data?.data?.data, '------------', 'gete data from hererer');
+    // setPhoneNumber(data?.data?.data?.mobile);
+    // setName(data?.data?.data?.name);
+    // formik?.setFieldValue('email', data?.data?.data?.email);
+    // formik?.setFieldValue('profession', data?.data?.data?.profession);
+    // formik?.setFieldValue('pincode', data?.data?.data?.pincode);
+  }
+
+  useEffect(() => {
+    getUserData();
+  }, []);
   return (
     <MainLayout>
       <ScrollView style={{padding: 8}}>

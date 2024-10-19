@@ -1,5 +1,5 @@
 import {StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import React, {useEffect} from 'react';
 import MainLayout from '../../component/MainLayout';
 import {ScrollView} from 'react-native-gesture-handler';
 import colors from '../../component/colors';
@@ -8,6 +8,7 @@ import PaperInput from '../../component/PaperInput';
 import PickerSelect from '../../component/PickerSelect';
 import DocUploader from '../../component/DocUploader';
 import PaperButton from '../../component/PaperButton';
+import instance from '../../interceptor/interceptor';
 
 const BankDetail = () => {
   const initialValues = {
@@ -27,6 +28,19 @@ const BankDetail = () => {
       console.log('values', values);
     },
   });
+
+  useEffect(() => {
+    async function getUserData() {
+      const data = await instance.get('/user-data');
+      console.log(data?.data?.data, '------------', 'gete data from hererer');
+      // setPhoneNumber(data?.data?.data?.mobile);
+      // setName(data?.data?.data?.name);
+      // formik?.setFieldValue('email', data?.data?.data?.email);
+      // formik?.setFieldValue('profession', data?.data?.data?.profession);
+      // formik?.setFieldValue('pincode', data?.data?.data?.pincode);
+    }
+    getUserData();
+  }, []);
   return (
     <MainLayout>
       <ScrollView style={{padding: 8}}>
