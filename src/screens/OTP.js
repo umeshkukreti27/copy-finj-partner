@@ -67,8 +67,8 @@ const OTP = props => {
           onPress={() => {
             handleConfirm();
           }}
-          variant="se"
-          color={colors.commonColor.blue}
+          variant="primary"
+          color={colors.commonColor.primaryBackground}
           label="Verify"
           textColor={colors.commonColor.secondaryBackground}
         />

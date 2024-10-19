@@ -15,14 +15,31 @@ import {auth} from '../api/api';
 import {navigationRef} from '../navigation/navigationRef';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import PaperInput from '../component/PaperInput';
+import {useFormik} from 'formik';
+import * as Yup from 'yup';
 
 const Login = () => {
-  const [mobileNumber, setMobileNumber] = useState('');
-  const [isChecked, setIsChecked] = useState(false);
+  const initialValues = {
+    number: '',
+  };
+
+  const formik = useFormik({
+    initialValues,
+    validationSchema: Yup.object().shape({
+      number: Yup.string()
+        .matches(/^[6-9]\d{9}$/, 'Mobile number is not valid') // Ensures number starts with 6-9 and has 10 digits
+        .required('Mobile number is required'),
+    }),
+    enableReinitialize: true,
+    onSubmit(values) {
+      console.log('Submitted values', values);
+      handleConfirm();
+    },
+  });
 
   const handleConfirm = async () => {
     try {
-      const response = await auth(mobileNumber);
+      const response = await auth(formik.values.number);
 
       // set temp token
       console.log(response.data?.authToken);
@@ -57,24 +74,23 @@ const Login = () => {
           <View style={styles.inputContainer}>
             <Text style={styles.label}>Enter mobile number</Text>
             <PaperInput
-              placeholder="Mobile Number"
-              style={{height: 60}}
-              maxLength={10}
-              keyboardType="phone-pad"
-              value={mobileNumber}
-              onChangeText={setMobileNumber}
-              underlineColor="transparent"
-              mode="outlined"
-              outlineColor="black"
-              activeOutlineColor="black"
+              label="Mobile Number*"
+              value={formik.values.number}
+              onChangeText={formik.handleChange('number')}
+              onBlur={formik.handleBlur('number')}
+              error={formik.touched.number && !!formik.errors.number}
+              errMessage={(
+                formik.touched.number && formik.errors.number
+              )?.toString()}
             />
           </View>
 
           <PaperButton
             onPress={() => {
-              handleConfirm();
+              formik.handleSubmit();
             }}
             variant="primary"
+            color={colors.commonColor.blue}
             label="Confirm"
             textColor={colors.commonColor.secondaryBackground}
           />
