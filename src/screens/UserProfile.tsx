@@ -4,6 +4,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  ToastAndroid,
   View,
 } from 'react-native';
 import React from 'react';
@@ -19,6 +20,7 @@ import {UserProfileSchema} from '../component/schema';
 import colors from '../component/colors';
 import Spacer from '../component/Spacer';
 import Layout from '../component/Layout';
+import instance from '../interceptor/interceptor';
 
 const UserProfile = () => {
   const initialValues = {
@@ -46,10 +48,29 @@ const UserProfile = () => {
     enableReinitialize: true,
     onSubmit(values) {
       console.log('Submitted values', values);
+      updatePartner();
       // Handle form submission (e.g., API call)
     },
   });
 
+  async function updatePartner() {
+    // formData.append('pan_image', data.bank_proof);
+    const data = {...formik.values};
+
+    try {
+      const response = await instance.post('/update-user', data);
+      if (response.status === 200) {
+        ToastAndroid.show('Partner Onboard successfully', ToastAndroid.LONG);
+      }
+    } catch (error) {
+      console.log('err inside updatePartner', error);
+      ToastAndroid.show(
+        'Failed to Onboard Partner. Try again after Sometime',
+        ToastAndroid.LONG,
+      );
+      throw error;
+    }
+  }
   return (
     <MainLayout>
       <ScrollView style={{padding: 8}}>
