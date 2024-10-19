@@ -5,6 +5,7 @@ import {
   Text,
   View,
   Clipboard,
+  ToastAndroid,
 } from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
 
@@ -52,12 +53,15 @@ const BasicDetail = () => {
 
         // Handle success response
         if (response.status === 200) {
-          alert('Details updated successfully');
+          ToastAndroid.show('Details updated successfully', ToastAndroid.LONG);
         }
       } catch (error) {
         // Handle error response
         console.error('Error updating details', error);
-        alert('Failed to update details. Please try again.');
+        ToastAndroid.show(
+          'Failed to update details. Please try again.',
+          ToastAndroid.LONG,
+        );
       }
     },
   });
@@ -70,6 +74,7 @@ const BasicDetail = () => {
   useEffect(() => {
     getUserData();
   }, []);
+  function onClickRefferalCode() {}
 
   return (
     <MainLayout>
