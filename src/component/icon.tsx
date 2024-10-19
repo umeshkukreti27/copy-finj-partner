@@ -5,6 +5,7 @@ import CameraIcon from '../assets/icon/cameraIcon.svg';
 import Gallery from '../assets/icon/gallery.svg';
 import UploadIcon from '../assets/icon/upload.svg';
 import UserIcon from '../assets/icon/man.svg';
+import VerfiedIcon from '../assets/icon/Verfied.svg';
 export {
   CrossIcon,
   ArrowDown,
@@ -13,4 +14,5 @@ export {
   Gallery,
   UploadIcon,
   UserIcon,
+  VerfiedIcon,
 };

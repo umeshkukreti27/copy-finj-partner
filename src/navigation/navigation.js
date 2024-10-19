@@ -23,6 +23,7 @@ import UserDetail from '../screens/UserDetail';
 import Details from '../screens/tabs/Details';
 import Payout from '../screens/Payout';
 import BankCard from '../component/PayoutCard';
+import ImageScreen from '../screens/ImageScreen';
 const Stack = createStackNavigator();
 
 function BottomTab() {
@@ -136,6 +137,16 @@ const RootNavigator = () => {
           <Stack.Screen name="Onboarding" component={Onboarding} />
           <Stack.Screen name="DetailScreen" component={DetailScreen} />
           <Stack.Screen
+            name="ImageScreen"
+            component={ImageScreen}
+            options={{
+              title: 'View Image',
+              headerTitleStyle: {
+                fontSize: 16,
+              },
+            }}
+          />
+          <Stack.Screen
             name="UserDetail"
             component={UserDetail}
             options={{
@@ -170,12 +181,13 @@ const RootNavigator = () => {
             name="Payout"
             component={Payout}
             options={{
-              title: 'Basic Detail',
+              title: 'Payout',
               headerTitleStyle: {
                 fontSize: 16,
               },
             }}
           />
+
           <Stack.Screen
             name="CreateLead"
             screenOptions={{presentation: 'modal'}}
