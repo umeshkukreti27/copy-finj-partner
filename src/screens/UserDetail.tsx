@@ -32,7 +32,7 @@ function Tabs() {
 const UserDetail = () => {
   return (
     <MainLayout>
-      <View style={{flex: 1}}>
+      <View style={{flex: 1, margin: 20, backgroundColor: '#fff'}}>
         <Tabs />
       </View>
     </MainLayout>

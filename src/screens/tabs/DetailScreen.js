@@ -9,12 +9,12 @@ import {
 } from 'react-native';
 import instance from '../../interceptor/interceptor'; // Ensure this interceptor is set up correctly
 import LeadCard from '../../component/LeadCard';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 export default function DetailScreen({route}) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true); // State for loading
   const {item, vehicleType} = route.params; // Destructure both item and vehicleType
-  const navigation =useNavigation()
+  const navigation = useNavigation();
   console.log(
     'Accept::>>',
     `/get-leads?vehicleType=${vehicleType}&status=${item.title}`,
@@ -25,25 +25,27 @@ export default function DetailScreen({route}) {
     Apicall();
   }, []); // Only run on mount
 
-    // API Call Function
-    const Apicall = async () => {
-        try {
-            const response = await instance.get(`/get-leads?vehicleType=${vehicleType}&status=${item.title}`);
-            // console.log("API Response:", response?.data?.data); // Log the response data
-            setData(response?.data?.data || []); // Set to an empty array if no data
-        } catch (e) {
-            console.error("API Call Error:", e); // Better error logging
-        } finally {
-            setLoading(false); // Set loading to false after API call
-        }
-    };
+  // API Call Function
+  const Apicall = async () => {
+    try {
+      const response = await instance.get(
+        `/get-leads?vehicleType=${vehicleType}&status=${item.title}`,
+      );
+      // console.log("API Response:", response?.data?.data); // Log the response data
+      setData(response?.data?.data || []); // Set to an empty array if no data
+    } catch (e) {
+      console.error('API Call Error:', e); // Better error logging
+    } finally {
+      setLoading(false); // Set loading to false after API call
+    }
+  };
 
   console.log('Route Params:', route.params); // Log to check the values
 
   // Render function for FlatList
-  const renderItem = ({ item }) => (
-    <TouchableOpacity 
-      onPress={() => navigation.navigate('Details', { leadId: item._id })} // Navigate to the detail screen
+  const renderItem = ({item}) => (
+    <TouchableOpacity
+      onPress={() => navigation.navigate('Details', {leadId: item._id})} // Navigate to the detail screen
     >
       <LeadCard lead={item} />
     </TouchableOpacity>
@@ -72,7 +74,7 @@ export default function DetailScreen({route}) {
 const styles = StyleSheet.create({
   container: {
     // flex: 1,
-    // padding: 20,
+    padding: 20,
     backgroundColor: 'white',
   },
   loader: {
