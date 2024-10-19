@@ -1,5 +1,5 @@
 import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
-import React, {useEffect} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import MainLayout from '../../component/MainLayout';
 import PickerSelect from '../../component/PickerSelect';
 import PaperInput from '../../component/PaperInput';
@@ -9,8 +9,11 @@ import colors from '../../component/colors';
 import Spacer from '../../component/Spacer';
 import Layout from '../../component/Layout';
 import instance from '../../interceptor/interceptor';
+import { AuthContext } from '../../store/auth';
 
 const CompanyDetail = () => {
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const {userData} = useContext(AuthContext);
   const initialValues = {
     spoc: '',
     company: {
@@ -32,7 +35,7 @@ const CompanyDetail = () => {
   async function getUserData() {
     const data = await instance.get('/user-data');
     console.log(data?.data?.data, '------------', 'gete data from hererer');
-    // setPhoneNumber(data?.data?.data?.mobile);
+    setPhoneNumber(userData?.mobile);
     // setName(data?.data?.data?.name);
     // formik?.setFieldValue('email', data?.data?.data?.email);
     // formik?.setFieldValue('profession', data?.data?.data?.profession);
@@ -53,6 +56,10 @@ const CompanyDetail = () => {
             }}
           />
           <Spacer />
+          <Spacer />
+          <Text style={{color: colors.commonColor.commonBlack}}>
+            {phoneNumber ?? '-'}
+          </Text>
         </View>
         <PickerSelect
           items={[]}

@@ -1,14 +1,15 @@
-import {StyleSheet, Text, View} from 'react-native';
-import React, {useEffect} from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
 import MainLayout from '../../component/MainLayout';
-import {ScrollView} from 'react-native-gesture-handler';
+import { ScrollView } from 'react-native-gesture-handler';
 import colors from '../../component/colors';
-import {useFormik} from 'formik';
+import { useFormik } from 'formik';
 import PaperInput from '../../component/PaperInput';
 import PickerSelect from '../../component/PickerSelect';
 import DocUploader from '../../component/DocUploader';
 import PaperButton from '../../component/PaperButton';
 import instance from '../../interceptor/interceptor';
+import {bankList} from "../../constant/url"
 
 const BankDetail = () => {
   const initialValues = {
@@ -18,84 +19,73 @@ const BankDetail = () => {
       ifscCode: '',
       type: '',
       cancelledCheque: '',
-      accVerified: '',
+      accVerified: false,
       bankName: '',
     },
   };
+
   const formik = useFormik({
     initialValues,
-    onSubmit(values, formikHelpers) {
-      console.log('values', values);
+    onSubmit: async (values, formikHelpers) => {
+      try {
+        const payload = {
+          accountDetails:{
+            beneName: values.accountDetails.beneName,
+            accNumber: values.accountDetails.accNumber,
+            ifscCode: values.accountDetails.ifscCode,
+            type: values.accountDetails.type,
+            cancelledCheque: values.accountDetails.cancelledCheque, // The image in Base64 format
+            accVerified: values.accountDetails.accVerified || false,
+            bankName: values.accountDetails.bankName,
+          }
+        
+        };
+        console.log("payload:>>>",payload)
+        const response = await instance.put('/update-user', payload); // Replace with the correct endpoint
+        console.log('API response:', response.data);
+
+        if (response.status === 200) {
+          alert('Bank details updated successfully');
+        }
+      } catch (error) {
+        console.error('Error updating bank details:', error);
+        alert('Failed to update bank details. Please try again.');
+      }
     },
   });
 
-  useEffect(() => {
-    async function getUserData() {
-      const data = await instance.get('/user-data');
-      console.log(data?.data?.data, '------------', 'gete data from hererer');
-      // setPhoneNumber(data?.data?.data?.mobile);
-      // setName(data?.data?.data?.name);
-      // formik?.setFieldValue('email', data?.data?.data?.email);
-      // formik?.setFieldValue('profession', data?.data?.data?.profession);
-      // formik?.setFieldValue('pincode', data?.data?.data?.pincode);
-    }
-    getUserData();
-  }, []);
   return (
     <MainLayout>
-      <ScrollView style={{padding: 8}}>
-        <View
-          style={{
-            flexDirection: 'row',
-            gap: 10,
-            alignItems: 'center',
-            paddingVertical: 10,
-          }}>
-          <Text style={{fontSize: 16, color: colors.commonColor.commonBlack}}>
+      <ScrollView style={{ padding: 8 }}>
+        <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center', paddingVertical: 10 }}>
+          <Text style={{ fontSize: 16, color: colors.commonColor.commonBlack }}>
             Aadhar Card*
           </Text>
-          <Text
-            style={{
-              backgroundColor: '#faedf0',
-              paddingHorizontal: 10,
-              fontSize: 10,
-              textAlign: 'center',
-              borderRadius: 20,
-              color: colors.commonColor.commonBlack,
-            }}>
+          <Text style={{ backgroundColor: '#faedf0', paddingHorizontal: 10, fontSize: 10, textAlign: 'center', borderRadius: 20, color: colors.commonColor.commonBlack }}>
             Doc Pending
           </Text>
         </View>
+
         <PaperInput
           label="Beneficiary Name*"
           value={formik.values.accountDetails.beneName}
           onChangeText={formik.handleChange('accountDetails.beneName')}
           onBlur={formik.handleBlur('accountDetails.beneName')}
-          error={
-            formik.touched.accountDetails?.beneName &&
-            !!formik.errors.accountDetails?.beneName
-          }
-          errMessage={(
-            formik.touched.accountDetails?.beneName &&
-            formik.errors.accountDetails?.beneName
-          )?.toString()}
+          error={formik.touched.accountDetails?.beneName && !!formik.errors.accountDetails?.beneName}
+          errMessage={formik.touched.accountDetails?.beneName && formik.errors.accountDetails?.beneName}
         />
+
         <PaperInput
           label="A/C No.*"
           value={formik.values.accountDetails.accNumber}
           onChangeText={formik.handleChange('accountDetails.accNumber')}
           onBlur={formik.handleBlur('accountDetails.accNumber')}
-          error={
-            formik.touched.accountDetails?.accNumber &&
-            !!formik.errors.accountDetails?.accNumber
-          }
-          errMessage={(
-            formik.touched.accountDetails?.accNumber &&
-            formik.errors.accountDetails?.accNumber
-          )?.toString()}
+          error={formik.touched.accountDetails?.accNumber && !!formik.errors.accountDetails?.accNumber}
+          errMessage={formik.touched.accountDetails?.accNumber && formik.errors.accountDetails?.accNumber}
         />
+
         <PickerSelect
-          items={[]}
+          items={bankList}
           onValueChange={value => {
             formik.setFieldValue('accountDetails.bankName', value.value);
           }}
@@ -105,31 +95,26 @@ const BankDetail = () => {
           placeholder="Select Bank"
           value={formik.values.accountDetails.bankName}
           isSearchable={true}
-          error={
-            formik.touched.accountDetails?.bankName &&
-            !!formik.errors.accountDetails?.bankName
-          }
-          errMessage={(
-            formik.touched.accountDetails?.bankName &&
-            formik.errors.accountDetails?.bankName
-          )?.toString()}
+          error={formik.touched.accountDetails?.bankName && !!formik.errors.accountDetails?.bankName}
+          errMessage={formik.touched.accountDetails?.bankName && formik.errors.accountDetails?.bankName}
         />
+
         <PaperInput
           label="IFSC Code*"
           value={formik.values.accountDetails.ifscCode}
           onChangeText={formik.handleChange('accountDetails.ifscCode')}
           onBlur={formik.handleBlur('accountDetails.ifscCode')}
-          error={
-            formik.touched.accountDetails?.ifscCode &&
-            !!formik.errors.accountDetails?.ifscCode
-          }
-          errMessage={(
-            formik.touched.accountDetails?.ifscCode &&
-            formik.errors.accountDetails?.ifscCode
-          )?.toString()}
+          error={formik.touched.accountDetails?.ifscCode && !!formik.errors.accountDetails?.ifscCode}
+          errMessage={formik.touched.accountDetails?.ifscCode && formik.errors.accountDetails?.ifscCode}
         />
+
         <PickerSelect
-          items={[]}
+          items={[
+            { label: 'Savings Account', value: 'Savings Account' },
+            { label: 'Current Account', value: 'current Account' },
+            { label: 'Business Account', value: 'Business Account' },
+            { label: 'Joint Account', value: 'Joint Account' },
+          ]}
           onValueChange={value => {
             formik.setFieldValue('accountDetails.type', value.value);
           }}
@@ -139,15 +124,10 @@ const BankDetail = () => {
           placeholder="A/C type (optional)"
           value={formik.values.accountDetails.type}
           isSearchable={true}
-          error={
-            formik.touched.accountDetails?.type &&
-            !!formik.errors.accountDetails?.type
-          }
-          errMessage={(
-            formik.touched.accountDetails?.type &&
-            formik.errors.accountDetails?.type
-          )?.toString()}
+          error={formik.touched.accountDetails?.type && !!formik.errors.accountDetails?.type}
+          errMessage={formik.touched.accountDetails?.type && formik.errors.accountDetails?.type}
         />
+
         <DocUploader
           label="Cancelled Cheque*"
           value={formik.values.accountDetails.cancelledCheque}
@@ -157,7 +137,8 @@ const BankDetail = () => {
           onBlur={formik.handleBlur('accountDetails.cancelledCheque')}
         />
       </ScrollView>
-      <View style={{padding: 8}}>
+
+      <View style={{ padding: 8 }}>
         <PaperButton
           onPress={formik.handleSubmit}
           variant="primary"

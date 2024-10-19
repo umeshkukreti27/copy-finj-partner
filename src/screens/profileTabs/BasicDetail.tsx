@@ -14,7 +14,9 @@ import {professionOptions} from '../../constant/url';
 
 const BasicDetail = () => {
   const {userData} = useContext(AuthContext);
-  console.log(userData?._id, 'userDatauserData');
+  const [name, setName] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  
   const initialValues = {
     email: '',
     profession: {
@@ -23,30 +25,43 @@ const BasicDetail = () => {
     },
     pincode: '',
   };
-  const [name, setName] = useState('');
-  const [phoneNumber, setPhoneNumber] = useState('');
+
   const formik = useFormik({
     initialValues,
-    onSubmit(values, formikHelpers) {
-      console.log('values', {
-        ...values,
-        profession: formik?.values?.profession?.label,
-      });
+    onSubmit: async (values, formikHelpers) => {
+      // Prepare the data for submission
+      const payload = {
+        email: values.email,
+        profession: values.profession.label,
+        pincode: values.pincode,
+      };
+      
+      try {
+        // Make the PUT request to update user data
+        const response = await instance.put('/update-user', payload);
+        console.log('API response', response.data);
+        
+        // Handle success response
+        if (response.status === 200) {
+          alert('Details updated successfully');
+        }
+      } catch (error) {
+        // Handle error response
+        console.error('Error updating details', error);
+        alert('Failed to update details. Please try again.');
+      }
     },
   });
 
   async function getUserData() {
-    const data = await instance.get('/user-data');
-    setPhoneNumber(data?.data?.data?.mobile);
-    setName(data?.data?.data?.name);
-    formik?.setFieldValue('email', data?.data?.data?.email);
-    formik?.setFieldValue('profession.label', data?.data?.data?.profession);
-    formik?.setFieldValue('pincode', data?.data?.data?.pincode);
+    setPhoneNumber(userData?.mobile);
+    setName(userData?.name);
   }
 
   useEffect(() => {
     getUserData();
   }, []);
+
   return (
     <MainLayout>
       <ScrollView style={{padding: 8}}>
