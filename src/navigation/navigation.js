@@ -111,18 +111,12 @@ function BottomTab() {
 const RootNavigator = () => {
   const {isLoggedIn, loading, userData, logout} = useContext(AuthContext);
   console.log(isLoggedIn, loading);
+
   if (loading) {
     return null; // or a loading spinner
   }
   return (
-    <Stack.Navigator
-      initialRouteName={
-        !isLoggedIn
-          ? 'login'
-          : userData?.pan?.verified
-          ? 'BottomTabs'
-          : 'Onboarding'
-      }>
+    <Stack.Navigator>
       {!isLoggedIn ? (
         <>
           <Stack.Screen
@@ -138,7 +132,9 @@ const RootNavigator = () => {
         </>
       ) : (
         <>
-          <Stack.Screen name="Onboarding" component={Onboarding} />
+          {!userData?.pan?.verified && (
+            <Stack.Screen name="Onboarding" component={Onboarding} />
+          )}
           <Stack.Screen
             options={{headerShown: false}}
             name="BottomTabs"

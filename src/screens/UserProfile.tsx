@@ -7,7 +7,7 @@ import {
   ToastAndroid,
   View,
 } from 'react-native';
-import React, {useState} from 'react';
+import React, {useContext, useState} from 'react';
 import {UserIcon} from '../component/icon';
 import MainLayout from '../component/MainLayout';
 import PaperRadioButtons from '../component/PaperRadioButtons';
@@ -23,11 +23,13 @@ import Layout from '../component/Layout';
 import instance from '../interceptor/interceptor';
 import {professionOptions, proprietorship} from '../constant/url';
 import {navigationRef} from '../navigation/navigationRef';
+import {AuthContext} from '../store/auth';
 
 const UserProfile = () => {
+  const {getUserDetails} = useContext(AuthContext);
   const initialValues = {
     name: '',
-    type: 'Individual', // 'Individual' or 'Company'
+    type: 'individual', // 'Individual' or 'Company'
     email: '',
     profession: '',
     spoc: '',
@@ -61,8 +63,9 @@ const UserProfile = () => {
 
     let payload = {}; // Define the payload here
 
-    if (formik.values.type === 'Individual') {
+    if (formik.values.type === 'individual') {
       payload = {
+        name: formik?.values?.name,
         email: formik.values.email,
         pincode: formik.values.pincode,
         profession: formik.values.profession,
@@ -70,6 +73,11 @@ const UserProfile = () => {
       };
     } else {
       payload = {
+        name: formik?.values?.name,
+        email: formik.values.email,
+        pincode: formik.values.pincode,
+        profession: formik.values.profession,
+        refCode: formik.values.refCode,
         company: {
           type: formik.values.company.type,
           spocDetails: {
@@ -85,6 +93,7 @@ const UserProfile = () => {
       const response = await instance.put('/update-user', payload);
       if (response.status === 200) {
         ToastAndroid.show('Partner Onboarded successfully', ToastAndroid.LONG);
+        getUserDetails();
         navigationRef.navigate('BottomTabs');
       }
       console.log('payload', response);
@@ -132,12 +141,12 @@ const UserProfile = () => {
           />
         </View>
         <PaperRadioButtons
-          firstValue="Individual"
-          secondValue="Company"
+          firstValue="individual"
+          secondValue="company"
           onPress={val => formik.setFieldValue('type', val)}
           checked={formik.values.type}
         />
-        {formik.values.type === 'Individual' && (
+        {formik.values.type === 'individual' && (
           <View>
             <PaperInput
               label="Email Id*"
@@ -186,7 +195,7 @@ const UserProfile = () => {
           </View>
         )}
 
-        {formik.values.type === 'Company' && (
+        {formik.values.type === 'company' && (
           <View>
             <PaperInput
               label="Email Id*"
