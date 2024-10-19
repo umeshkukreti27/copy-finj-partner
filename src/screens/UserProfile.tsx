@@ -7,7 +7,7 @@ import {
   ToastAndroid,
   View,
 } from 'react-native';
-import React from 'react';
+import React, {useState} from 'react';
 import {UserIcon} from '../component/icon';
 import MainLayout from '../component/MainLayout';
 import PaperRadioButtons from '../component/PaperRadioButtons';
@@ -21,6 +21,8 @@ import colors from '../component/colors';
 import Spacer from '../component/Spacer';
 import Layout from '../component/Layout';
 import instance from '../interceptor/interceptor';
+import {professionOptions, proprietorship} from '../constant/url';
+import {navigationRef} from '../navigation/navigationRef';
 
 const UserProfile = () => {
   const initialValues = {
@@ -31,7 +33,7 @@ const UserProfile = () => {
     spoc: '',
     pincode: '',
 
-    referralCode: '',
+    refCode: '',
     company: {
       type: '',
       spocDetails: {
@@ -52,25 +54,49 @@ const UserProfile = () => {
       // Handle form submission (e.g., API call)
     },
   });
+  console.log('errr', formik.errors);
 
   async function updatePartner() {
-    // formData.append('pan_image', data.bank_proof);
-    const data = {...formik.values};
+    console.log('gvbnkgvhbjn');
+
+    let payload = {}; // Define the payload here
+
+    if (formik.values.type === 'Individual') {
+      payload = {
+        email: formik.values.email,
+        pincode: formik.values.pincode,
+        profession: formik.values.profession,
+        refCode: formik.values.refCode,
+      };
+    } else {
+      payload = {
+        company: {
+          type: formik.values.company.type,
+          spocDetails: {
+            mobile: formik.values.company.spocDetails.mobile,
+            email: formik.values.company.spocDetails.email,
+            designation: formik.values.company.spocDetails.designation,
+          },
+        },
+      };
+    }
 
     try {
-      const response = await instance.post('/update-user', data);
+      const response = await instance.put('/update-user', payload);
       if (response.status === 200) {
-        ToastAndroid.show('Partner Onboard successfully', ToastAndroid.LONG);
+        ToastAndroid.show('Partner Onboarded successfully', ToastAndroid.LONG);
+        navigationRef.navigate('BottomTabs');
       }
+      console.log('payload', response);
     } catch (error) {
-      console.log('err inside updatePartner', error);
+      console.log('Error inside updatePartner', error);
       ToastAndroid.show(
         'Failed to Onboard Partner. Try again after Sometime',
         ToastAndroid.LONG,
       );
-      throw error;
     }
   }
+
   return (
     <MainLayout>
       <ScrollView style={{padding: 8}}>
@@ -124,10 +150,12 @@ const UserProfile = () => {
               )?.toString()}
             />
             <PickerSelect
-              items={[]}
+              items={professionOptions}
               placeholder="Profession"
               value={formik.values.profession}
-              onValueChange={formik.handleChange('profession')}
+              onValueChange={value =>
+                formik.setFieldValue('profession', value.value)
+              }
               onBlur={() => formik.handleBlur('profession')}
               error={formik.touched.profession && !!formik.errors.profession}
               errMessage={(
@@ -143,17 +171,16 @@ const UserProfile = () => {
               errMessage={(
                 formik.touched.pincode && formik.errors.pincode
               )?.toString()}
+              keyboardType="number-pad"
             />
             <PaperInput
               label="Referral Code"
-              value={formik.values.referralCode}
-              onChangeText={formik.handleChange('referralCode')}
-              onBlur={formik.handleBlur('referralCode')}
-              error={
-                formik.touched.referralCode && !!formik.errors.referralCode
-              }
+              value={formik.values.refCode}
+              onChangeText={formik.handleChange('refCode')}
+              onBlur={formik.handleBlur('refCode')}
+              error={formik.touched.refCode && !!formik.errors.refCode}
               errMessage={(
-                formik.touched.referralCode && formik.errors.referralCode
+                formik.touched.refCode && formik.errors.refCode
               )?.toString()}
             />
           </View>
@@ -172,10 +199,12 @@ const UserProfile = () => {
               )?.toString()}
             />
             <PickerSelect
-              items={[]}
+              items={professionOptions}
               placeholder="Profession"
               value={formik.values.profession}
-              onValueChange={formik.handleChange('profession')}
+              onValueChange={value =>
+                formik.setFieldValue('profession', value.value)
+              }
               onBlur={() => formik.handleBlur('profession')}
               error={formik.touched.profession && !!formik.errors.profession}
               errMessage={(
@@ -183,10 +212,12 @@ const UserProfile = () => {
               )?.toString()}
             />
             <PickerSelect
-              items={[]}
+              items={proprietorship}
               placeholder="Company Type*"
               value={formik.values.company.type}
-              onValueChange={formik.handleChange('company.type')}
+              onValueChange={value =>
+                formik.setFieldValue('company.type', value.value)
+              }
               onBlur={() => formik.handleBlur('company.type')}
               error={
                 formik.touched.company?.type && !!formik.errors.company?.type
@@ -260,6 +291,7 @@ const UserProfile = () => {
               errMessage={(
                 formik.touched.pincode && formik.errors.pincode
               )?.toString()}
+              keyboardType="number-pad"
             />
           </View>
         )}

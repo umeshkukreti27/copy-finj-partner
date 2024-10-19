@@ -10,6 +10,7 @@ import PaperButton from '../component/PaperButton';
 import axios from 'axios';
 import instance from '../interceptor/interceptor';
 import {useNavigation} from '@react-navigation/native';
+import PickerSelect from '../component/PickerSelect';
 
 const Payout = () => {
   const initialValues = {
@@ -104,37 +105,52 @@ const Payout = () => {
         {/* Dropdown for Product Type */}
         <View style={styles.pickerContainer}>
           <Text style={styles.pickerLabel}>Product Type*</Text>
-          <Picker
-            selectedValue={formik.values.productType}
-            onValueChange={itemValue =>
-              formik.setFieldValue('productType', itemValue)
-            }>
-            <Picker.Item label="Select Product Type" value="" />
-            <Picker.Item label="Truck" value="Truck" />
-            <Picker.Item label="Car" value="Car" />
-            <Picker.Item label="Tractor" value="Tractor" />
-          </Picker>
-          {formik.touched.productType && formik.errors.productType ? (
-            <Text style={styles.errorText}>{formik.errors.productType}</Text>
-          ) : null}
+          <PickerSelect
+            items={[
+              {label: 'Select Product Type', value: ''},
+              {label: 'Truck', value: 'Truck'},
+              {label: 'Car', value: 'Car'},
+              {label: 'Tractor', value: 'Tractor'},
+            ]}
+            onValueChange={value => {
+              formik.setFieldValue('productType', value.value);
+            }}
+            onBlur={() => {
+              formik.setFieldTouched('productType');
+            }}
+            placeholder="Select Product Type*"
+            value={formik.values.productType}
+            isSearchable={true}
+            error={formik.touched.productType && !!formik.errors.productType}
+            errMessage={(
+              formik.touched.productType && formik.errors.productType
+            )?.toString()}
+          />
         </View>
 
         {/* Dropdown for No of Files */}
         <View style={styles.pickerContainer}>
           <Text style={styles.pickerLabel}>No of Files*</Text>
-          <Picker
-            selectedValue={formik.values.noOfFiles}
-            onValueChange={itemValue =>
-              formik.setFieldValue('noOfFiles', itemValue)
-            }>
-            <Picker.Item label="Select No of Files" value="" />
-            <Picker.Item label="1 to 2" value="1 to 2" />
-            <Picker.Item label="2 to 4" value="2 to 4" />
-            <Picker.Item label="4+" value="4 and more" />
-          </Picker>
-          {formik.touched.noOfFiles && formik.errors.noOfFiles ? (
-            <Text style={styles.errorText}>{formik.errors.noOfFiles}</Text>
-          ) : null}
+          <PickerSelect
+            items={[
+              {label: '1 to 2', value: '1 to 2'},
+              {label: '2 to 4', value: '2 to 4'},
+              {label: '4+', value: '4 and more'},
+            ]}
+            onValueChange={value => {
+              formik.setFieldValue('noOfFiles', value.value);
+            }}
+            onBlur={() => {
+              formik.setFieldTouched('noOfFiles');
+            }}
+            placeholder="Select Files"
+            value={formik.values.noOfFiles}
+            isSearchable={true}
+            error={formik.touched.noOfFiles && !!formik.errors.noOfFiles}
+            errMessage={(
+              formik.touched.noOfFiles && formik.errors.noOfFiles
+            )?.toString()}
+          />
         </View>
 
         {/* Spacer for Layout */}
