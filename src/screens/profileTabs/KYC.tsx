@@ -1,4 +1,4 @@
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
+import {Alert, ScrollView, StyleSheet, Text, View} from 'react-native';
 import React, {useEffect} from 'react';
 import MainLayout from '../../component/MainLayout';
 import PaperInput from '../../component/PaperInput';
@@ -10,31 +10,47 @@ import Spacer from '../../component/Spacer';
 import instance from '../../interceptor/interceptor';
 
 const KYC = () => {
+  // Initial form values
   const initialValues = {
     panNumber: '',
     panCardImage: '',
+    aadharNumber: '', // added Aadhaar number
     aadharFrontImage: '',
     aadharBackImage: '',
   };
+
+  // Formik form submission handler
   const formik = useFormik({
     initialValues,
-    onSubmit(values, formikHelpers) {
-      console.log('values', values);
+    onSubmit: async (values) => {
+      try {
+        const formData = {
+          pan: {
+            number: values.panNumber,
+            image: values.panCardImage,
+            verified: false, // Set to `false` or `true` based on your logic
+          },
+          aadhaar: {
+            number: values.aadharNumber,
+            front: values.aadharFrontImage,
+            back: values.aadharBackImage,
+          },
+        };
+
+        // Send the data to the API using axios instance
+        const response = await instance.put('/update-user', formData);
+
+        // Handle the response as needed
+        console.log('API Response:', response.data);
+        alert('Bank details updated successfully');
+      } catch (error) {
+        // Handle any API errors here
+        console.error('Error submitting form:', error);
+       
+      }
     },
   });
 
-  useEffect(() => {
-    async function getUserData() {
-      const data = await instance.get('/user-data');
-      console.log(data?.data?.data, '------------', 'gete data from hererer');
-      // setPhoneNumber(data?.data?.data?.mobile);
-      // setName(data?.data?.data?.name);
-      // formik?.setFieldValue('email', data?.data?.data?.email);
-      // formik?.setFieldValue('profession', data?.data?.data?.profession);
-      // formik?.setFieldValue('pincode', data?.data?.data?.pincode);
-    }
-    getUserData();
-  }, []);
   return (
     <MainLayout>
       <ScrollView style={{padding: 8}}>
@@ -61,6 +77,8 @@ const KYC = () => {
               Doc Pending
             </Text>
           </View>
+
+          {/* PAN Number input */}
           <PaperInput
             label="PAN Number*"
             value={formik.values.panNumber}
@@ -71,6 +89,8 @@ const KYC = () => {
               formik.touched.panNumber && formik.errors.panNumber
             )?.toString()}
           />
+
+          {/* PAN Card Image uploader */}
           <DocUploader
             label="PAN Card*"
             value={formik.values.panCardImage}
@@ -78,6 +98,7 @@ const KYC = () => {
             onBlur={formik.handleBlur('panCardImage')}
           />
         </View>
+
         <Spacer size={16} />
 
         <View>
@@ -103,12 +124,20 @@ const KYC = () => {
               Doc Pending
             </Text>
           </View>
-          <View
-            style={{backgroundColor: '#faedf0', padding: 20, borderRadius: 20}}>
-            <Text style={{color: colors.commonColor.commonBlack, fontSize: 10}}>
-              PAN and Aadhar not linked.Link for timely payouts.
-            </Text>
-          </View>
+
+          {/* Aadhar Number input */}
+          <PaperInput
+            label="Aadhar Number*"
+            value={formik.values.aadharNumber}
+            onChangeText={formik.handleChange('aadharNumber')}
+            onBlur={formik.handleBlur('aadharNumber')}
+            error={formik.touched.aadharNumber && !!formik.errors.aadharNumber}
+            errMessage={(
+              formik.touched.aadharNumber && formik.errors.aadharNumber
+            )?.toString()}
+          />
+
+          {/* Aadhar front and back image uploader */}
           <DocUploader
             label="Upload Front Aadhar*"
             value={formik.values.aadharFrontImage}
@@ -123,6 +152,8 @@ const KYC = () => {
           />
         </View>
       </ScrollView>
+
+      {/* Submit button */}
       <View style={{padding: 8}}>
         <PaperButton
           onPress={formik.handleSubmit}
