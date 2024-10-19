@@ -38,11 +38,12 @@ const Login = () => {
   });
 
   const handleConfirm = async () => {
+    console.log('handle confirm called');
     try {
       const response = await auth(formik.values.number);
 
       // set temp token
-      console.log(response.data?.authToken);
+      console.log(response);
       if (response?.success) {
         navigationRef.navigate('OTP', {
           token: response.data?.authToken,

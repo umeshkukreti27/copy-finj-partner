@@ -1,4 +1,11 @@
-import {Image, ScrollView, StyleSheet, Text, View, Clipboard} from 'react-native';
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  Clipboard,
+} from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
 
 import PaperInput from '../../component/PaperInput';
@@ -17,7 +24,7 @@ const BasicDetail = () => {
   const {userData} = useContext(AuthContext);
   const [name, setName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
-  
+
   const initialValues = {
     email: '',
     profession: {
@@ -37,12 +44,12 @@ const BasicDetail = () => {
         profession: values.profession.label,
         pincode: values.pincode,
       };
-      
+
       try {
         // Make the PUT request to update user data
         const response = await instance.put('/update-user', payload);
         console.log('API response', response.data);
-        
+
         // Handle success response
         if (response.status === 200) {
           alert('Details updated successfully');
@@ -63,7 +70,6 @@ const BasicDetail = () => {
   useEffect(() => {
     getUserData();
   }, []);
-
 
   return (
     <MainLayout>
