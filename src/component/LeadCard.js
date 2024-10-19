@@ -1,26 +1,33 @@
 import * as React from 'react';
-import { View, StyleSheet, Text, Image, TouchableOpacity, Linking } from 'react-native';
-import { Card } from 'react-native-paper';
+import {
+  View,
+  StyleSheet,
+  Text,
+  Image,
+  TouchableOpacity,
+  Linking,
+} from 'react-native';
+import {Card} from 'react-native-paper';
 
-const LeadCard = ({ lead }) => {
+const LeadCard = ({lead}) => {
   // Function to handle dialing the phone number
   const handleCall = () => {
     // Ensure the mobile number is valid before attempting to dial
     const phoneNumber = lead.mobile; // Replace with the correct field name from your lead object
     if (phoneNumber) {
       // The `tel:` scheme is used to open the dialer
-      Linking.openURL(`tel:${phoneNumber}`)
-        .catch((err) => console.error("Failed to open dialer", err));
+      Linking.openURL(`tel:${phoneNumber}`).catch(err =>
+        console.error('Failed to open dialer', err),
+      );
     } else {
-      console.log("No phone number available");
+      console.log('No phone number available');
     }
   };
 
   return (
     <Card style={styles.card}>
       <View style={styles.container}>
-        {console.log("sqfmhlerqgyjegfure", lead)}
-        <View style={{ alignItems: 'flex-end' }}>
+        <View style={{alignItems: 'flex-end'}}>
           <Text
             style={{
               backgroundColor: '#ddd8ed',
@@ -37,7 +44,9 @@ const LeadCard = ({ lead }) => {
           </Text>
         </View>
         <View style={styles.headerRow}>
-          <Text style={styles.leadName}>{lead.name} (ID - {lead._id})</Text>
+          <Text style={styles.leadName}>
+            {lead.name} (ID - {lead._id})
+          </Text>
         </View>
         <View style={styles.detailsRow}>
           <View style={styles.infoSection}>
@@ -82,10 +91,11 @@ const LeadCard = ({ lead }) => {
 const styles = StyleSheet.create({
   card: {
     borderRadius: 16,
-    padding: 16,
-    margin: 16,
-    elevation: 4,
-    backgroundColor: '#f4e6f5',
+    padding: 8,
+    // margin: 16,
+    marginBottom: 16,
+    // elevation: 4,
+    // backgroundColor: '#f4e6f5',
   },
   container: {
     flexDirection: 'column',

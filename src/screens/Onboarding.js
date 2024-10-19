@@ -12,10 +12,9 @@ import instance from '../interceptor/interceptor';
 import {AuthContext} from '../store/auth';
 import BenefitsCard from '../component/BenefitsCard';
 import {OnboardingSchema} from '../component/schema';
+import {navigationRef} from '../navigation/navigationRef';
 
 const Onboarding = () => {
-  const {getUserDetails} = useContext(AuthContext);
-
   const initialValues = {
     panNumber: '',
     panCardImage: '',
@@ -39,7 +38,8 @@ const Onboarding = () => {
       });
 
       if (response?.data.success) {
-        getUserDetails();
+        // getUserDetails();
+        navigationRef.navigate('UserProfile');
         ToastAndroid.show('Pane verified successfully!!!', ToastAndroid.LONG);
       }
     } catch (error) {

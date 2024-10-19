@@ -10,15 +10,12 @@ import {
 import instance from '../../interceptor/interceptor'; // Ensure this interceptor is set up correctly
 import LeadCard from '../../component/LeadCard';
 import {useNavigation} from '@react-navigation/native';
+import MainLayout from '../../component/MainLayout';
 export default function DetailScreen({route}) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true); // State for loading
-  const {item, vehicleType} = route.params; // Destructure both item and vehicleType
+  const {item, vehicleType} = route?.params ?? {}; // Destructure both item and vehicleType
   const navigation = useNavigation();
-  console.log(
-    'Accept::>>',
-    `/get-leads?vehicleType=${vehicleType}&status=${item.title}`,
-  );
 
   // Use Effect for API call
   useEffect(() => {
@@ -29,7 +26,9 @@ export default function DetailScreen({route}) {
   const Apicall = async () => {
     try {
       const response = await instance.get(
-        `/get-leads?vehicleType=${vehicleType}&status=${item.title}`,
+        `/get-leads?vehicleType=${vehicleType ?? ''}&status=${
+          item?.title ?? ''
+        }`,
       );
       // console.log("API Response:", response?.data?.data); // Log the response data
       setData(response?.data?.data || []); // Set to an empty array if no data
@@ -52,22 +51,28 @@ export default function DetailScreen({route}) {
   );
 
   return (
-    <View style={styles.container}>
-      {loading ? ( // Show loading indicator if loading is true
-        <ActivityIndicator size="large" color="#0000ff" style={styles.loader} />
-      ) : data.length === 0 ? ( // Check if data is empty
-        <Text style={styles.emptyStateText}>
-          No leads available at the moment.
-        </Text>
-      ) : (
-        <FlatList
-          data={data}
-          renderItem={renderItem}
-          keyExtractor={(item, index) => index.toString()} // Unique key for each item
-          contentContainerStyle={styles.listContent} // Optional: For padding
-        />
-      )}
-    </View>
+    <MainLayout>
+      <View style={styles.container}>
+        {loading ? ( // Show loading indicator if loading is true
+          <ActivityIndicator
+            size="large"
+            color="#0000ff"
+            style={styles.loader}
+          />
+        ) : data.length === 0 ? ( // Check if data is empty
+          <Text style={styles.emptyStateText}>
+            No leads available at the moment.
+          </Text>
+        ) : (
+          <FlatList
+            data={data}
+            renderItem={renderItem}
+            keyExtractor={(item, index) => index.toString()} // Unique key for each item
+            contentContainerStyle={styles.listContent} // Optional: For padding
+          />
+        )}
+      </View>
+    </MainLayout>
   );
 }
 

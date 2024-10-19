@@ -1,4 +1,4 @@
-import {View, Text, Image} from 'react-native';
+import {View, Text, Image, ToastAndroid} from 'react-native';
 import React, {useContext, useState} from 'react';
 import MainLayout from '../component/MainLayout';
 import OTPInput from '../component/OtpInput';
@@ -25,6 +25,7 @@ const OTP = props => {
         // navigationRef.navigate('Onboarding');
       }
     } catch (error) {
+      ToastAndroid.show('Invalid OTP!!!', ToastAndroid.LONG);
       console.log(error);
     }
   }

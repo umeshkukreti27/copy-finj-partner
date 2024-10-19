@@ -2,7 +2,6 @@
 import React from 'react';
 import {View, Image, StyleSheet} from 'react-native';
 import {RouteProp, useRoute} from '@react-navigation/native';
-import {StackNavigationProp} from '@react-navigation/stack';
 
 const ImageScreen: React.FC = () => {
   const param = useRoute();

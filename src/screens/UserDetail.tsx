@@ -7,12 +7,17 @@ import KYC from './profileTabs/KYC';
 import BankDetail from './profileTabs/BankDetail';
 import MainLayout from '../component/MainLayout';
 import colors from '../component/colors';
+import {useRoute} from '@react-navigation/native';
 
 const Tab = createMaterialTopTabNavigator();
 
-function Tabs() {
+function Tabs(props: any) {
+  console.log(props);
+  const route = useRoute();
+  console.log(route);
   return (
     <Tab.Navigator
+      initialRouteName={route?.params?.from ? 'Basic Detail' : 'KYC Document'}
       screenOptions={{
         tabBarLabelStyle: {fontSize: 10},
         tabBarScrollEnabled: true, // Enable horizontal scrolling
