@@ -10,18 +10,20 @@ import Spacer from '../component/Spacer';
 import {END_POINTS} from '../constant/url';
 import instance from '../interceptor/interceptor';
 import {AuthContext} from '../store/auth';
+import BenefitsCard from '../component/BenefitsCard';
+import {OnboardingSchema} from '../component/schema';
 
 const Onboarding = () => {
   const {getUserDetails} = useContext(AuthContext);
+
   const initialValues = {
     panNumber: '',
     panCardImage: '',
-    aadharFrontImage: '',
-    aadharBackImage: '',
-    aadharNumber: '',
   };
+
   const formik = useFormik({
     initialValues,
+    validationSchema: OnboardingSchema,
     onSubmit(values, formikHelpers) {
       console.log('values', values);
       handleSubmit();
@@ -41,79 +43,59 @@ const Onboarding = () => {
         ToastAndroid.show('Pane verified successfully!!!', ToastAndroid.LONG);
       }
     } catch (error) {
-      ToastAndroid.show('Something went wrong!!!');
+      console.log('error', error);
+      ToastAndroid.show('Something went wrong!!!', ToastAndroid.LONG);
     }
   }
+
   return (
     <MainLayout>
       <ScrollView style={{padding: 8}}>
-        <View>
-          <View
+        <View style={{paddingVertical: 10}}>
+          <Text style={{fontSize: 16, color: colors.commonColor.commonBlack}}>
+            Welcome to Partner Finj App!
+          </Text>
+          <Spacer size={10} />
+          <Text
             style={{
-              flexDirection: 'row',
-              gap: 10,
-              alignItems: 'center',
-              paddingVertical: 10,
+              fontSize: 12,
+              color: colors.commonColor.commonBlack,
+              maxWidth: 300,
             }}>
-            <Text style={{fontSize: 16, color: colors.commonColor.commonBlack}}>
-              Upload PAN Card*
-            </Text>
-            <Text
-              style={{
-                backgroundColor: '#faedf0',
-                paddingHorizontal: 10,
-                fontSize: 10,
-                textAlign: 'center',
-                borderRadius: 20,
-                color: colors.commonColor.commonBlack,
-              }}>
-              Doc Pending
-            </Text>
-          </View>
+            Share your PAN details to unlock the Saathi Account and get started
+          </Text>
+        </View>
+
+        <Spacer size={10} />
+
+        <View>
           <PaperInput
             label="PAN Number*"
             value={formik.values.panNumber}
             onChangeText={formik.handleChange('panNumber')}
             onBlur={formik.handleBlur('panNumber')}
             error={formik.touched.panNumber && !!formik.errors.panNumber}
-            errMessage={(
-              formik.touched.panNumber && formik.errors.panNumber
-            )?.toString()}
+            errMessage={formik.touched.panNumber && formik.errors.panNumber}
+            maxLength={10} // Set to 10 as per PAN card length
           />
+
           <DocUploader
             label="PAN Card*"
             value={formik.values.panCardImage}
             onImageSelect={uri => formik.setFieldValue('panCardImage', uri)}
-            onBlur={formik.handleBlur('panCardImage')}
+            onBlur={() => formik.setFieldTouched('panCardImage')}
+            error={formik.touched.panCardImage && !!formik.errors.panCardImage}
+            errMessage={
+              formik.touched.panCardImage && formik.errors.panCardImage
+            }
           />
         </View>
+
         <Spacer size={16} />
 
-        {/* <View>
-          <PaperInput
-            label="Aadhar Number*"
-            value={formik.values.aadharNumber}
-            onChangeText={formik.handleChange('aadharNumber')}
-            onBlur={formik.handleBlur('aadharNumber')}
-            error={formik.touched.aadharNumber && !!formik.errors.aadharNumber}
-            errMessage={(
-              formik.touched.aadharNumber && formik.errors.aadharNumber
-            )?.toString()}
-          />
-          <DocUploader
-            label="Upload Front Aadhar*"
-            value={formik.values.aadharFrontImage}
-            onImageSelect={uri => formik.setFieldValue('aadharFrontImage', uri)}
-            onBlur={formik.handleBlur('aadharFrontImage')}
-          />
-          <DocUploader
-            label="Upload Back Aadhar*"
-            value={formik.values.aadharBackImage}
-            onImageSelect={uri => formik.setFieldValue('aadharBackImage', uri)}
-            onBlur={formik.handleBlur('aadharBackImage')}
-          />
-        </View> */}
+        <BenefitsCard />
       </ScrollView>
+
       <View style={{padding: 8}}>
         <PaperButton
           onPress={formik.handleSubmit}
