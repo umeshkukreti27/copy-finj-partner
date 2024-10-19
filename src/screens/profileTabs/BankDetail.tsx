@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useState} from 'react';
+import React, {useContext, useState} from 'react';
 import MainLayout from '../../component/MainLayout';
 import {ScrollView} from 'react-native-gesture-handler';
 import colors from '../../component/colors';
@@ -18,22 +18,28 @@ import instance from '../../interceptor/interceptor';
 import {bankList, END_POINTS, matchNames} from '../../constant/url';
 import {RejectIcon, VerfiedIcon} from '../../component/icon';
 import axios from 'axios';
+import {BankDetailSchema} from '../../component/schema';
+import {AuthContext} from '../../store/auth';
 
 const BankDetail = () => {
+  const {userData} = useContext(AuthContext);
+  console.log('userData', userData);
   const initialValues = {
     accountDetails: {
-      beneName: '',
-      accNumber: '',
-      ifscCode: '',
-      type: '',
-      cancelledCheque: '',
-      accVerified: false,
-      bankName: '',
+      beneName: userData?.accountDetails?.beneName ?? '',
+      accNumber: userData?.accountDetails?.accNumber ?? '',
+      ifscCode: userData?.accountDetails?.ifscCode ?? '',
+      type: userData?.accountDetails?.type ?? '',
+      cancelledCheque: userData?.accountDetails?.cancelledCheque ?? '',
+      accVerified: userData?.accountDetails?.accVerified ?? false,
+      bankName: userData?.accountDetails?.bankName ?? '',
     },
   };
 
   const formik = useFormik({
     initialValues,
+    validationSchema: BankDetailSchema,
+    enableReinitialize: true,
     onSubmit: async (values, formikHelpers) => {
       try {
         const payload = {
@@ -67,7 +73,9 @@ const BankDetail = () => {
     },
   });
 
-  const [verified, setVerified] = useState<boolean>(false);
+  const [verified, setVerified] = useState<boolean>(
+    formik.values.accountDetails.accVerified,
+  );
 
   async function verifyAccount() {
     const hostUrl = 'https://a1finj.tractorfirst.com/api';
@@ -236,7 +244,7 @@ const BankDetail = () => {
             formik.setFieldValue('accountDetails.bankName', value.value);
           }}
           onBlur={() => {
-            formik.setFieldTouched('accountDetails.bankName');
+            formik.setFieldTouched('accountDetails.bankName', false);
           }}
           placeholder="Select Bank"
           value={formik.values.accountDetails.bankName}
@@ -249,6 +257,7 @@ const BankDetail = () => {
             formik.touched.accountDetails?.bankName &&
             formik.errors.accountDetails?.bankName
           )?.toString()}
+          disable={!!userData?.accountDetails?.bankName}
         />
 
         <PickerSelect
@@ -275,6 +284,7 @@ const BankDetail = () => {
             formik.touched.accountDetails?.type &&
             formik.errors.accountDetails?.type
           )?.toString()}
+          disable={!!userData?.accountDetails?.type}
         />
 
         <DocUploader
@@ -292,12 +302,21 @@ const BankDetail = () => {
             formik.touched.accountDetails?.cancelledCheque &&
             formik.errors.accountDetails?.cancelledCheque
           )?.toString()}
+          disable={!!userData?.accountDetails?.cancelledCheque}
         />
       </ScrollView>
 
       <View style={{padding: 8}}>
         <PaperButton
-          onPress={formik.handleSubmit}
+          onPress={
+            verified
+              ? formik.handleSubmit
+              : () =>
+                  ToastAndroid.show(
+                    'Please Verify Account Number',
+                    ToastAndroid.LONG,
+                  )
+          }
           variant="primary"
           color={colors.commonColor.primaryBackground}
           label="Update"

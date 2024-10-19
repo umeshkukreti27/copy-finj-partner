@@ -37,7 +37,7 @@ function Tabs(props: any) {
 const UserDetail = () => {
   return (
     <MainLayout>
-      <View style={{flex: 1, margin: 20, backgroundColor: '#fff'}}>
+      <View style={{flex: 1, backgroundColor: '#fff'}}>
         <Tabs />
       </View>
     </MainLayout>
