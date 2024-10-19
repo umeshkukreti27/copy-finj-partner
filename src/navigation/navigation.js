@@ -1,6 +1,5 @@
 import React, {useContext} from 'react';
 import {
-  Alert,
   Animated,
   Image,
   StyleSheet,
@@ -24,6 +23,7 @@ import Details from '../screens/tabs/Details';
 import Payout from '../screens/Payout';
 import BankCard from '../component/PayoutCard';
 import ImageScreen from '../screens/ImageScreen';
+import ReferalCredits from '../screens/ReferalCredits';
 const Stack = createStackNavigator();
 
 function BottomTab() {
@@ -81,14 +81,16 @@ function BottomTab() {
           headerRight: () => (
             <TouchableOpacity
               onPressIn={() => {
-                navigationRef.navigate('UserDetail');
+                navigationRef.navigate('UserDetail', {
+                  from: 'icon',
+                });
               }}>
               <Image
                 source={{
                   uri: 'https://uat3finj.tractorfirst.com/assets/images/people.jpg',
                 }}
                 style={{height: 40, width: 40, marginRight: 10}}
-                onPress={() => navigationRef.navigate('UserDetail')} // Example: Opening a drawer
+                // onPress={() => navigationRef.navigate('UserDetail')} // Example: Opening a drawer
               />
             </TouchableOpacity>
           ),
@@ -113,7 +115,14 @@ const RootNavigator = () => {
     return null; // or a loading spinner
   }
   return (
-    <Stack.Navigator>
+    <Stack.Navigator
+      initialRouteName={
+        !isLoggedIn
+          ? 'login'
+          : userData?.pan?.verified
+          ? 'BottomTabs'
+          : 'Onboarding'
+      }>
       {!isLoggedIn ? (
         <>
           <Stack.Screen
@@ -129,13 +138,17 @@ const RootNavigator = () => {
         </>
       ) : (
         <>
+          <Stack.Screen name="Onboarding" component={Onboarding} />
           <Stack.Screen
             options={{headerShown: false}}
             name="BottomTabs"
             component={BottomTab}
           />
-          <Stack.Screen name="Onboarding" component={Onboarding} />
-          <Stack.Screen name="DetailScreen" component={DetailScreen} />
+          <Stack.Screen
+            options={{title: 'Leads'}}
+            name="DetailScreen"
+            component={DetailScreen}
+          />
           <Stack.Screen
             name="ImageScreen"
             component={ImageScreen}
@@ -150,7 +163,7 @@ const RootNavigator = () => {
             name="UserDetail"
             component={UserDetail}
             options={{
-              title: 'My Profile',
+              title: 'KYC',
               headerRight: () => {
                 return (
                   <TouchableOpacity
@@ -172,6 +185,15 @@ const RootNavigator = () => {
             component={UserProfile}
             options={{
               title: 'Basic Detail',
+              headerRight: () => {
+                return (
+                  <TouchableOpacity
+                    onPressIn={() => navigationRef.navigate('BottomTabs')}
+                    style={{marginRight: 16}}>
+                    <Text>Skip</Text>
+                  </TouchableOpacity>
+                );
+              },
               headerTitleStyle: {
                 fontSize: 16,
               },
@@ -182,6 +204,17 @@ const RootNavigator = () => {
             component={Payout}
             options={{
               title: 'Payout',
+              headerTitleStyle: {
+                fontSize: 16,
+              },
+            }}
+          />
+
+          <Stack.Screen
+            name="ReferalCredits"
+            component={ReferalCredits}
+            options={{
+              title: 'Referal & Credits',
               headerTitleStyle: {
                 fontSize: 16,
               },

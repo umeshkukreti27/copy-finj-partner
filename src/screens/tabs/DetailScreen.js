@@ -9,70 +9,77 @@ import {
 } from 'react-native';
 import instance from '../../interceptor/interceptor'; // Ensure this interceptor is set up correctly
 import LeadCard from '../../component/LeadCard';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
+import MainLayout from '../../component/MainLayout';
 export default function DetailScreen({route}) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true); // State for loading
-  const {item, vehicleType} = route.params; // Destructure both item and vehicleType
-  const navigation =useNavigation()
-  console.log(
-    'Accept::>>',
-    `/get-leads?vehicleType=${vehicleType}&status=${item.title}`,
-  );
+  const {item, vehicleType} = route?.params ?? {}; // Destructure both item and vehicleType
+  const navigation = useNavigation();
 
   // Use Effect for API call
   useEffect(() => {
     Apicall();
   }, []); // Only run on mount
 
-    // API Call Function
-    const Apicall = async () => {
-        try {
-            const response = await instance.get(`/get-leads?vehicleType=${vehicleType}&status=${item.title}`);
-            // console.log("API Response:", response?.data?.data); // Log the response data
-            setData(response?.data?.data || []); // Set to an empty array if no data
-        } catch (e) {
-            console.error("API Call Error:", e); // Better error logging
-        } finally {
-            setLoading(false); // Set loading to false after API call
-        }
-    };
+  // API Call Function
+  const Apicall = async () => {
+    try {
+      const response = await instance.get(
+        `/get-leads?vehicleType=${vehicleType ?? ''}&status=${
+          item?.title ?? ''
+        }`,
+      );
+      // console.log("API Response:", response?.data?.data); // Log the response data
+      setData(response?.data?.data || []); // Set to an empty array if no data
+    } catch (e) {
+      console.error('API Call Error:', e); // Better error logging
+    } finally {
+      setLoading(false); // Set loading to false after API call
+    }
+  };
 
   console.log('Route Params:', route.params); // Log to check the values
 
   // Render function for FlatList
-  const renderItem = ({ item }) => (
-    <TouchableOpacity 
-      onPress={() => navigation.navigate('Details', { leadId: item._id })} // Navigate to the detail screen
+  const renderItem = ({item}) => (
+    <TouchableOpacity
+      onPress={() => navigation.navigate('Details', {leadId: item._id})} // Navigate to the detail screen
     >
       <LeadCard lead={item} />
     </TouchableOpacity>
   );
 
   return (
-    <View style={styles.container}>
-      {loading ? ( // Show loading indicator if loading is true
-        <ActivityIndicator size="large" color="#0000ff" style={styles.loader} />
-      ) : data.length === 0 ? ( // Check if data is empty
-        <Text style={styles.emptyStateText}>
-          No leads available at the moment.
-        </Text>
-      ) : (
-        <FlatList
-          data={data}
-          renderItem={renderItem}
-          keyExtractor={(item, index) => index.toString()} // Unique key for each item
-          contentContainerStyle={styles.listContent} // Optional: For padding
-        />
-      )}
-    </View>
+    <MainLayout>
+      <View style={styles.container}>
+        {loading ? ( // Show loading indicator if loading is true
+          <ActivityIndicator
+            size="large"
+            color="#0000ff"
+            style={styles.loader}
+          />
+        ) : data.length === 0 ? ( // Check if data is empty
+          <Text style={styles.emptyStateText}>
+            No leads available at the moment.
+          </Text>
+        ) : (
+          <FlatList
+            data={data}
+            renderItem={renderItem}
+            keyExtractor={(item, index) => index.toString()} // Unique key for each item
+            contentContainerStyle={styles.listContent} // Optional: For padding
+          />
+        )}
+      </View>
+    </MainLayout>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     // flex: 1,
-    // padding: 20,
+    padding: 20,
     backgroundColor: 'white',
   },
   loader: {

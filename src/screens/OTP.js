@@ -37,6 +37,7 @@ const OTP = (props) => {
         login(route.params.token);
       }
     } catch (error) {
+      ToastAndroid.show('Invalid OTP!!!', ToastAndroid.LONG);
       console.log(error);
     }
   }

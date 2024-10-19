@@ -28,24 +28,29 @@ const Dashboard = () => {
   const actionSheetRef = useRef(null);
 
   const shareReferralOnWhatsApp = referralCode => {
-    const message = `Hey, use my referral code: ${referralCode} to sign up and enjoy benefits!`;
+    const message = `Hey, use my referral code: QXYZAP to sign up and enjoy benefits!`;
     const whatsappUrl = `whatsapp://send?text=${encodeURIComponent(message)}`;
 
     Linking.openURL(whatsappUrl)
       .then(() => {
+        handleClose();
+
         console.log('WhatsApp opened');
       })
       .catch(err => {
+        handleClose();
+
         console.error('Error opening WhatsApp', err);
       });
   };
 
   const shareReferralViaSMS = referralCode => {
-    const message = `Hey, use my referral code: ${referralCode} to sign up and enjoy benefits!`;
+    const message = `Hey, use my referral code: QXYZAP to sign up and enjoy benefits!`;
     const smsUrl = `sms:?body=${encodeURIComponent(message)}`;
 
     Linking.openURL(smsUrl)
       .then(() => {
+        handleClose();
         console.log('SMS opened');
       })
       .catch(err => {
@@ -68,7 +73,7 @@ const Dashboard = () => {
       <Card style={styles.headerCard}>
         <Card.Content style={styles.header}>
           <View>
-            <Text style={styles.greeting}>Hello!</Text>
+            <Text style={{...styles.greeting, fontSize: 18}}>Hello,</Text>
             <Text style={styles.greeting}>{userData?.name ?? ''}</Text>
           </View>
         </Card.Content>
@@ -131,7 +136,7 @@ const Dashboard = () => {
       <TouchableOpacity
         style={styles.cardLayout}
         onPressIn={() => {
-          navigationRef.navigate('UserProfile');
+          navigationRef.navigate('UserDetail');
         }}>
         <Image
           source={require('../assets/4667072.png')}
@@ -146,7 +151,7 @@ const Dashboard = () => {
       <TouchableOpacity
         style={styles.cardLayout}
         onPressIn={() => {
-          navigationRef.navigate('Details');
+          navigationRef.navigate('DetailScreen');
         }}>
         <Image
           source={require('../assets/sales-leads.png')}
@@ -159,29 +164,33 @@ const Dashboard = () => {
       <TouchableOpacity
         style={styles.cardLayout}
         onPressIn={() => {
-          onActionSheetHandler();
+          navigationRef.navigate('ReferalCredits');
+          // onActionSheetHandler();
         }}>
         <Image
           source={require('../assets/refereal.png')}
           style={{height: 30, width: 50}}
           resizeMode="contain"
         />
-        <Text style={styles.textStyle}>Share & Earn</Text>
+        <Text style={styles.textStyle}>Credits</Text>
       </TouchableOpacity>
 
       <ActionSheet
         containerStyle={styles.actionsheetContainer}
         ref={actionSheetRef}>
-        <View style={styles.barIcon}>
-          <BarIcon />
-        </View>
+        <View style={styles.barIcon}></View>
         <View style={styles.uploader}>
           <TouchableOpacity onPress={shareReferralOnWhatsApp}>
-            <CameraIcon />
+            <Image
+              source={require('../assets/whatsapp.png')}
+              style={{height: 50, width: 50}}
+            />
           </TouchableOpacity>
-
           <TouchableOpacity onPress={shareReferralViaSMS}>
-            <Gallery />
+            <Image
+              source={require('../assets/message.png')}
+              style={{height: 50, width: 50}}
+            />
           </TouchableOpacity>
         </View>
       </ActionSheet>
@@ -210,6 +219,18 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     marginBottom: 20,
   },
+  barIcon: {
+    marginTop: Layout.baseSize / 2,
+    alignItems: 'center',
+  },
+  uploader: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    padding: Layout.baseSize,
+  },
+  centre: {
+    alignSelf: 'center',
+  },
   textStyle: {
     fontSize: 18,
     fontWeight: 800,
@@ -226,6 +247,7 @@ const styles = StyleSheet.create({
     marginLeft: 16,
     fontSize: 24,
     fontWeight: 'bold',
+    textTransform: 'capitalize',
   },
   calculatorSection: {
     marginBottom: 20,

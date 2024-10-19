@@ -24,6 +24,7 @@ type DocUploaderProps = TextInputProps & {
   error?: boolean;
   value: string;
   icon?: React.ReactNode;
+  disable?: boolean;
 };
 
 const DocUploader: React.FC<DocUploaderProps> = ({
@@ -34,6 +35,7 @@ const DocUploader: React.FC<DocUploaderProps> = ({
   error,
   value,
   icon,
+  disable,
 }) => {
   // const imageUrl = IMAGE_PREFIX + value;
   const [imageUri, setImageUri] = useState<string | null>(value);
@@ -109,6 +111,7 @@ const DocUploader: React.FC<DocUploaderProps> = ({
         <View>
           <View style={styles.innerView}>
             <TouchableOpacity
+              disabled={disable}
               style={
                 error ? styles.uploadContainerWhenErr : styles.uploadContainer
               }
