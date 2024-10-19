@@ -5,6 +5,7 @@ import {
   Text,
   View,
   Clipboard,
+  ToastAndroid,
 } from 'react-native';
 import React, {useContext, useEffect, useState} from 'react';
 
@@ -19,24 +20,26 @@ import PaperButton from '../../component/PaperButton';
 import {AuthContext} from '../../store/auth';
 import instance from '../../interceptor/interceptor';
 import {professionOptions} from '../../constant/url';
+import {BankDetailSchema} from '../../component/schema';
 
 const BasicDetail = () => {
   const {userData} = useContext(AuthContext);
   const [name, setName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
-
+  console.log('userData', userData);
   const initialValues = {
-    email: '',
+    email: userData?.email ?? '',
     profession: {
-      label: '',
-      value: '',
+      label: userData?.profession ?? '',
+      value: userData?.profession ?? '',
     },
-    pincode: '',
-    referralCode: '',
+    pincode: userData?.pincode ?? '',
+    referralCode: userData?.refCode ?? '',
   };
 
   const formik = useFormik({
     initialValues,
+    enableReinitialize: true,
     onSubmit: async (values, formikHelpers) => {
       // Prepare the data for submission
       const payload = {
@@ -52,12 +55,15 @@ const BasicDetail = () => {
 
         // Handle success response
         if (response.status === 200) {
-          alert('Details updated successfully');
+          ToastAndroid.show('Details updated successfully', ToastAndroid.LONG);
         }
       } catch (error) {
         // Handle error response
         console.error('Error updating details', error);
-        alert('Failed to update details. Please try again.');
+        ToastAndroid.show(
+          'Failed to update details. Please try again.',
+          ToastAndroid.LONG,
+        );
       }
     },
   });
@@ -97,6 +103,7 @@ const BasicDetail = () => {
           onBlur={formik.handleBlur('email')}
           error={formik.touched.email && !!formik.errors.email}
           errMessage={(formik.touched.email && formik.errors.email)?.toString()}
+          disabled={!!userData?.email}
         />
         <PickerSelect
           items={professionOptions}
@@ -113,6 +120,7 @@ const BasicDetail = () => {
           errMessage={(
             formik.touched.profession?.label && formik.errors.profession?.label
           )?.toString()}
+          disable={!!userData?.profession}
         />
         <PaperInput
           label="Pincode*"
@@ -123,6 +131,9 @@ const BasicDetail = () => {
           errMessage={(
             formik.touched.pincode && formik.errors.pincode
           )?.toString()}
+          maxLength={6}
+          keyboardType="number-pad"
+          disabled={!!userData?.pincode}
         />
         <PaperInput
           label="Referral Code"
@@ -133,7 +144,7 @@ const BasicDetail = () => {
           errMessage={(
             formik.touched.referralCode && formik.errors.referralCode
           )?.toString()}
-          disabled
+          disabled={!!userData?.refCode}
         />
       </ScrollView>
       <View style={{padding: 8}}>

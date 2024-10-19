@@ -1,18 +1,21 @@
-import React, { useEffect, useState } from 'react';
-import { View, Text, Image, ScrollView, StyleSheet } from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {View, Text, Image, ScrollView, StyleSheet} from 'react-native';
 import instance from '../../interceptor/interceptor';
+import MainLayout from '../../component/MainLayout';
 
-const Details = (props) => {
+const Details = props => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true); // Loading state
-  const imageURL="https://1763-115-245-193-141.ngrok-free.app/"
+  const imageURL = 'https://1763-115-245-193-141.ngrok-free.app/';
   const handleApiCall = async () => {
     try {
-      const response = await instance.get(`/lead-detail/${props?.route?.params?.leadId}`);
-      console.log("API Response:", response?.data?.data);
+      const response = await instance.get(
+        `/lead-detail/${props?.route?.params?.leadId}`,
+      );
+      console.log('API Response:', response?.data?.data);
       setData(response?.data?.data || {}); // Set data or default to empty object
     } catch (e) {
-      console.error("API Call Error:", e);
+      console.error('API Call Error:', e);
     } finally {
       setLoading(false);
     }
@@ -23,127 +26,154 @@ const Details = (props) => {
   }, []);
 
   // Helper function to safely handle null or undefined values
-  const handleText = (value) => (value !== null && value !== undefined ? value : '');
+  const handleText = value =>
+    value !== null && value !== undefined ? value : '';
 
   if (loading) {
-    return <Text style={styles.loadingText}>Loading...</Text>; // Show loading text while fetching data
+    return (
+      <MainLayout>
+        <Text style={styles.loadingText}>Loading...</Text>
+      </MainLayout>
+    ); // Show loading text while fetching data
   }
 
   if (!data) {
-    return <Text style={styles.loadingText}>No data available.</Text>; // Handling case where data might be null
+    return (
+      <MainLayout>
+        <Text style={styles.loadingText}>No data available.</Text>
+      </MainLayout>
+    ); // Handling case where data might be null
   }
 
-  console.log("Rendered Data:", data); // Log the data to understand its structure
+  console.log('Rendered Data:', data); // Log the data to understand its structure
 
   return (
-    <ScrollView style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Lead Details</Text>
-      </View>
-
-      {/* Lead Information */}
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Lead Information</Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>First Name:</Text> {handleText(data?.fname)}
-        </Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>Last Name:</Text> {handleText(data?.lname)}
-        </Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>Mobile:</Text> {handleText(data?.mobile)}
-        </Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>Source:</Text> {handleText(data?.source)}
-        </Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>Vehicle Type:</Text> {handleText(data?.vehicleType)}
-        </Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>Lead Type:</Text> {handleText(data?.leadType)}
-        </Text>
-      </View>
-
-      {/* Partner and Lender Details */}
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Partner and Lender Details</Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>Partner ID:</Text> {handleText(data?.partner?._id)}
-        </Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>Lender ID:</Text> {handleText(data?.lender?.id ?? "_")}
-        </Text>
-      </View>
-
-      {/* PAN and Aadhaar Information */}
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>PAN and Aadhaar Details</Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>PAN Number:</Text> {handleText(data?.pan?.number)}
-        </Text>
-        {data?.pan?.image && (
-          <Image source={{ uri: `${imageURL}${data?.pan?.image}` }} style={styles.image} />
-        )}
-        <Text style={styles.item}>
-          <Text style={styles.label}>Aadhaar Number:</Text> {handleText(data?.aadhaar?.number)}
-        </Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>Aadhaar Front:</Text>
-        </Text>
-        {data?.aadhaar?.front && (
-          <Image source={{ uri: `${imageURL}${data?.aadhaar?.front}` }} style={styles.image} />
-        )}
-        <Text style={styles.item}>
-          <Text style={styles.label}>Aadhaar Back:</Text>
-        </Text>
-        {data?.aadhaar?.back && (
-          <Image source={{ uri:`${imageURL}${data?.aadhaar?.back}` }} style={styles.image} />
-        )}
-      </View>
-
-      {/* Financial and Loan Information */}
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Loan and Financial Information</Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>CIBIL Score:</Text> {handleText(data?.cibil)}
-        </Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>Loan Amount:</Text> ₹{handleText(data?.loanAmount)}
-        </Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>Status:</Text> {handleText(data?.status)}
-        </Text>
-        <Text style={styles.item}>
-          <Text style={styles.label}>Registration Number:</Text> {handleText(data?.regNo)}
-        </Text>
-      </View>
-
-      {
-      data &&  data?.leadLogs && data?.leadLogs.map((val,index)=>{
-          <View style={styles.card} key={index}>
-          <Text style={styles.cardTitle}>Loan and Financial Information</Text>
+    <MainLayout>
+      <ScrollView style={styles.container}>
+        {/* Header */}
+        {/* Lead Information */}
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Lead Information</Text>
           <Text style={styles.item}>
-            <Text style={styles.label}>CIBIL Score:</Text> 
+            <Text style={styles.label}>First Name:</Text>{' '}
+            {handleText(data?.fname)}
           </Text>
           <Text style={styles.item}>
-            <Text style={styles.label}>Loan Amount:</Text> 
+            <Text style={styles.label}>Last Name:</Text>{' '}
+            {handleText(data?.lname)}
           </Text>
           <Text style={styles.item}>
-            <Text style={styles.label}>Status:</Text> 
+            <Text style={styles.label}>Mobile:</Text> {handleText(data?.mobile)}
           </Text>
           <Text style={styles.item}>
-            <Text style={styles.label}>Registration Number:</Text> {handleText(data?.regNo)}
+            <Text style={styles.label}>Source:</Text> {handleText(data?.source)}
+          </Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>Vehicle Type:</Text>{' '}
+            {handleText(data?.vehicleType)}
+          </Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>Lead Type:</Text>{' '}
+            {handleText(data?.leadType)}
           </Text>
         </View>
-        })
-       
-      }
-      
 
-      {/* leadLogs */}
+        {/* Partner and Lender Details */}
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Partner and Lender Details</Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>Partner ID:</Text>{' '}
+            {handleText(data?.partner?._id)}
+          </Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>Lender ID:</Text>{' '}
+            {handleText(data?.lender?.id ?? '_')}
+          </Text>
+        </View>
 
-    </ScrollView>
+        {/* PAN and Aadhaar Information */}
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>PAN and Aadhaar Details</Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>PAN Number:</Text>{' '}
+            {handleText(data?.pan?.number)}
+          </Text>
+          {data?.pan?.image && (
+            <Image
+              source={{uri: `${imageURL}${data?.pan?.image}`}}
+              style={styles.image}
+            />
+          )}
+          <Text style={styles.item}>
+            <Text style={styles.label}>Aadhaar Number:</Text>{' '}
+            {handleText(data?.aadhaar?.number)}
+          </Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>Aadhaar Front:</Text>
+          </Text>
+          {data?.aadhaar?.front && (
+            <Image
+              source={{uri: `${imageURL}${data?.aadhaar?.front}`}}
+              style={styles.image}
+            />
+          )}
+          <Text style={styles.item}>
+            <Text style={styles.label}>Aadhaar Back:</Text>
+          </Text>
+          {data?.aadhaar?.back && (
+            <Image
+              source={{uri: `${imageURL}${data?.aadhaar?.back}`}}
+              style={styles.image}
+            />
+          )}
+        </View>
+
+        {/* Financial and Loan Information */}
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Loan and Financial Information</Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>CIBIL Score:</Text>{' '}
+            {handleText(data?.cibil)}
+          </Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>Loan Amount:</Text> ₹
+            {handleText(data?.loanAmount)}
+          </Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>Status:</Text> {handleText(data?.status)}
+          </Text>
+          <Text style={styles.item}>
+            <Text style={styles.label}>Registration Number:</Text>{' '}
+            {handleText(data?.regNo)}
+          </Text>
+        </View>
+
+        {data &&
+          data?.leadLogs &&
+          data?.leadLogs.map((val, index) => {
+            <View style={styles.card} key={index}>
+              <Text style={styles.cardTitle}>
+                Loan and Financial Information
+              </Text>
+              <Text style={styles.item}>
+                <Text style={styles.label}>CIBIL Score:</Text>
+              </Text>
+              <Text style={styles.item}>
+                <Text style={styles.label}>Loan Amount:</Text>
+              </Text>
+              <Text style={styles.item}>
+                <Text style={styles.label}>Status:</Text>
+              </Text>
+              <Text style={styles.item}>
+                <Text style={styles.label}>Registration Number:</Text>{' '}
+                {handleText(data?.regNo)}
+              </Text>
+            </View>;
+          })}
+
+        {/* leadLogs */}
+      </ScrollView>
+    </MainLayout>
   );
 };
 
@@ -152,6 +182,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#f5f5f5',
     paddingHorizontal: 16,
+    paddingTop: 20,
   },
   header: {
     backgroundColor: '#4CAF50',
@@ -174,7 +205,7 @@ const styles = StyleSheet.create({
     shadowColor: '#000',
     shadowOpacity: 0.1,
     shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
+    shadowOffset: {width: 0, height: 4},
     elevation: 4,
   },
   cardTitle: {

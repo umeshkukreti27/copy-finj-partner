@@ -2,6 +2,7 @@ import {END_POINTS} from '../constant/url';
 import instance from '../interceptor/interceptor';
 
 export async function auth(mobile: string) {
+  console.log(mobile);
   try {
     const response = await instance.post(END_POINTS.LOGIN, {
       mobile,

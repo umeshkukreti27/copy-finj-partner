@@ -1,5 +1,6 @@
-import { View, Text, Image, StyleSheet, Animated, TouchableWithoutFeedback } from 'react-native';
+import { View, Text, Image, StyleSheet, Animated, TouchableWithoutFeedback,ToastAndroid } from 'react-native';
 import React, { useContext, useState, useRef, useEffect } from 'react';
+
 import MainLayout from '../component/MainLayout';
 import OTPInput from '../component/OtpInput';
 import { verifyOTP } from '../api/api';
@@ -37,6 +38,7 @@ const OTP = (props) => {
         login(route.params.token);
       }
     } catch (error) {
+      ToastAndroid.show('Invalid OTP!!!', ToastAndroid.LONG);
       console.log(error);
     }
   }
