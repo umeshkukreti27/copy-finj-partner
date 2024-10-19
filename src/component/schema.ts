@@ -1,4 +1,7 @@
 import * as Yup from 'yup';
+
+const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/; // Regular expression for Indian PAN card format
+
 export const CreateLeadSchema = Yup.object().shape({
   fname: Yup.string().required('First Name is required'),
   lname: Yup.string().required('Last Name is required'),
@@ -69,4 +72,11 @@ export const UserProfileSchema = Yup.object({
       is: 'Company',
       otherwise: schema => schema.notRequired(),
     }),
+});
+
+export const OnboardingSchema = Yup.object().shape({
+  panNumber: Yup.string()
+    .matches(panRegex, 'Invalid PAN Number')
+    .required('PAN number is required'),
+  panCardImage: Yup.string().required('PAN card image is required'),
 });

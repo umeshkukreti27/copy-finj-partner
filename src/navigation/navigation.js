@@ -23,6 +23,7 @@ import UserDetail from '../screens/UserDetail';
 import Details from '../screens/tabs/Details';
 import Payout from '../screens/Payout';
 import BankCard from '../component/PayoutCard';
+import ImageScreen from '../screens/ImageScreen';
 const Stack = createStackNavigator();
 
 function BottomTab() {
@@ -128,7 +129,26 @@ const RootNavigator = () => {
         </>
       ) : !userData?.pan ? (
         <>
-          <Stack.Screen name="Onboarding" component={Onboarding} />
+          <Stack.Screen
+            name="Onboarding"
+            component={Onboarding}
+            options={{
+              title: 'Partner Onboarding',
+              headerTitleStyle: {
+                fontSize: 16,
+              },
+            }}
+          />
+          <Stack.Screen
+            name="ImageScreen"
+            component={ImageScreen}
+            options={{
+              title: 'View Image',
+              headerTitleStyle: {
+                fontSize: 16,
+              },
+            }}
+          />
         </>
       ) : (
         <>
@@ -139,6 +159,16 @@ const RootNavigator = () => {
           />
           <Stack.Screen name="Onboarding" component={Onboarding} />
           <Stack.Screen name="DetailScreen" component={DetailScreen} />
+          <Stack.Screen
+            name="ImageScreen"
+            component={ImageScreen}
+            options={{
+              title: 'View Image',
+              headerTitleStyle: {
+                fontSize: 16,
+              },
+            }}
+          />
           <Stack.Screen
             name="UserDetail"
             component={UserDetail}
@@ -170,7 +200,7 @@ const RootNavigator = () => {
               },
             }}
           />
-            <Stack.Screen
+          <Stack.Screen
             name="Payout"
             component={Payout}
             options={{
@@ -191,7 +221,7 @@ const RootNavigator = () => {
               },
             }}
           />
- <Stack.Screen
+          <Stack.Screen
             name="BankCard"
             screenOptions={{presentation: 'modal'}}
             component={BankCard}

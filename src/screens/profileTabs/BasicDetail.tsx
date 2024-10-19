@@ -1,4 +1,11 @@
-import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {
+  Clipboard,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import React from 'react';
 import PaperInput from '../../component/PaperInput';
 import PickerSelect from '../../component/PickerSelect';
@@ -14,13 +21,23 @@ const BasicDetail = () => {
     email: '',
     profession: '',
     pincode: '',
+    referralCode: '',
   };
   const formik = useFormik({
     initialValues,
+    enableReinitialize: true,
     onSubmit(values, formikHelpers) {
       console.log('values', values);
     },
   });
+  function onClickRefferalCode() {
+    formik.handleChange('referralCode');
+    copyToClipboard();
+  }
+  const copyToClipboard = () => {
+    Clipboard.setString(formik.values.referralCode);
+    // Alert.alert('Copied to Clipboard', 'Text has been copied to clipboard!');
+  };
   return (
     <MainLayout>
       <ScrollView style={{padding: 8}}>
@@ -67,6 +84,17 @@ const BasicDetail = () => {
           errMessage={(
             formik.touched.pincode && formik.errors.pincode
           )?.toString()}
+        />
+        <PaperInput
+          label="Referral Code"
+          value={formik.values.referralCode}
+          onChangeText={onClickRefferalCode}
+          onBlur={formik.handleBlur('referralCode')}
+          error={formik.touched.referralCode && !!formik.errors.referralCode}
+          errMessage={(
+            formik.touched.referralCode && formik.errors.referralCode
+          )?.toString()}
+          disabled
         />
       </ScrollView>
       <View style={{padding: 8}}>

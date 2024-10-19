@@ -14,6 +14,7 @@ import {Button} from 'react-native-paper';
 import Layout from './Layout';
 import colors from './colors';
 import {BarIcon, CameraIcon, Gallery, UploadIcon} from './icon';
+import {useNavigation} from '@react-navigation/native';
 
 type DocUploaderProps = TextInputProps & {
   onImageSelect: (uri: any) => void;
@@ -80,7 +81,7 @@ const DocUploader: React.FC<DocUploaderProps> = ({
           console.log('Camera Error: ', response.errorMessage);
         } else if (response.assets && response.assets.length > 0) {
           handleClose();
-          console.log(response?.assets?.[0], 'filefilefile');
+          // console.log(response?.assets?.[0], 'filefilefile');
 
           const uri = `data:${response?.assets?.[0]?.type};base64,${response?.assets?.[0]?.base64}`;
           setImageUri(uri);
@@ -100,13 +101,17 @@ const DocUploader: React.FC<DocUploaderProps> = ({
     actionSheetRef?.current?.hide();
   };
 
+  const navigation = useNavigation();
+
   return (
     <>
       {variant === 'Primary' ? (
         <View>
           <View style={styles.innerView}>
             <TouchableOpacity
-              style={styles.uploadContainer}
+              style={
+                error ? styles.uploadContainerWhenErr : styles.uploadContainer
+              }
               onPress={onActionSheetHandler}>
               <View style={styles.placeholderContainer}>
                 <Text style={styles.text}>{label}</Text>
@@ -119,7 +124,10 @@ const DocUploader: React.FC<DocUploaderProps> = ({
                       alignItems: 'center',
                       gap: 4,
                     }}>
-                    <TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() =>
+                        navigation.navigate('ImageScreen', {imageUri})
+                      }>
                       <Text
                         style={{
                           fontSize: 12,
@@ -128,9 +136,6 @@ const DocUploader: React.FC<DocUploaderProps> = ({
                         }}>
                         view
                       </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity>
-                      <UploadIcon height="15" />
                     </TouchableOpacity>
                   </View>
                 )}
@@ -142,7 +147,7 @@ const DocUploader: React.FC<DocUploaderProps> = ({
           </View>
           {error && (
             <View style={{marginLeft: Layout.baseSize / 4}}>
-              <Text style={{color: 'red'}}>{errMessage}</Text>
+              <Text style={{color: 'red', fontSize: 10}}>{errMessage}</Text>
             </View>
           )}
         </View>
@@ -210,6 +215,17 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderWidth: 0.8,
     borderColor: colors.commonColor.grey,
+    // borderStyle: 'dashed',
+    borderRadius: Layout.baseSize * 0.6,
+    justifyContent: 'center',
+    // alignItems: 'center',
+    backgroundColor: colors.commonColor.secondaryBackground,
+  },
+  uploadContainerWhenErr: {
+    width: '100%',
+    paddingVertical: 14,
+    borderWidth: 0.8,
+    borderColor: colors.commonColor.red,
     // borderStyle: 'dashed',
     borderRadius: Layout.baseSize * 0.6,
     justifyContent: 'center',
