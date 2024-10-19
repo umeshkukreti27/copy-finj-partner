@@ -109,7 +109,7 @@ function BottomTab() {
 const RootNavigator = () => {
   const {isLoggedIn, loading, userData, logout} = useContext(AuthContext);
   console.log(isLoggedIn, loading);
-  if (loading && !userData) {
+  if (loading) {
     return null; // or a loading spinner
   }
   return (
@@ -125,29 +125,6 @@ const RootNavigator = () => {
             options={{headerShown: false}}
             name="OTP"
             component={OTP}
-          />
-        </>
-      ) : !userData?.pan ? (
-        <>
-          <Stack.Screen
-            name="Onboarding"
-            component={Onboarding}
-            options={{
-              title: 'Partner Onboarding',
-              headerTitleStyle: {
-                fontSize: 16,
-              },
-            }}
-          />
-          <Stack.Screen
-            name="ImageScreen"
-            component={ImageScreen}
-            options={{
-              title: 'View Image',
-              headerTitleStyle: {
-                fontSize: 16,
-              },
-            }}
           />
         </>
       ) : (
@@ -226,7 +203,7 @@ const RootNavigator = () => {
             screenOptions={{presentation: 'modal'}}
             component={BankCard}
             options={{
-              title: 'BankCard',
+              title: 'Payout Details',
               headerTitleStyle: {
                 fontSize: 16,
               },
