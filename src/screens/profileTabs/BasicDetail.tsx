@@ -1,12 +1,6 @@
-import {
-  Clipboard,
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
-import React from 'react';
+import {Image, ScrollView, StyleSheet, Text, View, Clipboard} from 'react-native';
+import React, {useContext, useEffect, useState} from 'react';
+
 import PaperInput from '../../component/PaperInput';
 import PickerSelect from '../../component/PickerSelect';
 import {useFormik} from 'formik';
@@ -15,29 +9,62 @@ import Layout from '../../component/Layout';
 import Spacer from '../../component/Spacer';
 import colors from '../../component/colors';
 import PaperButton from '../../component/PaperButton';
+import {AuthContext} from '../../store/auth';
+import instance from '../../interceptor/interceptor';
+import {professionOptions} from '../../constant/url';
 
 const BasicDetail = () => {
+  const {userData} = useContext(AuthContext);
+  const [name, setName] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  
   const initialValues = {
     email: '',
-    profession: '',
+    profession: {
+      label: '',
+      value: '',
+    },
     pincode: '',
     referralCode: '',
   };
+
   const formik = useFormik({
     initialValues,
-    enableReinitialize: true,
-    onSubmit(values, formikHelpers) {
-      console.log('values', values);
+    onSubmit: async (values, formikHelpers) => {
+      // Prepare the data for submission
+      const payload = {
+        email: values.email,
+        profession: values.profession.label,
+        pincode: values.pincode,
+      };
+      
+      try {
+        // Make the PUT request to update user data
+        const response = await instance.put('/update-user', payload);
+        console.log('API response', response.data);
+        
+        // Handle success response
+        if (response.status === 200) {
+          alert('Details updated successfully');
+        }
+      } catch (error) {
+        // Handle error response
+        console.error('Error updating details', error);
+        alert('Failed to update details. Please try again.');
+      }
     },
   });
-  function onClickRefferalCode() {
-    formik.handleChange('referralCode');
-    copyToClipboard();
+
+  async function getUserData() {
+    setPhoneNumber(userData?.mobile);
+    setName(userData?.name);
   }
-  const copyToClipboard = () => {
-    Clipboard.setString(formik.values.referralCode);
-    // Alert.alert('Copied to Clipboard', 'Text has been copied to clipboard!');
-  };
+
+  useEffect(() => {
+    getUserData();
+  }, []);
+
+
   return (
     <MainLayout>
       <ScrollView style={{padding: 8}}>
@@ -50,10 +77,10 @@ const BasicDetail = () => {
           />
           <Spacer />
           <Text style={{color: colors.commonColor.commonBlack}}>
-            Anjali Yadav
+            {name ?? '-'}
           </Text>
           <Text style={{color: colors.commonColor.commonBlack}}>
-            6392361257
+            {phoneNumber ?? '-'}
           </Text>
         </View>
         <PaperInput
@@ -65,14 +92,19 @@ const BasicDetail = () => {
           errMessage={(formik.touched.email && formik.errors.email)?.toString()}
         />
         <PickerSelect
-          items={[]}
+          items={professionOptions}
           placeholder="Profession"
-          value={formik.values.profession}
-          onValueChange={formik.handleChange('profession')}
+          value={formik.values.profession?.label}
+          onValueChange={value => {
+            formik.setFieldValue('profession', value);
+          }}
           onBlur={() => formik.handleBlur('profession')}
-          error={formik.touched.profession && !!formik.errors.profession}
+          error={
+            formik.touched.profession?.label &&
+            !!formik.errors.profession?.label
+          }
           errMessage={(
-            formik.touched.profession && formik.errors.profession
+            formik.touched.profession?.label && formik.errors.profession?.label
           )?.toString()}
         />
         <PaperInput

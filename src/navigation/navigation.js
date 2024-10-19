@@ -181,12 +181,13 @@ const RootNavigator = () => {
             name="Payout"
             component={Payout}
             options={{
-              title: 'Basic Detail',
+              title: 'Payout',
               headerTitleStyle: {
                 fontSize: 16,
               },
             }}
           />
+
           <Stack.Screen
             name="CreateLead"
             screenOptions={{presentation: 'modal'}}

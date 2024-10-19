@@ -1,5 +1,5 @@
 import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import MainLayout from '../../component/MainLayout';
 import PickerSelect from '../../component/PickerSelect';
 import PaperInput from '../../component/PaperInput';
@@ -8,28 +8,59 @@ import PaperButton from '../../component/PaperButton';
 import colors from '../../component/colors';
 import Spacer from '../../component/Spacer';
 import Layout from '../../component/Layout';
-
+import instance from '../../interceptor/interceptor'; // Axios instance
+import { AuthContext } from '../../store/auth';
+import {proprietorship} from '../../constant/url'
 const CompanyDetail = () => {
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const {userData} = useContext(AuthContext);
+
+  // Initial form values
   const initialValues = {
-    spoc: '',
     company: {
-      type: '',
+      type: '', // Company Type
       spocDetails: {
-        mobile: '',
-        email: '',
-        designation: '',
+        spoc: '', // SPOC Name
+        mobile: '', // SPOC Mobile
+        email: '', // SPOC Email
+        designation: '', // SPOC Designation
       },
     },
   };
+
+  // Formik form handler
   const formik = useFormik({
     initialValues,
-    onSubmit(values, formikHelpers) {
-      console.log('values', values);
+    onSubmit: async (values) => {
+      try {
+        // Prepare data in the required structure for API
+        const formData = {
+          company: {
+            type: values.company.type,
+            spocDetails: {
+              spoc: values.company.spocDetails.spoc,
+              mobile: values.company.spocDetails.mobile,
+              email: values.company.spocDetails.email,
+              designation: values.company.spocDetails.designation,
+            },
+          },
+        };
+        console.log("formData:>>>>>>>",formData)
+        // Send the data to the API
+        const response = await instance.put('/update-user', formData);
+        console.log('API Response:', response.data);
+        alert('Details updated successfully');
+      } catch (error) {
+        // Handle any API errors here
+        console.error('Error submitting form:', error);
+      }
     },
   });
+
   return (
     <MainLayout>
       <ScrollView style={{padding: 8}}>
+        {/* Profile Section */}
         <View style={styles.profileContainer}>
           <Image
             style={styles.profileImage}
@@ -38,26 +69,42 @@ const CompanyDetail = () => {
             }}
           />
           <Spacer />
+          <Spacer />
+          <Text style={{color: colors.commonColor.commonBlack}}>
+            {phoneNumber ?? '-'}
+          </Text>
         </View>
+
+        {/* Company Type Picker */}
         <PickerSelect
-          items={[]}
+          items={proprietorship}
           placeholder="Company Type*"
           value={formik.values.company.type}
-          onValueChange={formik.handleChange('company.type')}
+          onValueChange={(value) =>formik.setFieldValue('company.type',value.value)}
           onBlur={() => formik.handleBlur('company.type')}
           error={formik.touched.company?.type && !!formik.errors.company?.type}
           errMessage={(
             formik.touched.company?.type && formik.errors.company?.type
           )?.toString()}
         />
+
+        {/* SPOC Name Input */}
         <PaperInput
           label="Comapny SPOC*"
-          value={formik.values.spoc}
-          onChangeText={formik.handleChange('spoc')}
-          onBlur={formik.handleBlur('spoc')}
-          error={formik.touched.spoc && !!formik.errors.spoc}
-          errMessage={(formik.touched.spoc && formik.errors.spoc)?.toString()}
+          value={formik.values.company.spocDetails.spoc}
+          onChangeText={formik.handleChange('company.spocDetails.spoc')}
+          onBlur={formik.handleBlur('company.spocDetails.spoc')}
+          error={
+            formik.touched.company?.spocDetails?.spoc &&
+            !!formik.errors.company?.spocDetails?.spoc
+          }
+          errMessage={(
+            formik.touched.company?.spocDetails?.spoc &&
+            formik.errors.company?.spocDetails?.spoc
+          )?.toString()}
         />
+
+        {/* SPOC Mobile Input */}
         <PaperInput
           label="SPOC Mobile Number*"
           value={formik.values.company.spocDetails.mobile}
@@ -73,6 +120,7 @@ const CompanyDetail = () => {
           )?.toString()}
         />
 
+        {/* SPOC Email Input */}
         <PaperInput
           label="SPOC Email Id*"
           value={formik.values.company.spocDetails.email}
@@ -88,6 +136,7 @@ const CompanyDetail = () => {
           )?.toString()}
         />
 
+        {/* SPOC Designation Input */}
         <PaperInput
           label="SPOC Designation*"
           value={formik.values.company.spocDetails.designation}
@@ -103,6 +152,8 @@ const CompanyDetail = () => {
           )?.toString()}
         />
       </ScrollView>
+
+      {/* Submit Button */}
       <View style={{padding: 8}}>
         <PaperButton
           onPress={formik.handleSubmit}
@@ -117,6 +168,7 @@ const CompanyDetail = () => {
 };
 
 export default CompanyDetail;
+
 const styles = StyleSheet.create({
   profileContainer: {
     marginTop: Layout.baseSize * 0.8,
